@@ -5,12 +5,12 @@
 <title>Attendance Tracker</title>
 <meta name="description" content="Smart timekeeping: daily time records, working hours, schedules and reports.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🕒</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&family=Sora:wght@400;700&family=Quicksand:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d1330;--card:#182046;--line:#303a6b;--tx:#f3f4ff;--mu:#a9b1d9;--em:#ffbd59}
 .light{color-scheme:light;--bg:#f2f4fd;--card:#fff;--line:#d9ddf0;--tx:#151b3d;--mu:#555e88;--em:#9a5500}.light .pri{color:#fff}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--tx);font:15px/1.6 Figtree,system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(900px 600px at 0 0,#6a5cff38,transparent),radial-gradient(800px 600px at 100% 100%,#ff8a5b2b,transparent);background-attachment:fixed}h1,h2,h3,.card b{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+body{background:var(--bg);color:var(--tx);font:15px/1.6 Figtree,system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(900px 600px at 0 0,#2b7f9e38,transparent),radial-gradient(800px 600px at 100% 100%,#ff8a5b2b,transparent);background-attachment:fixed}h1,h2,h3,.card b{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 input,select,button,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 11px;max-width:100%}
 button{cursor:pointer}button:hover{border-color:var(--em)}
 .pri{background:var(--em);color:#03140c;border:0;font-weight:700}
@@ -23,7 +23,7 @@ h1{font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.03em}h2{marg
 #auth{min-height:90vh;display:grid;grid-template-columns:1.1fr minmax(0,460px);gap:6vw;align-items:center;max-width:1180px;margin:auto;padding:70px 24px 30px}
 #auth form{display:grid;gap:13px;padding:32px;border-radius:24px;box-shadow:0 30px 70px #0004;animation:in .6s}
 #auth form .grid{grid-template-columns:1fr 1fr;margin:0;gap:10px}label input,label select{width:100%;min-width:0}label input[type=checkbox]{width:auto}
-.shift{margin-top:28px;padding:24px;border-radius:24px}#big{font-size:46px}.ribbon{display:flex;gap:4px;height:14px;margin:14px 0 6px}.ribbon i{flex:4;border-radius:7px;background:linear-gradient(90deg,#7c6cff,var(--em))}.ribbon i+i{flex:1;background:var(--line)}.ribbon i+i+i{flex:4;background:linear-gradient(90deg,var(--em),#ff7d66)}
+.shift{margin-top:28px;padding:24px;border-radius:24px}#big{font-size:46px}.ribbon{display:flex;gap:4px;height:14px;margin:14px 0 6px}.ribbon i{flex:4;border-radius:7px;background:linear-gradient(90deg,#4a97b5,var(--em))}.ribbon i+i{flex:1;background:var(--line)}.ribbon i+i+i{flex:4;background:linear-gradient(90deg,var(--em),#ff7d66)}
 footer{border-top:1px solid var(--line);padding:22px;text-align:center;font-size:13px;color:var(--mu)}footer a{margin:0 8px}#theme{position:fixed;top:14px;right:14px;z-index:5;width:42px;height:42px;border-radius:50%;padding:0}#cookie{position:fixed;left:14px;bottom:14px;max-width:360px;z-index:8;box-shadow:0 10px 40px #0006}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}@keyframes spin{to{transform:rotate(360deg)}}
 a{color:var(--em);cursor:pointer}
@@ -43,14 +43,49 @@ dialog{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-
 @media(max-width:760px){#auth{grid-template-columns:1fr}#app{grid-template-columns:1fr}.mini nav{display:flex}nav{display:none;flex-direction:row;flex-wrap:wrap}.mini nav{border-bottom:1px solid var(--line)}.mini{grid-template-columns:1fr!important}.cal button{min-height:48px;font-size:10px;padding:3px}}
 @media print{nav,header,.row,#toast{display:none!important}#app{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#circuit{position:fixed;inset:0;z-index:-1;opacity:.55;filter:blur(1px)}
+.card,nav{background:color-mix(in srgb,var(--card) 68%,transparent);backdrop-filter:blur(14px);box-shadow:0 12px 34px #0005,inset 0 1px #ffffff1a;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--em);box-shadow:0 18px 44px #0007,0 0 24px color-mix(in srgb,var(--em) 25%,transparent)}
+button{transition:.2s}button:hover{transform:translateY(-1px)}
+#auth,#app{flex:1;min-height:0}#auth{width:100%;padding:16px 24px;grid-template-rows:minmax(0,1fr)}
+#auth>div{max-height:100%;overflow:auto;animation:in .7s}#auth h1{background:linear-gradient(90deg,var(--tx),var(--em),var(--tx)) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}@keyframes flow{to{background-position:200%}}
+#auth form{height:min(640px,100%);align-content:start;overflow:auto;padding:26px}.shift{margin-top:14px;padding:16px}#big{font-size:32px}
+#app>*{min-height:0;overflow:auto}#app{grid-template-rows:minmax(0,1fr)}
+.pw{position:relative;display:block}.pw input{padding-right:42px}.pw button{position:absolute;right:4px;top:50%;translate:0 -50%;border:0;background:none;padding:6px;display:flex;color:var(--mu)}.pw button.on{color:var(--em)}
+#google{display:flex;justify-content:center;align-items:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:24px;font-family:Roboto,system-ui,sans-serif;font-weight:500}
+#theme{border:0;background:none;color:var(--mu);width:34px;height:34px;display:grid;place-items:center}#theme:active{color:var(--em);transform:rotate(40deg)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:6px 24px;flex-wrap:wrap;text-align:left;padding:10px 24px;font-size:12px;background:color-mix(in srgb,var(--card) 75%,transparent);backdrop-filter:blur(12px)}footer>div:last-child{text-align:right}footer a{margin:0 0 0 16px}footer a:hover{text-decoration:underline}
+#page{position:fixed;inset:0;z-index:7;overflow:auto;background:var(--bg);padding:24px;animation:in .35s}#page>div{max-width:820px;margin:auto}#page h1{color:var(--em);margin:18px 0}#page details{margin:10px 0}#page summary{cursor:pointer;font:600 19px 'Bricolage Grotesque',sans-serif;color:var(--em)}
+@media(max-width:760px){#auth{display:block;overflow:auto}#auth>div{max-height:none}#auth form{height:600px;margin-top:16px}#app{grid-template-rows:auto minmax(0,1fr)}footer{max-height:22vh;overflow:auto}}
+@media print{body{height:auto;display:block;overflow:visible}#app>*{overflow:visible}#circuit,footer,#theme{display:none}}
+:root{--bg:#050608;--card:#11131a;--line:#252a38}
+.chips{display:flex;gap:8px;margin-top:14px}.chips button{border-radius:20px;padding:6px 18px}.chips .on{background:linear-gradient(90deg,#4a97b5,#ff7d66);color:#fff;border-color:transparent}#tip{animation:in .4s}
+.head{display:flex;justify-content:space-between;gap:10px}#big{font-size:15px;color:var(--em)}
+.calc{display:flex;gap:20px;align-items:center;margin:10px 0;flex-wrap:wrap}.calc>div:last-child{display:flex;gap:10px;flex-wrap:wrap;flex:1}
+#ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--card) 60%,transparent 61%),conic-gradient(#4a97b5,var(--em) var(--p),var(--line) 0);box-shadow:0 0 30px #4a97b555}#ring b{font-size:19px;color:var(--tx)}input[type=range]{padding:0;accent-color:var(--em)}
+.card{background-image:radial-gradient(260px at var(--x,-300px) var(--y,-300px),#4a97b52e,transparent)}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:10px;background:#fff;color:#444;border:1px solid #ddd;border-radius:6px;font:500 15px Roboto,system-ui,sans-serif}.google-btn img{width:20px;height:20px}
+footer{font-family:Sora,system-ui,sans-serif;color:#aeb6d0;border-top:2px solid;border-image:linear-gradient(90deg,#4a97b5,#ffbd59,#ff7d66) 1;background:#080a10e6;align-items:flex-start;line-height:1.7}.light footer{background:#fffffff0;color:#454d70}footer>div:last-child{text-align:left}footer h4{color:var(--em);font-size:13px}footer a{margin:0 14px 0 0}footer .brand{margin:0;font-weight:700;color:#7cc3da;text-decoration:none}footer .brand:hover{text-decoration:underline}
+.clockline{margin:16px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.clockline #big{font:800 clamp(30px,4vw,44px) 'Bricolage Grotesque',sans-serif;color:var(--tx);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{display:grid;gap:2px;padding:14px;font-size:13px}.tile i{font-style:normal;font-size:22px}.tile strong{font-size:15px}.tile span{color:var(--mu)}
+#form h2{font:italic 700 38px/1.2 'Playfair Display',Georgia,serif;background:linear-gradient(90deg,#7cc3da,#ff7d66);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+#form>p{font:600 15px/1.8 Quicksand,system-ui,sans-serif;border-left:3px solid var(--em);padding-left:12px;color:var(--tx)}
+#page li{margin:7px 0}#page li::marker{color:var(--em)}
+.light{--bg:#f6f7fb;--card:#fff;--line:#b9bfd6;--tx:#0a0f1f;--mu:#2b3350;--em:#135a7d;background-image:none}
+.light #circuit{opacity:.12}.light .card,.light nav{background-color:#fffffff2;box-shadow:0 8px 24px #1b215018}.light footer{color:#1f2742}.light footer .brand{color:#135a7d}.light #form h2{background-image:linear-gradient(90deg,#135a7d,#b0321a)}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}}
+#form h2{font:800 30px/1.2 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;background:none;color:var(--tx)}.light #form h2{background:none;color:var(--tx)}
+#form>p,#auth>div>p.mu{text-align:justify;hyphens:auto}
+footer h4 svg{vertical-align:-3px;margin-right:4px}
 </style>
 </head>
 <body>
 <section id="auth">
  <div>
   <h1>Attendance Tracker</h1><p><strong>Every Hour Counts.</strong> Smart timekeeping. Simplified management.</p>
-  <p class="mu">Track daily schedules, monitor working hours and keep your timekeeping history in one workspace.</p>
-  <div class="card shift"><b id="big"></b><div class="ribbon" aria-hidden="true"><i></i><i></i><i></i></div><span class="mu">Sample shift: 8 AM to 5 PM with a 1-hour lunch</span></div>
+  <p class="mu">Attendance Tracker replaces manual spreadsheets with a private digital timesheet. Enter your check in, break and check out times, and it works out worked hours, lateness, early departures and overtime. Review any past date on the calendar, set your own work schedule, and export reports whenever you need them.</p>
+  <div class="tiles"><div class="card tile"><i>⏱️</i><strong>Daily time records</strong><span>Check in, breaks and check out for every date.</span></div><div class="card tile"><i>📅</i><strong>Calendar history</strong><span>Color-coded days you can open and edit.</span></div><div class="card tile"><i>📈</i><strong>Reports</strong><span>Hours, overtime and lateness with charts.</span></div><div class="card tile"><i>🗂️</i><strong>Import and export</strong><span>Bring in CSV files and back up your data.</span></div></div>
  </div>
  <form id="form" class="card" novalidate></form>
 </section>
@@ -58,28 +93,28 @@ dialog{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-
  <nav id="nav"></nav>
  <main><header class="row"><button id="menu" aria-label="Toggle menu">☰</button><div id="hello"></div></header><div id="view"></div></main>
 </div>
-<footer><div>© 2025–2026 Accxs Creations. All rights reserved.</div><div>Philippine Standard Time — <span id="pst"></span></div><div>Current version: v0.0.1 <span id="mode"></span></div><div><a data-info="terms">Terms &amp; Privacy</a>·<a data-info="history">Version History</a>·<a data-info="cookies">Cookie notice</a></div></footer>
+<footer><div><h4>Attendance Tracker</h4>© 2025–2026 <a class="brand" href="https://bryangablao.github.io/Accxs-Creations/" target="_blank" rel="noopener">Accxs Creations</a>. All rights reserved.<br>Version v0.0.1</div><div><h4><svg viewBox="0 0 36 18" width="32" height="16" role="img" aria-label="Philippine flag"><path fill="#0038a8" d="M0 0h36v9H0z"/><path fill="#ce1126" d="M0 9h36v9H0z"/><path fill="#fff" d="M0 0l15.6 9L0 18z"/><path stroke="#fcd116" d="M2.2 9h6.6M5.5 5.7v6.6M3.2 6.7l4.6 4.6M7.8 6.7l-4.6 4.6"/><g fill="#fcd116"><circle cx="5.5" cy="9" r="2"/><circle cx="1.4" cy="2.6" r=".8"/><circle cx="1.4" cy="15.4" r=".8"/><circle cx="12.8" cy="9" r=".8"/></g></svg> Philippine Standard Time</h4><span id="pst"></span></div><div><h4>Information</h4><a data-info="terms">Terms &amp; Privacy</a><a data-info="history">Version History</a><a data-info="cookies">Cookie notice</a><br>Every shift counted. Every record yours.</div></footer>
+<canvas id="circuit" aria-hidden="true"></canvas><section id="page" hidden></section>
 <button id="theme"></button>
 <div id="cookie" class="card" hidden><p>This site uses browser storage to keep you signed in and remember your settings. No advertising or tracking cookies are set by this app.</p><button class="pri" id="ok">Got it</button> <a data-info="cookies">Details</a></div>
 <dialog id="dlg"></dialog><div id="toast" class="card" role="status" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script>
-/* CLOUD MODE: paste your Supabase Project URL and ANON (public) key. Never the service_role key.
-Run once in the Supabase SQL editor:
-create table tracker(user_id uuid primary key references auth.users on delete cascade, data jsonb not null);
-alter table tracker enable row level security;
-create policy own on tracker for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
-For Google sign-in: enable Authentication > Providers > Google and paste a Google Cloud OAuth client ID and secret there (not in this file).
-Then set Authentication > URL Configuration > Site URL to your GitHub Pages address. */
-const SB_URL='', SB_KEY='';
+/* FIREBASE: paste your web app config below.
+Console: enable Authentication > Email/Password and Google; add your github.io domain under Authentication > Settings > Authorized domains.
+Create a Firestore database and publish these rules (each user can reach only their own document):
+rules_version = '2';
+service cloud.firestore { match /databases/{db}/documents {
+  match /users/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; } } } */
+const FB={apiKey:'',authDomain:'',projectId:'',appId:''};
 
 const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ST={PRESENT:'#2fd08c',ABSENT:'#ef5b5b',LATE:'#f29b38','HALF DAY':'#e5c94b','ON LEAVE':'#4c9bf5','REST DAY':'#8b9490',HOLIDAY:'#a77bf3',OVERTIME:'#c264e8'};
 const TF=['i','bo','bi','o'], TL=['Check in','Break out','Break in','Check out'];
 let U=null, D=null, remember=true, page='Dashboard', cur=new Date(), filt={m:'',y:'',s:'',q:'',asc:false}, range=null;
-const store={getItem:k=>localStorage.getItem(k)??sessionStorage.getItem(k),setItem:(k,v)=>(remember?localStorage:sessionStorage).setItem(k,v),removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)}};
-const sb=SB_URL&&SB_KEY&&window.supabase?supabase.createClient(SB_URL,SB_KEY,{auth:{storage:store}}):null;
+const fb=FB.apiKey&&window.firebase?(firebase.initializeApp(FB),{auth:firebase.auth(),doc:id=>firebase.firestore().collection('users').doc(id)}):null;
+let busy=false;
 const fresh=()=>({r:{},s:{i:'08:00',bo:'12:00',bi:'13:00',o:'17:00',req:8,paid:false,grace:5,night:true,days:[1,2,3,4,5]},p:{h24:false,dmy:false,mon:false,light:false,def:'ABSENT'}});
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t.x);t.x=setTimeout(()=>t.hidden=true,4000)}
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -125,38 +160,39 @@ function stats(a){
 /* ---------- storage ---------- */
 async function save(){
  try{
-  if(sb){const{error}=await sb.from('tracker').upsert({user_id:U.id,data:D});if(error)throw error}
-  else localStorage.setItem('at:'+U.id,JSON.stringify(D));
+  if(fb)await fb.doc(U.id).set({data:JSON.parse(JSON.stringify(D))},{mergeFields:['data']});
   return true;
  }catch(e){toast('Not saved: '+e.message);return false}
 }
 async function enter(u){
  let data;
- if(sb){const q=await sb.from('tracker').select('data').eq('user_id',u.id).maybeSingle();if(q.error)return toast('Could not load records: '+q.error.message);data=q.data?.data}
- else data=JSON.parse(localStorage.getItem('at:'+u.id)||'null');
+ if(fb){try{const x=(await fb.doc(u.uid).get()).data()||{};data=x.data;u={id:u.uid,email:u.email,created_at:u.metadata.creationTime,user_metadata:x.profile||{name:u.displayName}}}catch(e){return toast('Could not load records: '+e.message)}}
  U=u;D=Object.assign(fresh(),data);
  $('#auth').hidden=true;$('#app').hidden=false;go('Dashboard');toast('Signed in');
 }
-function leave(){U=D=null;$('#dlg').close();$('#view').innerHTML='';$('#app').hidden=true;$('#auth').hidden=false;authView('login')}
+function leave(){U=D=null;$('#dlg').close();$('#view').innerHTML='';filt={m:'',y:'',s:'',q:'',asc:false};range=sheet=pending=null;cur=new Date();$('#hello').innerHTML='';$('#app').hidden=true;$('#auth').hidden=false;authView('login')}
 
 /* ---------- authentication ---------- */
-const users=()=>JSON.parse(localStorage.getItem('at:users')||'{}');
-const hash=async(p,salt)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+p)))].join('.');
+const SETUP='Sign-in is not available yet. The site setup is not finished.';
+const icon=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${p}</svg>`;
 const field=(n,l,t)=>`<label>${l}<input name="${n}" type="${t}" required></label>`;
-function person(u){const f=(n,l,t='text')=>`<label>${l}<input name="${n}" type="${t}" value="${E(u[n])}"></label>`;return`<div class="grid">${f('first','First name')}${f('middle','Middle name (optional)')}${f('last','Last name')}${f('suffix','Suffix (optional)')}${f('birth','Birthdate','date')}<label>Gender<select name="gender">${opts(['Female','Male','Non-binary','Prefer not to say'],u.gender,'Select')}</select></label></div>`}
+function person(u){const f=(n,l,t='text')=>`<label>${l}<input name="${n}" type="${t}" value="${E(u[n])}"></label>`;return`<div class="grid">${f('first','First name')}${f('middle','Middle name (optional)')}${f('last','Last name')}${f('suffix','Suffix (optional)')}${f('birth','Birthdate','date')}<label>Gender<select name="gender">${opts(['Female','Male','Other','Prefer not to say'],u.gender,'Select')}</select></label></div>`}
 function meta(v){const m={};for(const k of['first','middle','last','suffix','birth','gender'])m[k]=(v[k]||'').trim();if(!m.first||!m.last)throw Error('Enter your first and last name.');if(!m.birth||m.birth<'1900-01-01'||m.birth>iso(new Date()))throw Error('Enter a valid birthdate.');if(!m.gender)throw Error('Select a gender option.');m.name=m.full_name=[m.first,m.middle,m.last,m.suffix].filter(Boolean).join(' ');return m}
 function authView(m){
  const f=$('#form');f.dataset.m=m;
  f.innerHTML=`<h2>${{login:'Welcome back',register:'Create account',forgot:'Reset password',reset:'New password'}[m]}</h2>
- <p class="mu">Your personal timekeeping space. Record each shift, see your hours add up and keep your attendance history organized.</p>
+ <p class="mu">Welcome to your personal timekeeping space. Each account has its own records. Sign in, record your shift, and your dashboard totals your days and hours automatically. Use it to check your attendance history, keep notes about schedule changes and prepare monthly summaries.</p>
  ${m==='register'?person({}):''}${m!=='reset'?field('email','Email address','email'):''}
  ${m!=='forgot'?field('pw','Password','password'):''}${m==='register'||m==='reset'?field('pw2','Confirm password','password')+'<small id="str" class="mu">Use 8+ characters with letters and numbers.</small>':''}
- ${m!=='forgot'?'<a id="show">Show / hide password</a>':''}
  ${m==='login'?'<label style="display:flex"><input type="checkbox" name="rem" checked> Remember me</label>':''}
  <button class="pri">${{login:'Log in',register:'Register',forgot:'Send recovery email',reset:'Save password'}[m]}</button>
- ${m==='login'?'<a data-m="register">Don’t have an account? Register</a><a data-m="forgot">Forgot password?</a>':'<a data-m="login">Back to login</a>'}${m==='login'||m==='register'?'<button type="button" id="google">Continue with Google</button>':''}`;
+ ${m==='login'?'<a data-m="register">Don’t have an account? Register</a><a data-m="forgot">Forgot password?</a>':'<a data-m="login">Back to login</a>'}${m==='login'||m==='register'?'<button type="button" id="googleLogin" class="google-btn"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">Sign in with Google</button>':''}`;
 }
-$('#form').onclick=async e=>{if(e.target.id==='google'){if(!sb)return toast('Google sign-in is not set up yet. The site owner needs to connect Supabase.');const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)toast(error.message)}if(e.target.dataset.m&&e.target.tagName==='A')authView(e.target.dataset.m);if(e.target.id==='show')e.currentTarget.querySelectorAll('[name^=pw]').forEach(i=>i.type=i.type==='text'?'password':'text')};
+$('#form').onclick=async e=>{
+ const b=e.target.closest('button');
+ if(b?.id==='googleLogin'){if(!fb)return toast(SETUP);try{remember=true;await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(x){toast(x.message)}}
+ if(e.target.tagName==='A'&&e.target.dataset.m)authView(e.target.dataset.m);
+};
 $('#form').oninput=e=>{const s=$('#str');if(s&&e.target.name==='pw'){const p=e.target.value,n=[p.length>7,/[a-z]/i.test(p),/\d/.test(p),/[^a-z0-9]/i.test(p),p.length>11].filter(Boolean).length;s.textContent='Strength: '+['very weak','weak','weak','fair','good','strong'][n]}};
 $('#form').onsubmit=async e=>{
  e.preventDefault();
@@ -167,19 +203,16 @@ $('#form').onsubmit=async e=>{
   if(m!=='forgot'&&!v.pw)throw Error('Enter your password.');
   const info=m==='register'?meta(v):null;
   if('pw2'in v){if(!/^(?=.*[a-z])(?=.*\d).{8,}$/i.test(v.pw))throw Error('Password needs 8+ characters with letters and numbers.');if(v.pw!==v.pw2)throw Error('Passwords do not match.')}
+  if(!fb)throw Error(SETUP);
   btn.disabled=true;btn.textContent='Please wait…';remember=m!=='login'||!!v.rem;
-  if(sb){
-   const a=sb.auth;
-   const q=m==='login'?await a.signInWithPassword({email,password:v.pw}):m==='register'?await a.signUp({email,password:v.pw,options:{data:info,emailRedirectTo:location.href.split('#')[0]}}):m==='forgot'?await a.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]}):await a.updateUser({password:v.pw});
-   if(q.error)throw q.error;
-   if(m==='register'&&q.data.user?.identities?.length===0)throw Error('That email is already registered.');
-   if(m==='login')await enter(q.data.user);
-   else{toast(m==='register'?'Registered. Check your email if confirmation is on, then log in.':m==='forgot'?'If that account exists, a recovery email is on its way.':'Password updated. Log in again.');if(m==='reset')await a.signOut();authView('login')}
-  }else{
-   const all=users(),u=all[email];
-   if(m==='forgot')throw Error('Email recovery needs Supabase to be configured.');
-   if(m==='register'){if(u)throw Error('That email is already registered.');const id=crypto.randomUUID();all[email]={id,email,salt:id,pw:await hash(v.pw,id),user_metadata:info,created_at:new Date().toISOString()};localStorage.setItem('at:users',JSON.stringify(all));toast('Account created. Log in.');authView('login')}
-   else{if(!u||u.pw!==await hash(v.pw,u.salt))throw Error('Wrong email or password.');store.setItem('at:session',email);await enter(u)}
+  if(fb){
+   const a=fb.auth;
+   if(m==='forgot'){await a.sendPasswordResetEmail(email);toast('If that account exists, a reset email is on its way.');authView('login')}
+   else{
+    await a.setPersistence(remember?'local':'session');
+    if(m==='login')await a.signInWithEmailAndPassword(email,v.pw);
+    else{busy=true;try{const{user}=await a.createUserWithEmailAndPassword(email,v.pw);await fb.doc(user.uid).set({profile:info});await enter(user)}finally{busy=false}}
+   }
   }
  }catch(x){toast(x.message)}
  btn.disabled=false;btn.textContent=label;
@@ -193,7 +226,7 @@ const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(o=>`<opt
 function card(v){return`<div class="card rec" style="--c:${ST[v.st]}"><strong>${fd(v.d)}</strong><span class="tag">${v.st}</span><span>${TF.map(k=>ft(v.r[k])).join(' / ')}</span><span>${hr(v.x.w)} h</span><span class="mu">Day ${v.n}, month total ${hr(v.t)} h</span><span class="mu">${E(v.r.note)}</span><button data-d="${v.d}">Edit</button><button data-del="${v.d}">Delete</button></div>`}
 function bars(o,c){const max=Math.max(1,...Object.values(o));return Object.entries(o).map(([k,v])=>`<div class="bar" style="--c:${c?ST[k]:''}"><span>${k}</span><span><i style="display:block;height:100%;width:${v/max*100}%"></i></span><span>${+v.toFixed(2)}</span></div>`).join('')||'<p class="mu">No data in this range.</p>'}
 function go(p){
- if(p==='Logout'){if(!confirm('Log out?'))return;if(sb)sb.auth.signOut();else store.removeItem('at:session');return leave()}
+ if(p==='Logout'){if(!confirm('Log out?'))return;fb.auth.signOut();return leave()}
  page=p;
  $('#nav').innerHTML='<h3>🕒 Attendance Tracker</h3>'+PAGES.map(n=>`<button data-p="${n}" class="${n===p?'on':''}">${n}</button>`).join('');
  tick();
@@ -217,7 +250,7 @@ function go(p){
  }
  if(p==='Import / Export')h+=`<div class="row"><button data-x="">Export all CSV</button><button data-x="${key}">Export ${title}</button><button data-x="${y}">Export ${y}</button><button id="backup">Download JSON backup</button></div><div class="card"><label>Import CSV (in Google Sheets: File › Download › CSV)<input type="file" id="csv" accept=".csv"></label><label>Restore JSON backup<input type="file" id="json" accept=".json"></label><div id="prev"></div></div><p class="mu">Google Sheets is not connected. Transfer records by CSV.</p>`;
  if(p==='Settings')h+=`<form id="prefs" class="card"><div class="row">${chk('h24','24-hour time',D.p.h24)}${chk('dmy','Day/month/year dates',D.p.dmy)}${chk('mon','Week starts Monday',D.p.mon)}</div><label>Status when no times are entered<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label><br><button class="pri">Save settings</button></form>`;
- if(p==='My Profile')h+=`<form id="prof" class="card"><p><strong>${E(U.user_metadata?.name)}</strong></p>${person(U.user_metadata||{})}<p>Email: ${E(U.email)}<br>Created: ${fd(iso(new Date(U.created_at)))}<br>Account: ${sb?'Supabase cloud':'Local demo'}<br>Time format: ${D.p.h24?'24':'12'}-hour<br>Default shift: ${ft(D.s.i)} to ${ft(D.s.o)}</p><button class="pri">Save profile</button> <button type="button" data-p="Logout">Log out</button></form>`;
+ if(p==='My Profile')h+=`<form id="prof" class="card"><p><strong>${E(U.user_metadata?.name)}</strong></p>${person(U.user_metadata||{})}<p>Email: ${E(U.email)}<br>Created: ${fd(iso(new Date(U.created_at)))}<br>Account: Firebase cloud<br>Time format: ${D.p.h24?'24':'12'}-hour<br>Default shift: ${ft(D.s.i)} to ${ft(D.s.o)}</p><button class="pri">Save profile</button> <button type="button" data-p="Logout">Log out</button></form>`;
  $('#view').innerHTML=h;
 }
 function tick(){if(U)$('#hello').innerHTML=`Welcome, <strong>${E(U.user_metadata?.name||U.email)}</strong><br><span class="mu">${new Date().toLocaleString('en',{dateStyle:'full',timeStyle:'medium',hour12:!D.p.h24})}</span>`}
@@ -303,25 +336,37 @@ $('#app').onsubmit=async e=>{
  e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
  if(f.id==='sched'){if(!(v.req>0&&v.req<=18)||!(v.grace>=0))return toast('Check required hours and grace period.');D.s={...Object.fromEntries(TF.map(k=>[k,v[k]])),req:+v.req,grace:+v.grace,paid:!!v.paid,night:!!v.night,days:[0,1,2,3,4,5,6].filter(i=>v['d'+i])}}
  if(f.id==='prefs')D.p={def:v.def,h24:!!v.h24,dmy:!!v.dmy,mon:!!v.mon};
- if(f.id==='prof'){let m;try{m=meta(v)}catch(x){return toast(x.message)}if(sb){const q=await sb.auth.updateUser({data:m});if(q.error)return toast(q.error.message);U=q.data.user}else{U.user_metadata=m;const a=users();a[U.email]=U;localStorage.setItem('at:users',JSON.stringify(a))}}
+ if(f.id==='prof'){let m;try{m=meta(v)}catch(x){return toast(x.message)}if(fb){try{await fb.doc(U.id).set({profile:m},{mergeFields:['profile']});U.user_metadata=m}catch(x){return toast(x.message)}}}
  if(await save()){go(page);toast('Saved')}
 };
 
 /* ---------- theme, footer, cookies ---------- */
 const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
-function theme(light){document.body.classList.toggle('light',light);const b=$('#theme');b.textContent=light?'🌙':'☀️';b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');pref('at:theme',light?'light':'dark')}
+function theme(light){document.body.classList.toggle('light',light);const b=$('#theme');b.innerHTML=icon(light?'<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>');b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');pref('at:theme',light?'light':'dark')}
 $('#theme').onclick=()=>theme(!document.body.classList.contains('light'));theme(pref('at:theme')==='light');
 $('#cookie').hidden=!!pref('at:cookie');$('#ok').onclick=()=>{pref('at:cookie','1');$('#cookie').hidden=true};
-$('#mode').textContent=sb?'':'(demo mode: data stays in this browser)';
-function clock(){const n=new Date(),z='Asia/Manila';$('#pst').textContent=n.toLocaleString('en-US',{timeZone:z,dateStyle:'full',timeStyle:'medium'});$('#big').textContent=n.toLocaleTimeString('en-US',{timeZone:z})}
+function clock(){const n=new Date(),z='Asia/Manila';$('#pst').textContent=n.toLocaleString('en-US',{timeZone:z,dateStyle:'full',timeStyle:'medium'});}
 clock();setInterval(clock,1000);
-const INFO={terms:['Terms & Privacy','Use this app to keep your own attendance records and verify totals before relying on them for payroll. It collects your name, email, birthdate, gender and attendance entries. With cloud mode on, these are stored in Supabase; in demo mode they stay in this browser. Google sign-in shares your basic Google profile and email. You can export your records at any time. To delete your account, contact Accxs Creations.'],history:['Version History','v0.0.1: first release with sign-in, calendar, daily time records, schedules, reports, CSV and JSON tools, light and dark themes.'],cookies:['Cookie notice','This app uses browser storage for your sign-in session, theme, this notice and (in demo mode) your records. It sets no advertising or analytics cookies. Fonts and the sign-in library load from Google Fonts and jsDelivr, which receive standard request data.']};
-document.addEventListener('click',e=>{const k=e.target.dataset?.info;if(!k)return;$('#dlg').innerHTML=`<h2>${E(INFO[k][0])}</h2><p>${E(INFO[k][1])}</p><br><button id="close">Close</button>`;$('#dlg').showModal()});
+const LEGAL=[['terms','Terms of use',['Attendance Tracker is for keeping your own timekeeping and attendance records.','Provide accurate account details and keep your password private.','Do not try to access, change or disrupt another person’s account or the service.','Hours, lateness and overtime depend on your entries and schedule. Verify them before using them for payroll or disputes.','These records do not replace your employer’s official timekeeping system unless your employer says so.','The service is provided as is. Features may change, and it may sometimes be unavailable.']],
+['collect','Information we collect',['Account details: name, email address, birthdate and gender.','Work data: schedules, check in, break and check out times, statuses and notes.','Google sign-in: your basic profile and email address.','Passwords are handled by Firebase Authentication and are not saved with your records.','Avoid putting sensitive details, such as medical information, in notes unless you need to.']],
+['use','How your information is used and stored',['To sign you in and show your dashboard, calendar and reports.','Stored in Google Firebase, with access rules that limit each account to its own data.','The site’s administrator can access stored data through the Firebase console.','This app does not sell your information or use it for advertising.','Export a backup regularly. No system can promise that data will never be lost.']],
+['cookies','Cookies and browser storage',['Browser storage keeps you signed in.','It also remembers your theme and your cookie notice choice.','This app sets no advertising or analytics cookies.','Google (sign-in and fonts) and jsDelivr (code libraries) receive standard request data.','Clearing your browser data signs you out and resets these preferences.']],
+['rights','Your rights',['Under the Philippine Data Privacy Act of 2012, you may ask what data is held about you.','You may ask for it to be corrected or deleted, and you may object to its processing.','You can edit your profile and export your records inside the app.','For account deletion or privacy concerns, contact Accxs Creations.','You may also raise a complaint with the National Privacy Commission.']],
+['changes','Changes to these terms',['This page may be updated as features change.','The date at the top shows the latest revision.','Continuing to use the app after an update means you accept the revised terms.']]];
+function showPage(k){const h=k==='history';$('#page').innerHTML=`<div><button id="back">← Back</button><h1>${h?'Version History':'Terms & Privacy'}</h1>${h?'<div class="card"><h3>v0.0.1</h3><p>Accounts, calendar, daily time records, schedules, reports, CSV and JSON tools, light and dark themes.</p></div>':'<p class="mu">Last updated December 11, 2026</p>'+LEGAL.map(([id,t,x])=>`<details class="card" id="L${id}" open><summary>${t}</summary><ul>${x.map(i=>`<li>${i}</li>`).join('')}</ul></details>`).join('')}</div>`;$('#page').hidden=false;$('#page').scrollTop=0;if(k==='cookies')$('#Lcookies').scrollIntoView()}
+document.addEventListener('click',e=>{const k=e.target.dataset?.info;if(k)showPage(k);if(e.target.id==='back')$('#page').hidden=true});
+
+const cv=$('#circuit'),g=cv.getContext('2d');let traces=[];
+function layout(){cv.width=innerWidth;cv.height=innerHeight;traces=Array.from({length:Math.ceil(innerWidth/32)},()=>{let x=Math.random()*innerWidth,y=Math.random()*innerHeight;const p=[[x,y]];for(let i=0;i<4;i++){const d=(Math.random()<.5?-1:1)*(40+Math.random()*90);if(i%3===0)x+=d;else if(i%3===1){x+=d;y+=Math.abs(d)}else y+=d;p.push([x,y])}return{p,o:Math.random()}})}
+function draw(t){g.clearRect(0,0,cv.width,cv.height);for(const{p,o}of traces){g.beginPath();p.forEach(q=>g.lineTo(...q));g.lineWidth=1.5;g.strokeStyle='#4a97b566';g.setLineDash([]);g.stroke();g.setLineDash([26,600]);g.lineDashOffset=-((t/9+o*626)%626);g.lineWidth=2.5;g.strokeStyle='#ffbd59';g.stroke();g.fillStyle='#7ee0ff99';for(const q of[p[0],p[4]]){g.beginPath();g.arc(...q,3,0,7);g.fill()}}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(draw)}
+layout();draw(0);onresize=()=>{layout();if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw(0)};
+
+/* ---------- card glow ---------- */
+document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
 
 /* ---------- start ---------- */
 authView('login');
-if(sb)sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>{if(ev==='PASSWORD_RECOVERY'){if(U)leave();authView('reset')}else if(ev==='INITIAL_SESSION'&&s&&!location.hash.includes('recovery'))enter(s.user);else if(ev==='SIGNED_OUT'&&U){leave();toast('Session ended. Log in again.')}}));
-else{const u=users()[store.getItem('at:session')];if(u)enter(u)}
+if(fb)fb.auth.onAuthStateChanged(u=>{if(busy)return;if(u)enter(u);else if(U){leave();toast('Signed out')}});
 </script>
 </body>
 </html>
