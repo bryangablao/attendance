@@ -87,6 +87,20 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @keyframes aurora{to{transform:translate(6%,-4%) scale(1.08)}}
 .light::before{opacity:.45}.light::after{background-image:radial-gradient(#0a0f1f1f 1px,transparent 1.5px)}
 @media print{body::before,body::after{display:none}}
+*::-webkit-scrollbar{width:10px;height:10px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--em) 35%,transparent);background-clip:padding-box;border:3px solid transparent;border-radius:10px}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--em) 35%,transparent) transparent}}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--em);box-shadow:0 0 0 3px color-mix(in srgb,var(--em) 22%,transparent)}
+dialog{border-radius:22px;padding:26px;border-top:3px solid var(--em);background:var(--card);box-shadow:0 30px 90px #000a}dialog[open]{animation:in .25s}dialog::backdrop{background:#000a;backdrop-filter:blur(6px)}#ask{width:min(420px,92vw)}#ask .row{justify-content:flex-end;margin:20px 0 0}
+nav{padding:16px 12px;gap:3px}nav button{display:flex;align-items:center;gap:12px;border-radius:12px;color:var(--mu)}nav button svg{flex:none}nav button:hover{background:var(--card);color:var(--tx)}nav button.on{background:linear-gradient(90deg,color-mix(in srgb,var(--em) 25%,transparent),transparent);color:var(--tx)}nav button.on svg{color:var(--em)}
+nav small{color:var(--mu);margin:12px 10px 2px;font-size:11px;font-weight:700}.logo,.me{display:flex;align-items:center;gap:10px;font-weight:700;line-height:1.2}.logo b,.me b{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#4a97b5,#ffbd59);color:#08121a}.me{margin-top:auto;padding:10px 4px;font-size:13px;overflow-wrap:anywhere}
+@media(min-width:761px){#app{grid-template-columns:236px minmax(0,1fr)}#app.mini{grid-template-columns:74px minmax(0,1fr)!important}.mini nav{display:flex}.mini nav span,.mini nav small{display:none}.mini nav button{justify-content:center}}
+main header{align-items:center;padding-right:44px}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px;padding:24px;background-image:linear-gradient(120deg,#4a97b540,transparent 60%,#ffbd5926)}.banner h2{font-size:28px;margin:0}.banner .row{margin:14px 0 0}
+.gauge{width:128px;height:128px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--card) 76%,transparent 78%),conic-gradient(var(--em) var(--p),var(--line) 0)}.gauge b{font-size:26px}
+#view h3{margin:4px 0 10px}.week{display:grid;grid-template-columns:repeat(7,minmax(76px,1fr));gap:8px;overflow-x:auto;padding:4px 0 14px}.week button{display:grid;gap:2px;border-bottom:4px solid var(--c);border-radius:14px}.week b{font-size:22px}.week small{font-size:10px}.week button:hover{transform:translateY(-4px)}
+.stats .card{border-top:3px solid var(--c);background-image:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 65%)}
+.rec:hover{transform:translateX(4px)}
+body.in footer{padding:6px 24px;font-size:11px;align-items:center}body.in footer h4{display:none}
 </style>
 </head>
 <body>
@@ -106,7 +120,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <section id="page" hidden></section>
 <button id="theme"></button>
 <div id="cookie" class="card" hidden><p>This site uses browser storage to keep you signed in and remember your settings. No advertising or tracking cookies are set by this app.</p><button class="pri" id="ok">Got it</button> <a data-info="cookies">Details</a></div>
-<dialog id="dlg"></dialog><div id="toast" class="card" role="status" hidden></div>
+<dialog id="dlg"></dialog><dialog id="ask"></dialog><div id="toast" class="card" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -186,7 +200,7 @@ async function enter(u){
  U=u;D=Object.assign(fresh(),data);
  $('#auth').hidden=true;$('#app').hidden=false;go('Dashboard');toast('Signed in');
 }
-function leave(){U=D=null;$('#dlg').close();$('#view').innerHTML='';filt={m:'',y:'',s:'',q:'',asc:false};range=sheet=pending=null;cur=new Date();$('#hello').innerHTML='';$('#app').hidden=true;$('#auth').hidden=false;authView('login')}
+function leave(){U=D=null;$('#dlg').close();$('#view').innerHTML='';filt={m:'',y:'',s:'',q:'',asc:false};range=sheet=pending=null;cur=new Date();$('#hello').innerHTML='';document.body.classList.remove('in');$('#ask').close();$('#app').hidden=true;$('#auth').hidden=false;authView('login')}
 
 /* ---------- authentication ---------- */
 const SETUP='Sign-in is not available yet. The site setup is not finished.';
@@ -241,13 +255,22 @@ const chk=(n,l,v)=>`<label style="display:flex"><input type="checkbox" name="${n
 const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('');
 function card(v){return`<div class="card rec" style="--c:${ST[v.st]}"><strong>${fd(v.d)}</strong><span class="tag">${v.st}</span><span>${TF.map(k=>ft(v.r[k])).join(' / ')}</span><span>${hr(v.x.w)} h</span><span class="mu">Day ${v.n}, month total ${hr(v.t)} h</span><span class="mu">${E(v.r.note)}</span><button data-d="${v.d}">Edit</button><button data-del="${v.d}">Delete</button></div>`}
 function bars(o,c){const max=Math.max(1,...Object.values(o));return Object.entries(o).map(([k,v])=>`<div class="bar" style="--c:${c?ST[k]:''}"><span>${k}</span><span><i style="display:block;height:100%;width:${v/max*100}%"></i></span><span>${+v.toFixed(2)}</span></div>`).join('')||'<p class="mu">No data in this range.</p>'}
+function ask(title,text,yes='Confirm',no='Cancel'){return new Promise(done=>{const d=$('#ask');d.innerHTML=`<h2>${E(title)}</h2><p class="mu">${E(text)}</p><form method="dialog" class="row"><button value="no">${no}</button><button value="yes" class="pri">${yes}</button></form>`;d.returnValue='';d.onclose=()=>done(d.returnValue==='yes');d.showModal()})}
+const NAV={Dashboard:'<path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/>',Calendar:'<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>',Records:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',Schedule:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',Reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','Import / Export':'<path d="M8 4v14l-4-4M16 20V6l4 4"/>',Settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','My Profile':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',Logout:'<path d="M10 4H4v16h6M16 8l4 4-4 4M20 12H9"/>'};
 function go(p){
- if(p==='Logout'){if(!confirm('Log out?'))return;fb.auth.signOut();return leave()}
+ if(p==='Logout')return void ask('Log out?','Your saved records stay in your account. You can sign in again anytime.','Log out','Stay').then(ok=>{if(ok){leave();fb.auth.signOut()}});
+ document.body.classList.add('in');
  page=p;
- $('#nav').innerHTML='<h3>🕒 Attendance Tracker</h3>'+PAGES.map(n=>`<button data-p="${n}" class="${n===p?'on':''}">${n}</button>`).join('');
+ const who=U.user_metadata?.name||U.email;
+ $('#nav').innerHTML=`<div class="logo"><b>${icon(NAV.Schedule)}</b><span>Attendance Tracker</span></div>`+PAGES.map(n=>`${{Dashboard:'<small>Workspace</small>',Reports:'<small>Tools</small>',Settings:'<small>Account</small>'}[n]||''}<button data-p="${n}" title="${n}" class="${n===p?'on':''}">${icon(NAV[n])}<span>${n}</span></button>`).join('')+`<div class="me"><b>${E(who[0].toUpperCase())}</b><span>${E(who)}</span></div>`;
  tick();
  let h=`<h2>${p}</h2>`;const all=rows(),y=cur.getFullYear(),mo=cur.getMonth(),key=iso(cur).slice(0,7),title=cur.toLocaleString('en',{month:'long',year:'numeric'});
- if(p==='Dashboard'){const a=all.filter(v=>v.d.startsWith(iso(new Date()).slice(0,7)));h+=`<div class="row"><button class="pri" data-d="${iso(new Date())}">Record today</button></div><p class="mu">This month</p><div class="grid">${stats(a)}</div>${a.slice(-5).reverse().map(card).join('')||'<p class="mu">No records yet this month. Record today or import a CSV.</p>'}`}
+ if(p==='Dashboard'){
+  const now=new Date(),t=iso(now),a=all.filter(v=>v.d.startsWith(t.slice(0,7))),today=all.find(v=>v.d===t);
+  const due=a.filter(v=>!['REST DAY','HOLIDAY'].includes(v.st)),rate=due.length?Math.round(due.filter(v=>!['ABSENT','ON LEAVE'].includes(v.st)).length/due.length*100):0;
+  const week=[6,5,4,3,2,1,0].map(n=>{const d=new Date(now);d.setDate(d.getDate()-n);const k=iso(d),r=D.r[k],st=r&&status(k,r);return`<button data-d="${k}" style="--c:${ST[st]||'var(--line)'}"><small>${d.toLocaleString('en',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${st||'No record'}</small></button>`}).join('');
+  h=`<div class="banner card"><div><h2>Good ${now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'}, ${E((U.user_metadata?.first||U.user_metadata?.name||'there').split(' ')[0])}</h2><p class="mu">${today?`Today is marked ${today.st}, ${hr(today.x.w)} hours worked.`:'You have not recorded today yet.'}</p><div class="row"><button class="pri" data-d="${t}">${today?'Edit today':'Record today'}</button><button data-p="Calendar">Open calendar</button><button data-p="Reports">View reports</button></div></div><div class="gauge" style="--p:${rate}%"><b>${rate}%</b><small>attendance</small></div></div><h3>Last 7 days</h3><div class="week">${week}</div><h3>This month</h3><div class="grid stats">${stats(a)}</div><h3>Recent records</h3>${a.slice(-5).reverse().map(card).join('')||'<div class="card mu">Nothing yet this month. Record today or import a CSV file.</div>'}`;
+ }
  if(p==='Calendar'){
   const off=(new Date(y,mo,1).getDay()-(D.p.mon?1:0)+7)%7,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];if(D.p.mon)wd.push(wd.shift());
   h+=`<div class="row"><button data-nav="-12" aria-label="Previous year">«</button><button data-nav="-1" aria-label="Previous month">‹</button><strong>${title}</strong><button data-nav="1" aria-label="Next month">›</button><button data-nav="12" aria-label="Next year">»</button></div><div class="cal">${wd.map(d=>`<span>${d}</span>`).join('')}${'<span></span>'.repeat(off)}`;
@@ -267,7 +290,7 @@ function go(p){
  if(p==='Import / Export')h+=`<div class="row"><button data-x="">Export all CSV</button><button data-x="${key}">Export ${title}</button><button data-x="${y}">Export ${y}</button><button id="backup">Download JSON backup</button></div><div class="card"><label>Import CSV (in Google Sheets: File › Download › CSV)<input type="file" id="csv" accept=".csv"></label><label>Restore JSON backup<input type="file" id="json" accept=".json"></label><div id="prev"></div></div><p class="mu">Google Sheets is not connected. Transfer records by CSV.</p>`;
  if(p==='Settings')h+=`<form id="prefs" class="card"><div class="row">${chk('h24','24-hour time',D.p.h24)}${chk('dmy','Day/month/year dates',D.p.dmy)}${chk('mon','Week starts Monday',D.p.mon)}</div><label>Status when no times are entered<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label><br><button class="pri">Save settings</button></form>`;
  if(p==='My Profile')h+=`<form id="prof" class="card"><p><strong>${E(U.user_metadata?.name)}</strong></p>${person(U.user_metadata||{})}<p>Email: ${E(U.email)}<br>Created: ${fd(iso(new Date(U.created_at)))}<br>Account: Firebase cloud<br>Time format: ${D.p.h24?'24':'12'}-hour<br>Default shift: ${ft(D.s.i)} to ${ft(D.s.o)}</p><button class="pri">Save profile</button> <button type="button" data-p="Logout">Log out</button></form>`;
- $('#view').innerHTML=h;
+ $('#view').innerHTML=h;const vw=$('#view');vw.style.animation='none';vw.offsetWidth;vw.style.animation='';
 }
 function tick(){if(U)$('#hello').innerHTML=`Welcome, <strong>${E(U.user_metadata?.name||U.email)}</strong><br><span class="mu">${new Date().toLocaleString('en',{dateStyle:'full',timeStyle:'medium',hour12:!D.p.h24})}</span>`}
 setInterval(tick,1000);
@@ -286,7 +309,7 @@ $('#dlg').onclick=e=>{if(e.target.id==='close')$('#dlg').close();if(e.target.id=
 $('#dlg').onsubmit=async e=>{
  e.preventDefault();const[d,r]=read(),from=$('#day').dataset.d,x=calc(r);
  if(!d)return toast('Choose a date.');if(x.err)return toast(x.err);
- if(d!==from&&D.r[d]&&!confirm('A record exists for '+fd(d)+'. Replace it?'))return;
+ if(d!==from&&D.r[d]&&!await ask('Replace record?','A record already exists for '+fd(d)+'.','Replace'))return;
  if(d!==from)delete D.r[from];D.r[d]=r;
  if(await save()){$('#dlg').close();go(page);toast('Record saved')}
 };
@@ -316,7 +339,7 @@ function checkImport(){
  pending=good;
  $('#res').innerHTML=`<p>${Object.keys(good).length} valid dates, ${dup} already saved, ${rep} repeated in file (last one wins), ${bad.length} invalid${bad.length?' (rows '+bad.slice(0,20).join(', ')+')':''}.</p>${Object.entries(good).slice(0,5).map(([d,r])=>`<p class="mu">${fd(d)}: ${TF.map(k=>ft(r[k])).join(' / ')} ${r.st}</p>`).join('')}<button class="pri" id="doimport">Import records</button>`;
 }
-async function merge(inc){const dup=Object.keys(inc).filter(d=>D.r[d]).length,over=dup&&confirm(`${dup} dates already have records. OK = overwrite them, Cancel = keep existing and add only new dates.`);for(const d in inc)if(!D.r[d]||over)D.r[d]=inc[d];if(await save()){go(page);toast('Records imported')}}
+async function merge(inc){const dup=Object.keys(inc).filter(d=>D.r[d]).length,over=dup&&await ask('Duplicate dates',`${dup} dates already have records. New dates will be added either way.`,'Overwrite','Keep existing');for(const d in inc)if(!D.r[d]||over)D.r[d]=inc[d];if(await save()){go(page);toast('Records imported')}}
 
 /* ---------- events ---------- */
 $('#menu').onclick=()=>$('#app').classList.toggle('mini');
@@ -324,7 +347,7 @@ $('#app').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;const x=b.dataset;
  if(x.p)go(x.p);
  if(x.d)edit(x.d);
- if(x.del&&confirm('Delete the record for '+fd(x.del)+'?')){delete D.r[x.del];if(await save()){go(page);toast('Record deleted')}}
+ if(x.del&&await ask('Delete record?','This removes the record for '+fd(x.del)+'.','Delete')){delete D.r[x.del];if(await save()){go(page);toast('Record deleted')}}
  if(x.nav){cur=new Date(cur.getFullYear(),cur.getMonth()+ +x.nav,1);go(page)}
  if(x.r){const n=new Date(),Y=n.getFullYear(),M=n.getMonth(),a=new Date(n);a.setDate(n.getDate()-(n.getDay()-(D.p.mon?1:0)+7)%7);const z=new Date(a);z.setDate(a.getDate()+6);range={Today:[iso(n),iso(n)],Week:[iso(a),iso(z)],Month:[iso(new Date(Y,M,1)),iso(new Date(Y,M+1,0))],Year:[Y+'-01-01',Y+'-12-31']}[x.r];go(page)}
  if(b.id==='sort'){filt.asc=!filt.asc;go(page)}
