@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance Tracker</title>
+<meta name="description" content="Smart timekeeping: daily time records, working hours, schedules and reports.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🕒</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1330;--card:#182046;--line:#303a6b;--tx:#f3f4ff;--mu:#a9b1d9;--em:#ffbd59}
+.light{color-scheme:light;--bg:#f2f4fd;--card:#fff;--line:#d9ddf0;--tx:#151b3d;--mu:#555e88;--em:#9a5500}.light .pri{color:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.6 Figtree,system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(900px 600px at 0 0,#6a5cff38,transparent),radial-gradient(800px 600px at 100% 100%,#ff8a5b2b,transparent);background-attachment:fixed}h1,h2,h3,.card b{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+input,select,button,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 11px;max-width:100%}
+button{cursor:pointer}button:hover{border-color:var(--em)}
+.pri{background:var(--em);color:#03140c;border:0;font-weight:700}
+label{display:grid;gap:4px;color:var(--mu);font-size:13px}label>*{color:var(--tx)}
+h1{font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.03em}h2{margin-bottom:16px}
+.mu{color:var(--mu)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.card b{font-size:26px;display:block;color:var(--c,var(--tx))}
+#auth{min-height:90vh;display:grid;grid-template-columns:1.1fr minmax(0,460px);gap:6vw;align-items:center;max-width:1180px;margin:auto;padding:70px 24px 30px}
+#auth form{display:grid;gap:13px;padding:32px;border-radius:24px;box-shadow:0 30px 70px #0004;animation:in .6s}
+#auth form .grid{grid-template-columns:1fr 1fr;margin:0;gap:10px}label input,label select{width:100%;min-width:0}label input[type=checkbox]{width:auto}
+.shift{margin-top:28px;padding:24px;border-radius:24px}#big{font-size:46px}.ribbon{display:flex;gap:4px;height:14px;margin:14px 0 6px}.ribbon i{flex:4;border-radius:7px;background:linear-gradient(90deg,#7c6cff,var(--em))}.ribbon i+i{flex:1;background:var(--line)}.ribbon i+i+i{flex:4;background:linear-gradient(90deg,var(--em),#ff7d66)}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;font-size:13px;color:var(--mu)}footer a{margin:0 8px}#theme{position:fixed;top:14px;right:14px;z-index:5;width:42px;height:42px;border-radius:50%;padding:0}#cookie{position:fixed;left:14px;bottom:14px;max-width:360px;z-index:8;box-shadow:0 10px 40px #0006}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}@keyframes spin{to{transform:rotate(360deg)}}
+a{color:var(--em);cursor:pointer}
+#app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.mini{grid-template-columns:0 1fr!important}.mini nav{display:none}
+nav{border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:4px}
+nav button{text-align:left;border:0;background:none}nav button.on{background:var(--card);box-shadow:inset 3px 0 var(--em);color:var(--em)}
+main{padding:20px;min-width:0}#view{animation:in .3s}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal button{min-height:66px;text-align:left;padding:6px;vertical-align:top;border-bottom:4px solid var(--c,var(--line));overflow:hidden;font-size:12px}
+.cal .today{outline:2px solid var(--em)}
+.rec{border-left:4px solid var(--c);margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.tag{color:var(--c);font-weight:700}
+.bar{display:grid;grid-template-columns:90px 1fr 60px;gap:8px;font-size:13px;margin:4px 0}.bar i{background:var(--c,var(--em));border-radius:4px;transition:width .5s}
+dialog{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(560px,94vw);margin:auto}dialog::backdrop{background:#000b}
+#toast{position:fixed;bottom:16px;right:16px;max-width:90vw;z-index:9}
+[hidden]{display:none!important}
+@media(max-width:760px){#auth{grid-template-columns:1fr}#app{grid-template-columns:1fr}.mini nav{display:flex}nav{display:none;flex-direction:row;flex-wrap:wrap}.mini nav{border-bottom:1px solid var(--line)}.mini{grid-template-columns:1fr!important}.cal button{min-height:48px;font-size:10px;padding:3px}}
+@media print{nav,header,.row,#toast{display:none!important}#app{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<section id="auth">
+ <div>
+  <h1>Attendance Tracker</h1><p><strong>Every Hour Counts.</strong> Smart timekeeping. Simplified management.</p>
+  <p class="mu">Track daily schedules, monitor working hours and keep your timekeeping history in one workspace.</p>
+  <div class="card shift"><b id="big"></b><div class="ribbon" aria-hidden="true"><i></i><i></i><i></i></div><span class="mu">Sample shift: 8 AM to 5 PM with a 1-hour lunch</span></div>
+ </div>
+ <form id="form" class="card" novalidate></form>
+</section>
+<div id="app" hidden>
+ <nav id="nav"></nav>
+ <main><header class="row"><button id="menu" aria-label="Toggle menu">☰</button><div id="hello"></div></header><div id="view"></div></main>
+</div>
+<footer><div>© 2025–2026 Accxs Creations. All rights reserved.</div><div>Philippine Standard Time — <span id="pst"></span></div><div>Current version: v0.0.1 <span id="mode"></span></div><div><a data-info="terms">Terms &amp; Privacy</a>·<a data-info="history">Version History</a>·<a data-info="cookies">Cookie notice</a></div></footer>
+<button id="theme"></button>
+<div id="cookie" class="card" hidden><p>This site uses browser storage to keep you signed in and remember your settings. No advertising or tracking cookies are set by this app.</p><button class="pri" id="ok">Got it</button> <a data-info="cookies">Details</a></div>
+<dialog id="dlg"></dialog><div id="toast" class="card" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* CLOUD MODE: paste your Supabase Project URL and ANON (public) key. Never the service_role key.
+Run once in the Supabase SQL editor:
+create table tracker(user_id uuid primary key references auth.users on delete cascade, data jsonb not null);
+alter table tracker enable row level security;
+create policy own on tracker for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+For Google sign-in: enable Authentication > Providers > Google and paste a Google Cloud OAuth client ID and secret there (not in this file).
+Then set Authentication > URL Configuration > Site URL to your GitHub Pages address. */
+const SB_URL='', SB_KEY='';
+
+const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST={PRESENT:'#2fd08c',ABSENT:'#ef5b5b',LATE:'#f29b38','HALF DAY':'#e5c94b','ON LEAVE':'#4c9bf5','REST DAY':'#8b9490',HOLIDAY:'#a77bf3',OVERTIME:'#c264e8'};
+const TF=['i','bo','bi','o'], TL=['Check in','Break out','Break in','Check out'];
+let U=null, D=null, remember=true, page='Dashboard', cur=new Date(), filt={m:'',y:'',s:'',q:'',asc:false}, range=null;
+const store={getItem:k=>localStorage.getItem(k)??sessionStorage.getItem(k),setItem:(k,v)=>(remember?localStorage:sessionStorage).setItem(k,v),removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)}};
+const sb=SB_URL&&SB_KEY&&window.supabase?supabase.createClient(SB_URL,SB_KEY,{auth:{storage:store}}):null;
+const fresh=()=>({r:{},s:{i:'08:00',bo:'12:00',bi:'13:00',o:'17:00',req:8,paid:false,grace:5,night:true,days:[1,2,3,4,5]},p:{h24:false,dmy:false,mon:false,light:false,def:'ABSENT'}});
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t.x);t.x=setTimeout(()=>t.hidden=true,4000)}
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const day=s=>new Date(s+'T00:00');
+const fd=s=>{const[y,m,d]=s.split('-');return D.p.dmy?`${d}/${m}/${y}`:`${m}/${d}/${y}`};
+const ft=t=>{if(!t)return'—';if(D.p.h24)return t;const[h,m]=t.split(':');return`${h%12||12}:${m} ${h<12?'AM':'PM'}`};
+const hr=m=>m==null?'—':(m/60).toFixed(2);
+
+/* ---------- calculations (minutes) ---------- */
+const mn=t=>{const[h,m]=t.split(':');return h*60+ +m};
+const span=(a,b)=>(mn(b)-mn(a)+1440)%1440;
+const near=(a,b)=>(mn(b)-mn(a)+2160)%1440-720;
+function calc(r){
+ const s=r.sch||D.s, x={w:null,br:0,late:0,early:0,ot:0,err:'',sh:null};
+ if(s.i&&s.o)x.sh=Math.max(0,span(s.i,s.o)-(!s.paid&&s.bo&&s.bi?span(s.bo,s.bi):0));
+ const work=!['ABSENT','REST DAY','HOLIDAY','ON LEAVE'].includes(r.st);
+ if(r.i&&s.i&&work){const l=near(s.i,r.i);if(l>s.grace)x.late=l}
+ if(r.o&&s.o&&work)x.early=Math.max(0,-near(s.o,r.o));
+ if(!!r.bo!=!!r.bi)x.err='Enter both break times.';
+ if(r.i&&r.o){
+  const d=span(r.i,r.o);
+  if(r.bo&&r.bi){x.br=span(r.bo,r.bi);if(span(r.i,r.bo)+x.br>d)x.err='Break times must fall between check in and check out.'}
+  if(!s.night&&mn(r.o)<mn(r.i))x.err='Check out is before check in (overnight shifts are off).';
+  if(d>1080)x.err='Shift is over 18 hours. Check the times.';
+  if(!x.err&&r.st!=='ABSENT'){x.w=d-(s.paid?0:x.br);x.ot=Math.max(0,x.w-s.req*60)}
+ }
+ return x;
+}
+function suggest(date,r){
+ const x=calc(r), s=r.sch||D.s;
+ if(!r.i)return s.days.includes(day(date).getDay())?D.p.def:'REST DAY';
+ if(x.w!=null&&x.w<s.req*30)return'HALF DAY';
+ return x.late?'LATE':x.ot?'OVERTIME':'PRESENT';
+}
+const status=(d,r)=>r.st||suggest(d,r);
+/* rows with running day count and hours per month */
+function rows(){let m='',n=0,t=0;return Object.keys(D.r).sort().map(d=>{const r=D.r[d],st=status(d,r),x=calc({...r,st});if(d.slice(0,7)!==m){m=d.slice(0,7);n=t=0}if(!['REST DAY','HOLIDAY'].includes(st))n++;t+=x.w||0;return{d,r,st,x,n,t}})}
+function stats(a){
+ const c=f=>a.filter(f).length, sum=k=>a.reduce((n,v)=>n+(v.x[k]||0),0), w=c(v=>v.x.w!=null);
+ return[['Working days',c(v=>!['REST DAY','HOLIDAY'].includes(v.st))],['Present days',c(v=>['PRESENT','LATE','OVERTIME','HALF DAY'].includes(v.st)),'PRESENT'],['Absent days',c(v=>v.st==='ABSENT'),'ABSENT'],['Late arrivals',c(v=>v.x.late||v.st==='LATE'),'LATE'],['Leave days',c(v=>v.st==='ON LEAVE'),'ON LEAVE'],['Total hours',hr(sum('w'))],['Average daily hours',hr(w?sum('w')/w:0)],['Overtime hours',hr(sum('ot')),'OVERTIME']].map(([l,v,k])=>`<div class="card" style="--c:${ST[k]||'var(--tx)'}"><b>${v}</b>${l}</div>`).join('');
+}
+
+/* ---------- storage ---------- */
+async function save(){
+ try{
+  if(sb){const{error}=await sb.from('tracker').upsert({user_id:U.id,data:D});if(error)throw error}
+  else localStorage.setItem('at:'+U.id,JSON.stringify(D));
+  return true;
+ }catch(e){toast('Not saved: '+e.message);return false}
+}
+async function enter(u){
+ let data;
+ if(sb){const q=await sb.from('tracker').select('data').eq('user_id',u.id).maybeSingle();if(q.error)return toast('Could not load records: '+q.error.message);data=q.data?.data}
+ else data=JSON.parse(localStorage.getItem('at:'+u.id)||'null');
+ U=u;D=Object.assign(fresh(),data);
+ $('#auth').hidden=true;$('#app').hidden=false;go('Dashboard');toast('Signed in');
+}
+function leave(){U=D=null;$('#dlg').close();$('#view').innerHTML='';$('#app').hidden=true;$('#auth').hidden=false;authView('login')}
+
+/* ---------- authentication ---------- */
+const users=()=>JSON.parse(localStorage.getItem('at:users')||'{}');
+const hash=async(p,salt)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+p)))].join('.');
+const field=(n,l,t)=>`<label>${l}<input name="${n}" type="${t}" required></label>`;
+function person(u){const f=(n,l,t='text')=>`<label>${l}<input name="${n}" type="${t}" value="${E(u[n])}"></label>`;return`<div class="grid">${f('first','First name')}${f('middle','Middle name (optional)')}${f('last','Last name')}${f('suffix','Suffix (optional)')}${f('birth','Birthdate','date')}<label>Gender<select name="gender">${opts(['Female','Male','Non-binary','Prefer not to say'],u.gender,'Select')}</select></label></div>`}
+function meta(v){const m={};for(const k of['first','middle','last','suffix','birth','gender'])m[k]=(v[k]||'').trim();if(!m.first||!m.last)throw Error('Enter your first and last name.');if(!m.birth||m.birth<'1900-01-01'||m.birth>iso(new Date()))throw Error('Enter a valid birthdate.');if(!m.gender)throw Error('Select a gender option.');m.name=m.full_name=[m.first,m.middle,m.last,m.suffix].filter(Boolean).join(' ');return m}
+function authView(m){
+ const f=$('#form');f.dataset.m=m;
+ f.innerHTML=`<h2>${{login:'Welcome back',register:'Create account',forgot:'Reset password',reset:'New password'}[m]}</h2>
+ <p class="mu">Your personal timekeeping space. Record each shift, see your hours add up and keep your attendance history organized.</p>
+ ${m==='register'?person({}):''}${m!=='reset'?field('email','Email address','email'):''}
+ ${m!=='forgot'?field('pw','Password','password'):''}${m==='register'||m==='reset'?field('pw2','Confirm password','password')+'<small id="str" class="mu">Use 8+ characters with letters and numbers.</small>':''}
+ ${m!=='forgot'?'<a id="show">Show / hide password</a>':''}
+ ${m==='login'?'<label style="display:flex"><input type="checkbox" name="rem" checked> Remember me</label>':''}
+ <button class="pri">${{login:'Log in',register:'Register',forgot:'Send recovery email',reset:'Save password'}[m]}</button>
+ ${m==='login'?'<a data-m="register">Don’t have an account? Register</a><a data-m="forgot">Forgot password?</a>':'<a data-m="login">Back to login</a>'}${m==='login'||m==='register'?'<button type="button" id="google">Continue with Google</button>':''}`;
+}
+$('#form').onclick=async e=>{if(e.target.id==='google'){if(!sb)return toast('Google sign-in is not set up yet. The site owner needs to connect Supabase.');const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)toast(error.message)}if(e.target.dataset.m&&e.target.tagName==='A')authView(e.target.dataset.m);if(e.target.id==='show')e.currentTarget.querySelectorAll('[name^=pw]').forEach(i=>i.type=i.type==='text'?'password':'text')};
+$('#form').oninput=e=>{const s=$('#str');if(s&&e.target.name==='pw'){const p=e.target.value,n=[p.length>7,/[a-z]/i.test(p),/\d/.test(p),/[^a-z0-9]/i.test(p),p.length>11].filter(Boolean).length;s.textContent='Strength: '+['very weak','weak','weak','fair','good','strong'][n]}};
+$('#form').onsubmit=async e=>{
+ e.preventDefault();
+ const f=e.target,m=f.dataset.m,v=Object.fromEntries(new FormData(f)),btn=f.querySelector('.pri'),label=btn.textContent;
+ const email=(v.email||'').trim().toLowerCase();
+ try{
+  if(m!=='reset'&&!/^\S+@\S+\.\S+$/.test(email))throw Error('Enter a valid email address.');
+  if(m!=='forgot'&&!v.pw)throw Error('Enter your password.');
+  const info=m==='register'?meta(v):null;
+  if('pw2'in v){if(!/^(?=.*[a-z])(?=.*\d).{8,}$/i.test(v.pw))throw Error('Password needs 8+ characters with letters and numbers.');if(v.pw!==v.pw2)throw Error('Passwords do not match.')}
+  btn.disabled=true;btn.textContent='Please wait…';remember=m!=='login'||!!v.rem;
+  if(sb){
+   const a=sb.auth;
+   const q=m==='login'?await a.signInWithPassword({email,password:v.pw}):m==='register'?await a.signUp({email,password:v.pw,options:{data:info,emailRedirectTo:location.href.split('#')[0]}}):m==='forgot'?await a.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]}):await a.updateUser({password:v.pw});
+   if(q.error)throw q.error;
+   if(m==='register'&&q.data.user?.identities?.length===0)throw Error('That email is already registered.');
+   if(m==='login')await enter(q.data.user);
+   else{toast(m==='register'?'Registered. Check your email if confirmation is on, then log in.':m==='forgot'?'If that account exists, a recovery email is on its way.':'Password updated. Log in again.');if(m==='reset')await a.signOut();authView('login')}
+  }else{
+   const all=users(),u=all[email];
+   if(m==='forgot')throw Error('Email recovery needs Supabase to be configured.');
+   if(m==='register'){if(u)throw Error('That email is already registered.');const id=crypto.randomUUID();all[email]={id,email,salt:id,pw:await hash(v.pw,id),user_metadata:info,created_at:new Date().toISOString()};localStorage.setItem('at:users',JSON.stringify(all));toast('Account created. Log in.');authView('login')}
+   else{if(!u||u.pw!==await hash(v.pw,u.salt))throw Error('Wrong email or password.');store.setItem('at:session',email);await enter(u)}
+  }
+ }catch(x){toast(x.message)}
+ btn.disabled=false;btn.textContent=label;
+};
+
+/* ---------- pages ---------- */
+const PAGES=['Dashboard','Calendar','Records','Schedule','Reports','Import / Export','Settings','My Profile','Logout'];
+const inp=(n,l,t,v)=>`<label>${l}<input name="${n}" type="${t}" value="${E(v)}"></label>`;
+const chk=(n,l,v)=>`<label style="display:flex"><input type="checkbox" name="${n}" ${v?'checked':''}>${l}</label>`;
+const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('');
+function card(v){return`<div class="card rec" style="--c:${ST[v.st]}"><strong>${fd(v.d)}</strong><span class="tag">${v.st}</span><span>${TF.map(k=>ft(v.r[k])).join(' / ')}</span><span>${hr(v.x.w)} h</span><span class="mu">Day ${v.n}, month total ${hr(v.t)} h</span><span class="mu">${E(v.r.note)}</span><button data-d="${v.d}">Edit</button><button data-del="${v.d}">Delete</button></div>`}
+function bars(o,c){const max=Math.max(1,...Object.values(o));return Object.entries(o).map(([k,v])=>`<div class="bar" style="--c:${c?ST[k]:''}"><span>${k}</span><span><i style="display:block;height:100%;width:${v/max*100}%"></i></span><span>${+v.toFixed(2)}</span></div>`).join('')||'<p class="mu">No data in this range.</p>'}
+function go(p){
+ if(p==='Logout'){if(!confirm('Log out?'))return;if(sb)sb.auth.signOut();else store.removeItem('at:session');return leave()}
+ page=p;
+ $('#nav').innerHTML='<h3>🕒 Attendance Tracker</h3>'+PAGES.map(n=>`<button data-p="${n}" class="${n===p?'on':''}">${n}</button>`).join('');
+ tick();
+ let h=`<h2>${p}</h2>`;const all=rows(),y=cur.getFullYear(),mo=cur.getMonth(),key=iso(cur).slice(0,7),title=cur.toLocaleString('en',{month:'long',year:'numeric'});
+ if(p==='Dashboard'){const a=all.filter(v=>v.d.startsWith(iso(new Date()).slice(0,7)));h+=`<div class="row"><button class="pri" data-d="${iso(new Date())}">Record today</button></div><p class="mu">This month</p><div class="grid">${stats(a)}</div>${a.slice(-5).reverse().map(card).join('')||'<p class="mu">No records yet this month. Record today or import a CSV.</p>'}`}
+ if(p==='Calendar'){
+  const off=(new Date(y,mo,1).getDay()-(D.p.mon?1:0)+7)%7,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];if(D.p.mon)wd.push(wd.shift());
+  h+=`<div class="row"><button data-nav="-12" aria-label="Previous year">«</button><button data-nav="-1" aria-label="Previous month">‹</button><strong>${title}</strong><button data-nav="1" aria-label="Next month">›</button><button data-nav="12" aria-label="Next year">»</button></div><div class="cal">${wd.map(d=>`<span>${d}</span>`).join('')}${'<span></span>'.repeat(off)}`;
+  for(let i=1;i<=new Date(y,mo+1,0).getDate();i++){const d=`${key}-${String(i).padStart(2,'0')}`,r=D.r[d],s=r&&status(d,r);h+=`<button data-d="${d}" class="${d===iso(new Date())?'today':''}" style="--c:${ST[s]||''}">${i}<br>${s||''}</button>`}
+  h+='</div>';
+ }
+ if(p==='Records'){
+  let a=all.filter(v=>(!filt.y||v.d.startsWith(filt.y))&&(!filt.m||v.d.slice(5,7)===filt.m)&&(!filt.s||v.st===filt.s)&&(!filt.q||v.d===filt.q));if(!filt.asc)a.reverse();
+  h+=`<div class="row"><button class="pri" data-d="${iso(new Date())}">Add record</button><button data-p="Calendar">Calendar view</button><input type="date" data-f="q" value="${filt.q}" aria-label="Search date"><select data-f="m">${opts(Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')),filt.m,'All months')}</select><select data-f="y">${opts([...new Set(all.map(v=>v.d.slice(0,4)))],filt.y,'All years')}</select><select data-f="s">${opts(Object.keys(ST),filt.s,'All statuses')}</select><button id="sort">${filt.asc?'Oldest':'Newest'} first</button></div>${a.map(card).join('')||'<p class="mu">No matching records.</p>'}`;
+ }
+ if(p==='Schedule'){const s=D.s;h+=`<form id="sched" class="card"><div class="grid">${TF.map((k,i)=>inp(k,TL[i],'time',s[k])).join('')}${inp('req','Required hours per day','number',s.req)}${inp('grace','Grace period (minutes)','number',s.grace)}</div><div class="row">${chk('paid','Paid break',s.paid)}${chk('night','Overnight shifts',s.night)}</div><p>Working days (unchecked are rest days)</p><div class="row">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((n,i)=>chk('d'+i,n,s.days.includes(i))).join('')}</div><button class="pri">Save schedule</button><p class="mu">Saved records keep the schedule they were recorded with.</p></form>`}
+ if(p==='Reports'){
+  range=range||[key+'-01',iso(new Date(y,mo+1,0))];const a=all.filter(v=>v.d>=range[0]&&v.d<=range[1]),mh={},sd={};
+  a.forEach(v=>{mh[v.d.slice(0,7)]=(mh[v.d.slice(0,7)]||0)+(v.x.w||0)/60;sd[v.st]=(sd[v.st]||0)+1});
+  h+=`<div class="row">${['Today','Week','Month','Year'].map(n=>`<button data-r="${n}">${n}</button>`).join('')}<input type="date" data-g="0" value="${range[0]}"><input type="date" data-g="1" value="${range[1]}"><button id="rcsv">Export CSV</button><button id="print">Print / Save PDF</button></div><p>${fd(range[0])} to ${fd(range[1])}</p><div class="grid">${stats(a)}</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr))"><div class="card"><h3>Hours by day</h3>${bars(Object.fromEntries(a.slice(-31).map(v=>[v.d.slice(5),(v.x.w||0)/60])))}</div><div class="card"><h3>Hours by month</h3>${bars(mh)}</div><div class="card"><h3>Status distribution</h3>${bars(sd,1)}</div></div>`;
+ }
+ if(p==='Import / Export')h+=`<div class="row"><button data-x="">Export all CSV</button><button data-x="${key}">Export ${title}</button><button data-x="${y}">Export ${y}</button><button id="backup">Download JSON backup</button></div><div class="card"><label>Import CSV (in Google Sheets: File › Download › CSV)<input type="file" id="csv" accept=".csv"></label><label>Restore JSON backup<input type="file" id="json" accept=".json"></label><div id="prev"></div></div><p class="mu">Google Sheets is not connected. Transfer records by CSV.</p>`;
+ if(p==='Settings')h+=`<form id="prefs" class="card"><div class="row">${chk('h24','24-hour time',D.p.h24)}${chk('dmy','Day/month/year dates',D.p.dmy)}${chk('mon','Week starts Monday',D.p.mon)}</div><label>Status when no times are entered<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label><br><button class="pri">Save settings</button></form>`;
+ if(p==='My Profile')h+=`<form id="prof" class="card"><p><strong>${E(U.user_metadata?.name)}</strong></p>${person(U.user_metadata||{})}<p>Email: ${E(U.email)}<br>Created: ${fd(iso(new Date(U.created_at)))}<br>Account: ${sb?'Supabase cloud':'Local demo'}<br>Time format: ${D.p.h24?'24':'12'}-hour<br>Default shift: ${ft(D.s.i)} to ${ft(D.s.o)}</p><button class="pri">Save profile</button> <button type="button" data-p="Logout">Log out</button></form>`;
+ $('#view').innerHTML=h;
+}
+function tick(){if(U)$('#hello').innerHTML=`Welcome, <strong>${E(U.user_metadata?.name||U.email)}</strong><br><span class="mu">${new Date().toLocaleString('en',{dateStyle:'full',timeStyle:'medium',hour12:!D.p.h24})}</span>`}
+setInterval(tick,1000);
+
+/* ---------- day editor ---------- */
+function edit(d){
+ const old=D.r[d],r=old||{sch:{...D.s},st:''},s=r.sch||D.s;
+ $('#dlg').innerHTML=`<form id="day" data-d="${d}"><div class="row"><label>Date<input type="date" name="date" value="${d}" required></label><span class="mu">${day(d).toLocaleString('en',{weekday:'long'})}</span></div><p>Scheduled</p><div class="grid">${TF.map((k,i)=>inp('s'+k,TL[i],'time',s[k])).join('')}</div><p>Actual</p><div class="grid">${TF.map((k,i)=>inp(k,TL[i],'time',r[k]||'')).join('')}</div><label>Status<select name="st">${opts(Object.keys(ST),r.st,'Automatic')}</select></label><label>Note<textarea name="note">${E(r.note)}</textarea></label><p id="calc" class="card"></p><div class="row"><button class="pri">Save record</button><button type="reset">Undo changes</button><button type="button" id="clear">Clear times</button><button type="button" id="close">Close</button></div></form>`;
+ $('#dlg').showModal();preview();
+}
+function read(){const v=Object.fromEntries(new FormData($('#day'))),old=D.r[$('#day').dataset.d],r={st:v.st,note:v.note,sch:{...(old?.sch||D.s)}};TF.forEach(k=>{r[k]=v[k];r.sch[k]=v['s'+k]});return[v.date,r]}
+function preview(){const[d,r]=read();if(!d)return;const st=status(d,r),x=calc({...r,st});$('#calc').innerHTML=x.err?E(x.err):`<span class="tag" style="--c:${ST[st]}">${st}</span><br>Worked ${hr(x.w)} h, scheduled ${hr(x.sh)} h, difference ${x.w==null||x.sh==null?'—':hr(x.w-x.sh)} h<br>Break ${x.br} min, late ${x.late} min, left early ${x.early} min, overtime ${hr(x.ot)} h`}
+$('#dlg').oninput=preview;
+$('#dlg').onreset=()=>setTimeout(preview);
+$('#dlg').onclick=e=>{if(e.target.id==='close')$('#dlg').close();if(e.target.id==='clear'){TF.forEach(k=>$('#day')[k].value='');preview()}};
+$('#dlg').onsubmit=async e=>{
+ e.preventDefault();const[d,r]=read(),from=$('#day').dataset.d,x=calc(r);
+ if(!d)return toast('Choose a date.');if(x.err)return toast(x.err);
+ if(d!==from&&D.r[d]&&!confirm('A record exists for '+fd(d)+'. Replace it?'))return;
+ if(d!==from)delete D.r[from];D.r[d]=r;
+ if(await save()){$('#dlg').close();go(page);toast('Record saved')}
+};
+
+/* ---------- import / export ---------- */
+const HEAD=['DATE','CHECK IN','BREAK OUT','BREAK IN','CHECK OUT','STATUS','TOTAL HRS.','YEAR','MONTH',"DAY'S COUNT",'TOTAL HOURS','NOTE'];
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportCSV(a){const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return`"${v.replace(/"/g,'""')}"`};download('attendance.csv','\ufeff'+[HEAD,...a.map(v=>[v.d,...TF.map(k=>v.r[k]),v.st,v.x.w==null?'':hr(v.x.w),v.d.slice(0,4),day(v.d).toLocaleString('en',{month:'long'}),v.n,hr(v.t),v.r.note])].map(l=>l.map(q).join(',')).join('\r\n'),'text/csv')}
+function parseCSV(t){const out=[[]];let c='',q=false;t=t.replace(/^\ufeff/,'');for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','||ch==='\n'){out.at(-1).push(c.trim());c='';if(ch==='\n')out.push([])}else c+=ch}out.at(-1).push(c.trim());return out}
+function pDate(s,dmy){let m=s.match(/^(\d{4})-(\d\d?)-(\d\d?)$/),y,mo,d;if(m)[,y,mo,d]=m;else if(m=s.match(/^(\d\d?)[\/-](\d\d?)[\/-](\d\d(?:\d\d)?)$/)){[,mo,d,y]=m;if(dmy)[mo,d]=[d,mo];if(y.length<3)y='20'+y}else{if(!/\d{4}/.test(s))return null;const t=new Date(s);return isNaN(t)?null:iso(t)}const t=new Date(y,mo-1,d);return t.getMonth()==mo-1?iso(t):null}
+function pTime(s){if(!s||/^[-—]+$/.test(s))return'';const m=s.match(/^(\d\d?):(\d\d)(?::\d\d)?\s*([ap])?\.?(?:m\.?)?$/i);if(!m)return null;let h=+m[1];if(m[3]){if(h<1||h>12)return null;h=h%12+(m[3].toLowerCase()==='p'?12:0)}return h<24&&m[2]<60?String(h).padStart(2,'0')+':'+m[2]:null}
+let sheet=null,pending=null;
+const MAP=[0,1,2,3,4,5,11];
+function mapUI(){const h=sheet.h;$('#prev').innerHTML=`<p>Match the columns</p><div class="grid">${MAP.map(i=>`<label>${HEAD[i]}<select data-c="${i}"><option value="-1">Not included</option>${h.map((n,j)=>`<option value="${j}" ${n.toUpperCase().replace(/\W/g,'')===HEAD[i].replace(/\W/g,'')?'selected':''}>${E(n)}</option>`).join('')}</select></label>`).join('')}</div>${chk('dmy','CSV dates are day/month/year',D.p.dmy)}<button id="check">Preview import</button><div id="res"></div>`}
+function checkImport(){
+ const col={};document.querySelectorAll('[data-c]').forEach(s=>col[s.dataset.c]=+s.value);
+ if(col[0]<0)return toast('Choose the DATE column.');
+ const dmy=$('#prev [name=dmy]').checked,good={},bad=[];let dup=0,rep=0;
+ sheet.rows.forEach((l,n)=>{
+  if(!l.some(Boolean))return;
+  const g=i=>l[col[i]]||'',d=pDate(g(0),dmy),t=[1,2,3,4].map(i=>pTime(g(i))),raw=g(5).toUpperCase().trim(),st=raw==='LEAVE'?'ON LEAVE':raw;
+  if(!d||t.includes(null)||(st&&!ST[st]))return bad.push(n+sheet.start);
+  const r={i:t[0],bo:t[1],bi:t[2],o:t[3],st,note:g(11),sch:{...D.s}};
+  if(calc(r).err)return bad.push(n+sheet.start);
+  if(good[d])rep++;else if(D.r[d])dup++;good[d]=r;
+ });
+ pending=good;
+ $('#res').innerHTML=`<p>${Object.keys(good).length} valid dates, ${dup} already saved, ${rep} repeated in file (last one wins), ${bad.length} invalid${bad.length?' (rows '+bad.slice(0,20).join(', ')+')':''}.</p>${Object.entries(good).slice(0,5).map(([d,r])=>`<p class="mu">${fd(d)}: ${TF.map(k=>ft(r[k])).join(' / ')} ${r.st}</p>`).join('')}<button class="pri" id="doimport">Import records</button>`;
+}
+async function merge(inc){const dup=Object.keys(inc).filter(d=>D.r[d]).length,over=dup&&confirm(`${dup} dates already have records. OK = overwrite them, Cancel = keep existing and add only new dates.`);for(const d in inc)if(!D.r[d]||over)D.r[d]=inc[d];if(await save()){go(page);toast('Records imported')}}
+
+/* ---------- events ---------- */
+$('#menu').onclick=()=>$('#app').classList.toggle('mini');
+$('#app').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.p)go(x.p);
+ if(x.d)edit(x.d);
+ if(x.del&&confirm('Delete the record for '+fd(x.del)+'?')){delete D.r[x.del];if(await save()){go(page);toast('Record deleted')}}
+ if(x.nav){cur=new Date(cur.getFullYear(),cur.getMonth()+ +x.nav,1);go(page)}
+ if(x.r){const n=new Date(),Y=n.getFullYear(),M=n.getMonth(),a=new Date(n);a.setDate(n.getDate()-(n.getDay()-(D.p.mon?1:0)+7)%7);const z=new Date(a);z.setDate(a.getDate()+6);range={Today:[iso(n),iso(n)],Week:[iso(a),iso(z)],Month:[iso(new Date(Y,M,1)),iso(new Date(Y,M+1,0))],Year:[Y+'-01-01',Y+'-12-31']}[x.r];go(page)}
+ if(b.id==='sort'){filt.asc=!filt.asc;go(page)}
+ if(x.x!==undefined)exportCSV(rows().filter(v=>v.d.startsWith(x.x)));
+ if(b.id==='rcsv')exportCSV(rows().filter(v=>v.d>=range[0]&&v.d<=range[1]));
+ if(b.id==='print')print();
+ if(b.id==='backup')download('attendance-backup.json',JSON.stringify(D),'application/json');
+ if(b.id==='check')checkImport();
+ if(b.id==='doimport')merge(pending);
+};
+$('#app').onchange=async e=>{
+ const t=e.target,x=t.dataset;
+ if(x.f){filt[x.f]=t.value;go(page)}
+ if(x.g){range[x.g]=t.value;go(page)}
+ if(!t.files?.[0])return;
+ const text=await t.files[0].text();
+ if(t.id==='csv'){const a=parseCSV(text),i=a.findIndex(l=>l.some(c=>/date/i.test(c)));if(i<0)return toast('No DATE header found.');sheet={h:a[i],rows:a.slice(i+1),start:i+2};mapUI()}
+ else try{
+  const j=JSON.parse(text),ok={};
+  for(const[d,r]of Object.entries(j.r)){if(pDate(d)!==d||TF.some(k=>r[k]&&pTime(r[k])!==r[k])||(r.st&&!ST[r.st]))throw 0;ok[d]={st:r.st||'',note:String(r.note||''),sch:{...D.s}};TF.forEach(k=>{ok[d][k]=r[k]||'';const s=r.sch?.[k];if(s!==undefined)ok[d].sch[k]=pTime(s)||''});for(const k of['req','grace'])if(r.sch&&isFinite(r.sch[k]))ok[d].sch[k]=+r.sch[k];for(const k of['paid','night'])if(r.sch)ok[d].sch[k]=!!r.sch[k]}
+  await merge(ok);
+ }catch{toast('That is not a valid backup file.')}
+};
+$('#app').onsubmit=async e=>{
+ e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
+ if(f.id==='sched'){if(!(v.req>0&&v.req<=18)||!(v.grace>=0))return toast('Check required hours and grace period.');D.s={...Object.fromEntries(TF.map(k=>[k,v[k]])),req:+v.req,grace:+v.grace,paid:!!v.paid,night:!!v.night,days:[0,1,2,3,4,5,6].filter(i=>v['d'+i])}}
+ if(f.id==='prefs')D.p={def:v.def,h24:!!v.h24,dmy:!!v.dmy,mon:!!v.mon};
+ if(f.id==='prof'){let m;try{m=meta(v)}catch(x){return toast(x.message)}if(sb){const q=await sb.auth.updateUser({data:m});if(q.error)return toast(q.error.message);U=q.data.user}else{U.user_metadata=m;const a=users();a[U.email]=U;localStorage.setItem('at:users',JSON.stringify(a))}}
+ if(await save()){go(page);toast('Saved')}
+};
+
+/* ---------- theme, footer, cookies ---------- */
+const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
+function theme(light){document.body.classList.toggle('light',light);const b=$('#theme');b.textContent=light?'🌙':'☀️';b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');pref('at:theme',light?'light':'dark')}
+$('#theme').onclick=()=>theme(!document.body.classList.contains('light'));theme(pref('at:theme')==='light');
+$('#cookie').hidden=!!pref('at:cookie');$('#ok').onclick=()=>{pref('at:cookie','1');$('#cookie').hidden=true};
+$('#mode').textContent=sb?'':'(demo mode: data stays in this browser)';
+function clock(){const n=new Date(),z='Asia/Manila';$('#pst').textContent=n.toLocaleString('en-US',{timeZone:z,dateStyle:'full',timeStyle:'medium'});$('#big').textContent=n.toLocaleTimeString('en-US',{timeZone:z})}
+clock();setInterval(clock,1000);
+const INFO={terms:['Terms & Privacy','Use this app to keep your own attendance records and verify totals before relying on them for payroll. It collects your name, email, birthdate, gender and attendance entries. With cloud mode on, these are stored in Supabase; in demo mode they stay in this browser. Google sign-in shares your basic Google profile and email. You can export your records at any time. To delete your account, contact Accxs Creations.'],history:['Version History','v0.0.1: first release with sign-in, calendar, daily time records, schedules, reports, CSV and JSON tools, light and dark themes.'],cookies:['Cookie notice','This app uses browser storage for your sign-in session, theme, this notice and (in demo mode) your records. It sets no advertising or analytics cookies. Fonts and the sign-in library load from Google Fonts and jsDelivr, which receive standard request data.']};
+document.addEventListener('click',e=>{const k=e.target.dataset?.info;if(!k)return;$('#dlg').innerHTML=`<h2>${E(INFO[k][0])}</h2><p>${E(INFO[k][1])}</p><br><button id="close">Close</button>`;$('#dlg').showModal()});
+
+/* ---------- start ---------- */
+authView('login');
+if(sb)sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>{if(ev==='PASSWORD_RECOVERY'){if(U)leave();authView('reset')}else if(ev==='INITIAL_SESSION'&&s&&!location.hash.includes('recovery'))enter(s.user);else if(ev==='SIGNED_OUT'&&U){leave();toast('Session ended. Log in again.')}}));
+else{const u=users()[store.getItem('at:session')];if(u)enter(u)}
+</script>
+</body>
+</html>
