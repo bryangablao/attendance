@@ -78,6 +78,8 @@ footer{font-family:Sora,system-ui,sans-serif;color:#aeb6d0;border-top:2px solid;
 #form h2{font:800 30px/1.2 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;background:none;color:var(--tx)}.light #form h2{background:none;color:var(--tx)}
 #form>p,#auth>div>p.mu{text-align:justify;hyphens:auto}
 footer h4 svg{vertical-align:-3px;margin-right:4px}
+#form::-webkit-scrollbar{width:10px}#form::-webkit-scrollbar-track{background:transparent;margin:22px 0}#form::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--em) 40%,transparent);background-clip:padding-box;border:3px solid transparent;border-radius:10px}#form::-webkit-scrollbar-thumb:hover{background-color:var(--em)}
+@supports not selector(::-webkit-scrollbar){#form{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--em) 40%,transparent) transparent}}
 </style>
 </head>
 <body>
