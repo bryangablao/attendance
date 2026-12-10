@@ -80,6 +80,13 @@ footer{font-family:Sora,system-ui,sans-serif;color:#aeb6d0;border-top:2px solid;
 footer h4 svg{vertical-align:-3px;margin-right:4px}
 #form::-webkit-scrollbar{width:10px}#form::-webkit-scrollbar-track{background:transparent;margin:22px 0}#form::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--em) 40%,transparent);background-clip:padding-box;border:3px solid transparent;border-radius:10px}#form::-webkit-scrollbar-thumb:hover{background-color:var(--em)}
 @supports not selector(::-webkit-scrollbar){#form{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--em) 40%,transparent) transparent}}
+:root{--bg:#0a0c10;--card:#151920;--line:#2a313d}
+body{background-image:none}
+body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(38% 34% at 28% 30%,#1d5f7a59,transparent 70%),radial-gradient(34% 32% at 72% 68%,#16465e66,transparent 70%),radial-gradient(26% 24% at 74% 24%,#8a5a2426,transparent 70%);animation:aurora 22s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(#ffffff12 1px,transparent 1.5px) 0 0/28px 28px;-webkit-mask-image:radial-gradient(#000,transparent 80%);mask-image:radial-gradient(#000,transparent 80%)}
+@keyframes aurora{to{transform:translate(6%,-4%) scale(1.08)}}
+.light::before{opacity:.45}.light::after{background-image:radial-gradient(#0a0f1f1f 1px,transparent 1.5px)}
+@media print{body::before,body::after{display:none}}
 </style>
 </head>
 <body>
@@ -96,7 +103,7 @@ footer h4 svg{vertical-align:-3px;margin-right:4px}
  <main><header class="row"><button id="menu" aria-label="Toggle menu">☰</button><div id="hello"></div></header><div id="view"></div></main>
 </div>
 <footer><div><h4>Attendance Tracker</h4>© 2025–2026 <a class="brand" href="https://bryangablao.github.io/Accxs-Creations/" target="_blank" rel="noopener">Accxs Creations</a>. All rights reserved.<br>Version v0.0.1</div><div><h4><svg viewBox="0 0 36 18" width="32" height="16" role="img" aria-label="Philippine flag"><path fill="#0038a8" d="M0 0h36v9H0z"/><path fill="#ce1126" d="M0 9h36v9H0z"/><path fill="#fff" d="M0 0l15.6 9L0 18z"/><path stroke="#fcd116" d="M2.2 9h6.6M5.5 5.7v6.6M3.2 6.7l4.6 4.6M7.8 6.7l-4.6 4.6"/><g fill="#fcd116"><circle cx="5.5" cy="9" r="2"/><circle cx="1.4" cy="2.6" r=".8"/><circle cx="1.4" cy="15.4" r=".8"/><circle cx="12.8" cy="9" r=".8"/></g></svg> Philippine Standard Time</h4><span id="pst"></span></div><div><h4>Information</h4><a data-info="terms">Terms &amp; Privacy</a><a data-info="history">Version History</a><a data-info="cookies">Cookie notice</a><br>Every shift counted. Every record yours.</div></footer>
-<canvas id="circuit" aria-hidden="true"></canvas><section id="page" hidden></section>
+<section id="page" hidden></section>
 <button id="theme"></button>
 <div id="cookie" class="card" hidden><p>This site uses browser storage to keep you signed in and remember your settings. No advertising or tracking cookies are set by this app.</p><button class="pri" id="ok">Got it</button> <a data-info="cookies">Details</a></div>
 <dialog id="dlg"></dialog><div id="toast" class="card" role="status" hidden></div>
@@ -109,7 +116,14 @@ Create a Firestore database and publish these rules (each user can reach only th
 rules_version = '2';
 service cloud.firestore { match /databases/{db}/documents {
   match /users/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; } } } */
-const FB={apiKey:'',authDomain:'',projectId:'',appId:''};
+const FB={
+  apiKey:'AIzaSyD3KOmjOewkTEFE5KuGrHF0_95uz2bdY_M',
+  authDomain:'attendance-d95b3.firebaseapp.com',
+  projectId:'attendance-d95b3',
+  storageBucket:'attendance-d95b3.firebasestorage.app',
+  messagingSenderId:'1040363578624',
+  appId:'1:1040363578624:web:4fcc4dc9506c5bc690ffe5'
+};
 
 const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ST={PRESENT:'#2fd08c',ABSENT:'#ef5b5b',LATE:'#f29b38','HALF DAY':'#e5c94b','ON LEAVE':'#4c9bf5','REST DAY':'#8b9490',HOLIDAY:'#a77bf3',OVERTIME:'#c264e8'};
@@ -357,11 +371,6 @@ const LEGAL=[['terms','Terms of use',['Attendance Tracker is for keeping your ow
 ['changes','Changes to these terms',['This page may be updated as features change.','The date at the top shows the latest revision.','Continuing to use the app after an update means you accept the revised terms.']]];
 function showPage(k){const h=k==='history';$('#page').innerHTML=`<div><button id="back">← Back</button><h1>${h?'Version History':'Terms & Privacy'}</h1>${h?'<div class="card"><h3>v0.0.1</h3><p>Accounts, calendar, daily time records, schedules, reports, CSV and JSON tools, light and dark themes.</p></div>':'<p class="mu">Last updated December 11, 2026</p>'+LEGAL.map(([id,t,x])=>`<details class="card" id="L${id}" open><summary>${t}</summary><ul>${x.map(i=>`<li>${i}</li>`).join('')}</ul></details>`).join('')}</div>`;$('#page').hidden=false;$('#page').scrollTop=0;if(k==='cookies')$('#Lcookies').scrollIntoView()}
 document.addEventListener('click',e=>{const k=e.target.dataset?.info;if(k)showPage(k);if(e.target.id==='back')$('#page').hidden=true});
-
-const cv=$('#circuit'),g=cv.getContext('2d');let traces=[];
-function layout(){cv.width=innerWidth;cv.height=innerHeight;traces=Array.from({length:Math.ceil(innerWidth/32)},()=>{let x=Math.random()*innerWidth,y=Math.random()*innerHeight;const p=[[x,y]];for(let i=0;i<4;i++){const d=(Math.random()<.5?-1:1)*(40+Math.random()*90);if(i%3===0)x+=d;else if(i%3===1){x+=d;y+=Math.abs(d)}else y+=d;p.push([x,y])}return{p,o:Math.random()}})}
-function draw(t){g.clearRect(0,0,cv.width,cv.height);for(const{p,o}of traces){g.beginPath();p.forEach(q=>g.lineTo(...q));g.lineWidth=1.5;g.strokeStyle='#4a97b566';g.setLineDash([]);g.stroke();g.setLineDash([26,600]);g.lineDashOffset=-((t/9+o*626)%626);g.lineWidth=2.5;g.strokeStyle='#ffbd59';g.stroke();g.fillStyle='#7ee0ff99';for(const q of[p[0],p[4]]){g.beginPath();g.arc(...q,3,0,7);g.fill()}}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(draw)}
-layout();draw(0);onresize=()=>{layout();if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw(0)};
 
 /* ---------- card glow ---------- */
 document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
