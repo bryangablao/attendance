@@ -101,9 +101,19 @@ main header{align-items:center;padding-right:44px}
 .stats .card{border-top:3px solid var(--c);background-image:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 65%)}
 .rec:hover{transform:translateX(4px)}
 body.in footer{padding:6px 24px;font-size:11px;align-items:center}body.in footer h4{display:none}
+footer{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:16px;align-items:center;background:transparent!important;backdrop-filter:none;border:0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-image:none;font-family:Figtree,system-ui,sans-serif;font-size:12px;color:var(--mu);padding:12px 28px;text-align:left}footer div{display:grid;gap:2px}footer strong{color:var(--tx)}.f3{display:flex!important;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px!important}footer a{margin:0;cursor:pointer}footer a:hover{color:var(--em)}footer svg{vertical-align:-3px}
+@media(max-width:760px){footer{grid-template-columns:1fr;gap:8px}.f3{justify-content:flex-start}}
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 28px;font:800 19px 'Bricolage Grotesque',sans-serif;flex:none;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.topbar b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#4a97b5,#ffbd59);color:#08121a}body.in .topbar{display:none}
+#cookie{left:50%;translate:-50% 0;bottom:16px;width:min(580px,94vw);max-width:none;padding:20px;animation:in .4s}#cookie .ck{display:flex;gap:14px}#cookie .ck>span{font-size:34px}#cookie h4{font-size:17px}#cookie ul{margin:8px 0 0 18px;font-size:13px}#cookie .row{margin:14px 0 0;justify-content:flex-end}
+.logo .burger{margin-left:auto;padding:6px}.mini .logo b,.mini .logo span{display:none}.mini .logo{justify-content:center}.mini .logo .burger{margin:0}.top{display:none}@media(max-width:760px){.top{display:block}nav .burger{display:none}}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px}.duo b{font-size:22px}.meter{height:12px;border-radius:8px;background:var(--line);margin:14px 0 8px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#4a97b5,var(--em));transition:width .6s}
+.avatar{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font:800 32px 'Bricolage Grotesque';background:linear-gradient(135deg,#4a97b5,#ffbd59);color:#08121a}
+.doc{max-width:1000px;margin:auto}.tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:-24px;padding:14px 0;z-index:2;background:var(--bg)}.tabs .on{background:var(--em);color:#08121a;border-color:transparent;font-weight:700}.light .tabs .on{color:#fff}.docgrid{display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:start}.toc{position:sticky;top:70px;display:grid;gap:2px}.toc a{padding:7px 10px;border-radius:9px;color:var(--mu)}.toc a:hover{background:var(--bg);color:var(--em)}#page section{margin-bottom:14px;scroll-margin-top:80px}#page h3{color:var(--em)}#page section button{margin-top:10px}
+@media(max-width:760px){.docgrid{grid-template-columns:1fr}.toc{position:static}}
 </style>
 </head>
 <body>
+<div class="topbar"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></b>Attendance Tracker</div>
 <section id="auth">
  <div>
   <h1>Attendance Tracker</h1><p><strong>Every Hour Counts.</strong> Smart timekeeping. Simplified management.</p>
@@ -114,12 +124,12 @@ body.in footer{padding:6px 24px;font-size:11px;align-items:center}body.in footer
 </section>
 <div id="app" hidden>
  <nav id="nav"></nav>
- <main><header class="row"><button id="menu" aria-label="Toggle menu">☰</button><div id="hello"></div></header><div id="view"></div></main>
+ <main><header class="row"><button class="burger top" aria-label="Open menu">☰</button><div id="hello"></div></header><div id="view"></div></main>
 </div>
-<footer><div><h4>Attendance Tracker</h4>© 2025–2026 <a class="brand" href="https://bryangablao.github.io/Accxs-Creations/" target="_blank" rel="noopener">Accxs Creations</a>. All rights reserved.<br>Version v0.0.1</div><div><h4><svg viewBox="0 0 36 18" width="32" height="16" role="img" aria-label="Philippine flag"><path fill="#0038a8" d="M0 0h36v9H0z"/><path fill="#ce1126" d="M0 9h36v9H0z"/><path fill="#fff" d="M0 0l15.6 9L0 18z"/><path stroke="#fcd116" d="M2.2 9h6.6M5.5 5.7v6.6M3.2 6.7l4.6 4.6M7.8 6.7l-4.6 4.6"/><g fill="#fcd116"><circle cx="5.5" cy="9" r="2"/><circle cx="1.4" cy="2.6" r=".8"/><circle cx="1.4" cy="15.4" r=".8"/><circle cx="12.8" cy="9" r=".8"/></g></svg> Philippine Standard Time</h4><span id="pst"></span></div><div><h4>Information</h4><a data-info="terms">Terms &amp; Privacy</a><a data-info="history">Version History</a><a data-info="cookies">Cookie notice</a><br>Every shift counted. Every record yours.</div></footer>
+<footer><div class="f1"><strong>Attendance Tracker</strong><span>© 2025–2026 <a class="brand" href="https://bryangablao.github.io/Accxs-Creations/" target="_blank" rel="noopener">Accxs Creations</a>. All rights reserved.</span><span>Version v0.0.1</span></div><div class="f2"><span><svg viewBox="0 0 36 18" width="32" height="16" role="img" aria-label="Philippine flag"><path fill="#0038a8" d="M0 0h36v9H0z"/><path fill="#ce1126" d="M0 9h36v9H0z"/><path fill="#fff" d="M0 0l15.6 9L0 18z"/><path stroke="#fcd116" d="M2.2 9h6.6M5.5 5.7v6.6M3.2 6.7l4.6 4.6M7.8 6.7l-4.6 4.6"/><g fill="#fcd116"><circle cx="5.5" cy="9" r="2"/><circle cx="1.4" cy="2.6" r=".8"/><circle cx="1.4" cy="15.4" r=".8"/><circle cx="12.8" cy="9" r=".8"/></g></svg> <b>Philippine Standard Time</b></span><span id="pst"></span></div><div class="f3"><a data-info="howto">How to use</a><a data-info="terms">Terms of Service</a><a data-info="privacy">Privacy Policy</a><a data-info="cookies">Cookie notice</a><a data-info="history">Version history</a></div></footer>
 <section id="page" hidden></section>
 <button id="theme"></button>
-<div id="cookie" class="card" hidden><p>This site uses browser storage to keep you signed in and remember your settings. No advertising or tracking cookies are set by this app.</p><button class="pri" id="ok">Got it</button> <a data-info="cookies">Details</a></div>
+<div id="cookie" class="card" hidden role="dialog" aria-label="Cookie notice"><div class="ck"><span>🍪</span><div><h4>Your privacy matters</h4><p class="mu">This app stores only what it needs to work. There are no ads and no tracking cookies.</p><ul><li><b>Sign-in session:</b> keeps you logged in</li><li><b>Theme:</b> remembers dark or light mode</li><li><b>This notice:</b> remembers your choice</li></ul></div></div><div class="row"><button class="pri" id="ok">Accept</button><button data-info="privacy">Read privacy policy</button></div></div>
 <dialog id="dlg"></dialog><dialog id="ask"></dialog><div id="toast" class="card" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
@@ -140,12 +150,14 @@ const FB={
 };
 
 const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const ST={PRESENT:'#2fd08c',ABSENT:'#ef5b5b',LATE:'#f29b38','HALF DAY':'#e5c94b','ON LEAVE':'#4c9bf5','REST DAY':'#8b9490',HOLIDAY:'#a77bf3',OVERTIME:'#c264e8'};
+const ST={PRESENT:'#2fd08c','PAID OFF':'#4fc3b5','LEAVE W/PAY':'#4c9bf5',ABSENT:'#ef5b5b',NWNP:'#c9475f',LATE:'#f29b38',OVERBREAK:'#e8b84a',UNDERTIME:'#d98a5b',OVERTIME:'#c264e8',RDOT:'#a77bf3','REST DAY':'#8b9490'};
+const NOWORK=['ABSENT','NWNP','PAID OFF','LEAVE W/PAY','REST DAY'],REST=['REST DAY','RDOT'],UNPAID=['ABSENT','NWNP'],PAID=['PAID OFF','LEAVE W/PAY'],LBL={NWNP:'NWNP (No Work No Pay)',RDOT:'RDOT (Rest Day Overtime)','LEAVE W/PAY':'LEAVE w/Pay'};
+const sopts=v=>'<option value="">Automatic</option>'+Object.keys(ST).map(k=>`<option value="${k}" ${k==v?'selected':''}>${LBL[k]||k}</option>`).join('');
 const TF=['i','bo','bi','o'], TL=['Check in','Break out','Break in','Check out'];
 let U=null, D=null, remember=true, page='Dashboard', cur=new Date(), filt={m:'',y:'',s:'',q:'',asc:false}, range=null;
 const fb=FB.apiKey&&window.firebase?(firebase.initializeApp(FB),{auth:firebase.auth(),doc:id=>firebase.firestore().collection('users').doc(id)}):null;
 let busy=false;
-const fresh=()=>({r:{},s:{i:'08:00',bo:'12:00',bi:'13:00',o:'17:00',req:8,paid:false,grace:5,night:true,days:[1,2,3,4,5]},p:{h24:false,dmy:false,mon:false,light:false,def:'ABSENT'}});
+const fresh=()=>({r:{},s:{i:'08:00',bo:'12:00',bi:'13:00',o:'17:00',req:8,paid:false,grace:5,night:true,days:[1,2,3,4,5]},p:{h24:false,dmy:false,mon:false,def:'ABSENT',sal:0,dpm:22}});
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t.x);t.x=setTimeout(()=>t.hidden=true,4000)}
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const day=s=>new Date(s+'T00:00');
@@ -158,33 +170,28 @@ const mn=t=>{const[h,m]=t.split(':');return h*60+ +m};
 const span=(a,b)=>(mn(b)-mn(a)+1440)%1440;
 const near=(a,b)=>(mn(b)-mn(a)+2160)%1440-720;
 function calc(r){
- const s=r.sch||D.s, x={w:null,br:0,late:0,early:0,ot:0,err:'',sh:null};
+ const s=r.sch||D.s, x={w:null,br:0,late:0,early:0,ot:0,err:'',sh:null,over:0};
  if(s.i&&s.o)x.sh=Math.max(0,span(s.i,s.o)-(!s.paid&&s.bo&&s.bi?span(s.bo,s.bi):0));
- const work=!['ABSENT','REST DAY','HOLIDAY','ON LEAVE'].includes(r.st);
+ const work=!NOWORK.includes(r.st);
  if(r.i&&s.i&&work){const l=near(s.i,r.i);if(l>s.grace)x.late=l}
  if(r.o&&s.o&&work)x.early=Math.max(0,-near(s.o,r.o));
  if(!!r.bo!=!!r.bi)x.err='Enter both break times.';
  if(r.i&&r.o){
   const d=span(r.i,r.o);
-  if(r.bo&&r.bi){x.br=span(r.bo,r.bi);if(span(r.i,r.bo)+x.br>d)x.err='Break times must fall between check in and check out.'}
+  if(r.bo&&r.bi){x.br=span(r.bo,r.bi);x.over=Math.max(0,x.br-(s.bo&&s.bi?span(s.bo,s.bi):0));if(span(r.i,r.bo)+x.br>d)x.err='Break times must fall between check in and check out.'}
   if(!s.night&&mn(r.o)<mn(r.i))x.err='Check out is before check in (overnight shifts are off).';
   if(d>1080)x.err='Shift is over 18 hours. Check the times.';
-  if(!x.err&&r.st!=='ABSENT'){x.w=d-(s.paid?0:x.br);x.ot=Math.max(0,x.w-s.req*60)}
+  if(!x.err&&work){x.w=d-(s.paid?0:x.br);x.ot=Math.max(0,x.w-s.req*60)}
  }
  return x;
 }
-function suggest(date,r){
- const x=calc(r), s=r.sch||D.s;
- if(!r.i)return s.days.includes(day(date).getDay())?D.p.def:'REST DAY';
- if(x.w!=null&&x.w<s.req*30)return'HALF DAY';
- return x.late?'LATE':x.ot?'OVERTIME':'PRESENT';
-}
+function suggest(date,r){const x=calc(r),s=r.sch||D.s,wd=s.days.includes(day(date).getDay());if(!r.i)return wd?D.p.def:'REST DAY';if(!wd)return'RDOT';return x.late?'LATE':x.over>0?'OVERBREAK':x.early?'UNDERTIME':x.ot?'OVERTIME':'PRESENT'}
 const status=(d,r)=>r.st||suggest(d,r);
 /* rows with running day count and hours per month */
-function rows(){let m='',n=0,t=0;return Object.keys(D.r).sort().map(d=>{const r=D.r[d],st=status(d,r),x=calc({...r,st});if(d.slice(0,7)!==m){m=d.slice(0,7);n=t=0}if(!['REST DAY','HOLIDAY'].includes(st))n++;t+=x.w||0;return{d,r,st,x,n,t}})}
+function rows(){let m='',n=0,t=0;return Object.keys(D.r).sort().map(d=>{const r=D.r[d],st=status(d,r),x=calc({...r,st});if(d.slice(0,7)!==m){m=d.slice(0,7);n=t=0}if(!REST.includes(st))n++;t+=x.w||0;return{d,r,st,x,n,t}})}
 function stats(a){
  const c=f=>a.filter(f).length, sum=k=>a.reduce((n,v)=>n+(v.x[k]||0),0), w=c(v=>v.x.w!=null);
- return[['Working days',c(v=>!['REST DAY','HOLIDAY'].includes(v.st))],['Present days',c(v=>['PRESENT','LATE','OVERTIME','HALF DAY'].includes(v.st)),'PRESENT'],['Absent days',c(v=>v.st==='ABSENT'),'ABSENT'],['Late arrivals',c(v=>v.x.late||v.st==='LATE'),'LATE'],['Leave days',c(v=>v.st==='ON LEAVE'),'ON LEAVE'],['Total hours',hr(sum('w'))],['Average daily hours',hr(w?sum('w')/w:0)],['Overtime hours',hr(sum('ot')),'OVERTIME']].map(([l,v,k])=>`<div class="card" style="--c:${ST[k]||'var(--tx)'}"><b>${v}</b>${l}</div>`).join('');
+ return[['Working days',c(v=>!REST.includes(v.st))],['Present days',c(v=>!NOWORK.includes(v.st)),'PRESENT'],['Absent days',c(v=>UNPAID.includes(v.st)),'ABSENT'],['Late arrivals',c(v=>v.x.late||v.st==='LATE'),'LATE'],['Leave days',c(v=>PAID.includes(v.st)),'LEAVE W/PAY'],['Total hours',hr(sum('w'))],['Average daily hours',hr(w?sum('w')/w:0)],['Overtime hours',hr(sum('ot')),'OVERTIME']].map(([l,v,k])=>`<div class="card" style="--c:${ST[k]||'var(--tx)'}"><b>${v}</b>${l}</div>`).join('');
 }
 
 /* ---------- storage ---------- */
@@ -197,7 +204,7 @@ async function save(){
 async function enter(u){
  let data;
  if(fb){try{const x=(await fb.doc(u.uid).get()).data()||{};data=x.data;u={id:u.uid,email:u.email,created_at:u.metadata.creationTime,user_metadata:x.profile||{name:u.displayName}}}catch(e){return toast('Could not load records: '+e.message)}}
- U=u;D=Object.assign(fresh(),data);
+ U=u;D=Object.assign(fresh(),data);for(const r of Object.values(D.r))r.st={'ON LEAVE':'LEAVE W/PAY','HALF DAY':'UNDERTIME',HOLIDAY:'',LEAVE:'LEAVE W/PAY'}[r.st]??r.st;if(!ST[D.p.def])D.p.def='ABSENT';
  $('#auth').hidden=true;$('#app').hidden=false;go('Dashboard');toast('Signed in');
 }
 function leave(){U=D=null;$('#dlg').close();$('#view').innerHTML='';filt={m:'',y:'',s:'',q:'',asc:false};range=sheet=pending=null;cur=new Date();$('#hello').innerHTML='';document.body.classList.remove('in');$('#ask').close();$('#app').hidden=true;$('#auth').hidden=false;authView('login')}
@@ -249,27 +256,28 @@ $('#form').onsubmit=async e=>{
 };
 
 /* ---------- pages ---------- */
-const PAGES=['Dashboard','Calendar','Records','Schedule','Reports','Import / Export','Settings','My Profile','Logout'];
+const PAGES=['Dashboard','Calendar','Records','Schedule','Reports','13th Month','Import / Export','Settings','My Profile','Logout'];
 const inp=(n,l,t,v)=>`<label>${l}<input name="${n}" type="${t}" value="${E(v)}"></label>`;
 const chk=(n,l,v)=>`<label style="display:flex"><input type="checkbox" name="${n}" ${v?'checked':''}>${l}</label>`;
 const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('');
 function card(v){return`<div class="card rec" style="--c:${ST[v.st]}"><strong>${fd(v.d)}</strong><span class="tag">${v.st}</span><span>${TF.map(k=>ft(v.r[k])).join(' / ')}</span><span>${hr(v.x.w)} h</span><span class="mu">Day ${v.n}, month total ${hr(v.t)} h</span><span class="mu">${E(v.r.note)}</span><button data-d="${v.d}">Edit</button><button data-del="${v.d}">Delete</button></div>`}
 function bars(o,c){const max=Math.max(1,...Object.values(o));return Object.entries(o).map(([k,v])=>`<div class="bar" style="--c:${c?ST[k]:''}"><span>${k}</span><span><i style="display:block;height:100%;width:${v/max*100}%"></i></span><span>${+v.toFixed(2)}</span></div>`).join('')||'<p class="mu">No data in this range.</p>'}
 function ask(title,text,yes='Confirm',no='Cancel'){return new Promise(done=>{const d=$('#ask');d.innerHTML=`<h2>${E(title)}</h2><p class="mu">${E(text)}</p><form method="dialog" class="row"><button value="no">${no}</button><button value="yes" class="pri">${yes}</button></form>`;d.returnValue='';d.onclose=()=>done(d.returnValue==='yes');d.showModal()})}
-const NAV={Dashboard:'<path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/>',Calendar:'<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>',Records:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',Schedule:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',Reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','Import / Export':'<path d="M8 4v14l-4-4M16 20V6l4 4"/>',Settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','My Profile':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',Logout:'<path d="M10 4H4v16h6M16 8l4 4-4 4M20 12H9"/>'};
+const NAV={'13th Month':'<path d="M12 3v18M16 7h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8"/>',Dashboard:'<path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/>',Calendar:'<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>',Records:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',Schedule:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',Reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','Import / Export':'<path d="M8 4v14l-4-4M16 20V6l4 4"/>',Settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','My Profile':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',Logout:'<path d="M10 4H4v16h6M16 8l4 4-4 4M20 12H9"/>'};
 function go(p){
  if(p==='Logout')return void ask('Log out?','Your saved records stay in your account. You can sign in again anytime.','Log out','Stay').then(ok=>{if(ok){leave();fb.auth.signOut()}});
  document.body.classList.add('in');
  page=p;
  const who=U.user_metadata?.name||U.email;
- $('#nav').innerHTML=`<div class="logo"><b>${icon(NAV.Schedule)}</b><span>Attendance Tracker</span></div>`+PAGES.map(n=>`${{Dashboard:'<small>Workspace</small>',Reports:'<small>Tools</small>',Settings:'<small>Account</small>'}[n]||''}<button data-p="${n}" title="${n}" class="${n===p?'on':''}">${icon(NAV[n])}<span>${n}</span></button>`).join('')+`<div class="me"><b>${E(who[0].toUpperCase())}</b><span>${E(who)}</span></div>`;
+ $('#nav').innerHTML=`<div class="logo"><b>${icon(NAV.Schedule)}</b><span>Attendance Tracker</span><button class="burger" aria-label="Collapse menu">${icon('<path d="M4 6h16M4 12h16M4 18h16"/>')}</button></div>`+PAGES.map(n=>`${{Dashboard:'<small>Workspace</small>',Reports:'<small>Tools</small>',Settings:'<small>Account</small>'}[n]||''}<button data-p="${n}" title="${n}" class="${n===p?'on':''}">${icon(NAV[n])}<span>${n}</span></button>`).join('')+`<div class="me"><b>${E(who[0].toUpperCase())}</b><span>${E(who)}</span></div>`;
  tick();
  let h=`<h2>${p}</h2>`;const all=rows(),y=cur.getFullYear(),mo=cur.getMonth(),key=iso(cur).slice(0,7),title=cur.toLocaleString('en',{month:'long',year:'numeric'});
  if(p==='Dashboard'){
   const now=new Date(),t=iso(now),a=all.filter(v=>v.d.startsWith(t.slice(0,7))),today=all.find(v=>v.d===t);
-  const due=a.filter(v=>!['REST DAY','HOLIDAY'].includes(v.st)),rate=due.length?Math.round(due.filter(v=>!['ABSENT','ON LEAVE'].includes(v.st)).length/due.length*100):0;
+  const due=a.filter(v=>!REST.includes(v.st)),rate=due.length?Math.round(due.filter(v=>!UNPAID.includes(v.st)).length/due.length*100):0;
+  let wdays=0;for(let i=1;i<=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();i++)if(D.s.days.includes(new Date(now.getFullYear(),now.getMonth(),i).getDay()))wdays++;const pct=wdays?Math.min(100,Math.round(a.length/wdays*100)):0;
   const week=[6,5,4,3,2,1,0].map(n=>{const d=new Date(now);d.setDate(d.getDate()-n);const k=iso(d),r=D.r[k],st=r&&status(k,r);return`<button data-d="${k}" style="--c:${ST[st]||'var(--line)'}"><small>${d.toLocaleString('en',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${st||'No record'}</small></button>`}).join('');
-  h=`<div class="banner card"><div><h2>Good ${now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'}, ${E((U.user_metadata?.first||U.user_metadata?.name||'there').split(' ')[0])}</h2><p class="mu">${today?`Today is marked ${today.st}, ${hr(today.x.w)} hours worked.`:'You have not recorded today yet.'}</p><div class="row"><button class="pri" data-d="${t}">${today?'Edit today':'Record today'}</button><button data-p="Calendar">Open calendar</button><button data-p="Reports">View reports</button></div></div><div class="gauge" style="--p:${rate}%"><b>${rate}%</b><small>attendance</small></div></div><h3>Last 7 days</h3><div class="week">${week}</div><h3>This month</h3><div class="grid stats">${stats(a)}</div><h3>Recent records</h3>${a.slice(-5).reverse().map(card).join('')||'<div class="card mu">Nothing yet this month. Record today or import a CSV file.</div>'}`;
+  h=`<div class="banner card"><div><h2>Good ${now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'}, ${E((U.user_metadata?.first||U.user_metadata?.name||'there').split(' ')[0])}</h2><p class="mu">${today?`Today is marked ${today.st}, ${hr(today.x.w)} hours worked.`:'You have not recorded today yet.'}</p><div class="row"><button class="pri" data-d="${t}">${today?'Edit today':'Record today'}</button><button data-p="Calendar">Open calendar</button><button data-p="Reports">View reports</button></div></div><div class="gauge" style="--p:${rate}%"><b>${rate}%</b><small>attendance</small></div></div><div class="duo"><div class="card"><h3>Today’s shift</h3><b>${ft(D.s.i)} – ${ft(D.s.o)}</b><p class="mu">Break ${ft(D.s.bo)} – ${ft(D.s.bi)} · ${D.s.req} hours required</p></div><div class="card"><h3>Month progress</h3><div class="meter"><i style="width:${pct}%"></i></div><p class="mu">${a.length} of ${wdays} scheduled days recorded</p></div></div><h3>Last 7 days</h3><div class="week">${week}</div><h3>This month</h3><div class="grid stats">${stats(a)}</div><h3>Recent records</h3>${a.slice(-5).reverse().map(card).join('')||'<div class="card mu">Nothing yet this month. Record today or import a CSV file.</div>'}`;
  }
  if(p==='Calendar'){
   const off=(new Date(y,mo,1).getDay()-(D.p.mon?1:0)+7)%7,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];if(D.p.mon)wd.push(wd.shift());
@@ -288,8 +296,15 @@ function go(p){
   h+=`<div class="row">${['Today','Week','Month','Year'].map(n=>`<button data-r="${n}">${n}</button>`).join('')}<input type="date" data-g="0" value="${range[0]}"><input type="date" data-g="1" value="${range[1]}"><button id="rcsv">Export CSV</button><button id="print">Print / Save PDF</button></div><p>${fd(range[0])} to ${fd(range[1])}</p><div class="grid">${stats(a)}</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr))"><div class="card"><h3>Hours by day</h3>${bars(Object.fromEntries(a.slice(-31).map(v=>[v.d.slice(5),(v.x.w||0)/60])))}</div><div class="card"><h3>Hours by month</h3>${bars(mh)}</div><div class="card"><h3>Status distribution</h3>${bars(sd,1)}</div></div>`;
  }
  if(p==='Import / Export')h+=`<div class="row"><button data-x="">Export all CSV</button><button data-x="${key}">Export ${title}</button><button data-x="${y}">Export ${y}</button><button id="backup">Download JSON backup</button></div><div class="card"><label>Import CSV (in Google Sheets: File › Download › CSV)<input type="file" id="csv" accept=".csv"></label><label>Restore JSON backup<input type="file" id="json" accept=".json"></label><div id="prev"></div></div><p class="mu">Google Sheets is not connected. Transfer records by CSV.</p>`;
- if(p==='Settings')h+=`<form id="prefs" class="card"><div class="row">${chk('h24','24-hour time',D.p.h24)}${chk('dmy','Day/month/year dates',D.p.dmy)}${chk('mon','Week starts Monday',D.p.mon)}</div><label>Status when no times are entered<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label><br><button class="pri">Save settings</button></form>`;
- if(p==='My Profile')h+=`<form id="prof" class="card"><p><strong>${E(U.user_metadata?.name)}</strong></p>${person(U.user_metadata||{})}<p>Email: ${E(U.email)}<br>Created: ${fd(iso(new Date(U.created_at)))}<br>Account: Firebase cloud<br>Time format: ${D.p.h24?'24':'12'}-hour<br>Default shift: ${ft(D.s.i)} to ${ft(D.s.o)}</p><button class="pri">Save profile</button> <button type="button" data-p="Logout">Log out</button></form>`;
+ if(p==='13th Month'){
+  const yy=filt.t||String(new Date().getFullYear()),a=all.filter(v=>v.d.startsWith(yy)),sal=D.p.sal||0,daily=sal/(D.p.dpm||22),mr=daily/(D.s.req*60),M=k=>a.reduce((n,v)=>n+(v.x[k]||0),0),paid=a.filter(v=>!REST.includes(v.st)&&!UNPAID.includes(v.st)).length,unpaid=a.filter(v=>UNPAID.includes(v.st)).length,mins=M('late')+M('early')+M('over'),ded=unpaid*daily+mins*mr,$$=n=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  h+=`<div class="row"><label>Year<select data-f="t">${opts([...new Set([...all.map(v=>v.d.slice(0,4)),yy])].sort(),yy)}</select></label></div>`+(sal?`<div class="banner card"><div><p class="mu">Estimated 13th month pay for ${yy} (from saved records)</p><h2>${$$(Math.max(0,paid*daily-mins*mr)/12)}</h2><p class="mu">If you keep full attendance for the rest of the year: ${$$(Math.max(0,(sal*12-ded)/12))}</p></div></div><div class="grid"><div class="card"><b>${paid}</b>Paid days (including PAID OFF and LEAVE w/Pay)</div><div class="card" style="--c:#ef5b5b"><b>${unpaid}</b>Unpaid days (ABSENT, NWNP)</div><div class="card"><b>${M('late')}</b>Late minutes</div><div class="card"><b>${M('early')}</b>Undertime minutes</div><div class="card"><b>${M('over')}</b>Overbreak minutes</div><div class="card" style="--c:#ef5b5b"><b>${$$(ded)}</b>Total deductions</div></div><p class="mu">Basic salary ${$$(sal)} per month, ${D.p.dpm||22} paid days per month. Overtime and RDOT pay are not part of basic salary, so they are not included. This is an estimate only. Your employer’s payroll sets the actual amount.</p>`:`<div class="card"><h3>Set your monthly basic salary first</h3><p class="mu">The estimate needs your basic salary and paid days per month.</p><button class="pri" data-p="Settings">Open Settings</button></div>`);
+ }
+ if(p==='Settings')h+=`<form id="prefs"><div class="card"><h3>Time and date</h3><p class="mu">How times and dates appear everywhere in the app.</p><div class="row">${chk('h24','24-hour time',D.p.h24)}${chk('dmy','Day/month/year dates',D.p.dmy)}${chk('mon','Week starts on Monday',D.p.mon)}</div></div><br><div class="card"><h3>Attendance defaults</h3><p class="mu">Status used when a working day has no times.</p><label>Default status<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label></div><br><div class="card"><h3>Pay settings</h3><p class="mu">Used by the 13th Month page.</p><div class="row">${inp('sal','Monthly basic salary (₱)','number',D.p.sal||'')}${inp('dpm','Paid days per month','number',D.p.dpm||22)}</div></div><br><div class="row"><button class="pri">Save settings</button><button type="button" data-reset="1">Reset to default</button></div></form>`;
+ if(p==='My Profile'){
+  const m=U.user_metadata||{},ds=all.map(v=>v.d),cu=fb.auth.currentUser,nm=m.name||U.email,gi=(l,v)=>`<div class="card"><small class="mu">${l}</small><br><strong>${E(v||'Not set')}</strong></div>`;
+  h+=`<div class="banner card"><div class="avatar">${E(nm[0].toUpperCase())}</div><div style="flex:1"><h2>${E(nm)}</h2><p class="mu">${E(U.email)}</p></div></div><div class="grid">${gi('Member since',fd(iso(new Date(U.created_at))))}${gi('Last sign-in',cu?.metadata.lastSignInTime?fd(iso(new Date(cu.metadata.lastSignInTime))):'')}${gi('Sign-in method',cu?.providerData[0]?.providerId==='google.com'?'Google':'Email and password')}${gi('Birthdate',m.birth&&fd(m.birth))}${gi('Gender',m.gender)}${gi('Records saved',String(all.length))}${gi('First record',ds[0]&&fd(ds[0]))}${gi('Latest record',ds.at(-1)&&fd(ds.at(-1)))}${gi('Time format',D.p.h24?'24-hour':'12-hour')}${gi('Default shift',ft(D.s.i)+' to '+ft(D.s.o))}</div><form id="prof" class="card"><h3>Edit details</h3>${person(m)}<br><button class="pri">Save profile</button> <button type="button" data-p="Logout">Log out</button></form>`;
+ }
  $('#view').innerHTML=h;const vw=$('#view');vw.style.animation='none';vw.offsetWidth;vw.style.animation='';
 }
 function tick(){if(U)$('#hello').innerHTML=`Welcome, <strong>${E(U.user_metadata?.name||U.email)}</strong><br><span class="mu">${new Date().toLocaleString('en',{dateStyle:'full',timeStyle:'medium',hour12:!D.p.h24})}</span>`}
@@ -298,14 +313,14 @@ setInterval(tick,1000);
 /* ---------- day editor ---------- */
 function edit(d){
  const old=D.r[d],r=old||{sch:{...D.s},st:''},s=r.sch||D.s;
- $('#dlg').innerHTML=`<form id="day" data-d="${d}"><div class="row"><label>Date<input type="date" name="date" value="${d}" required></label><span class="mu">${day(d).toLocaleString('en',{weekday:'long'})}</span></div><p>Scheduled</p><div class="grid">${TF.map((k,i)=>inp('s'+k,TL[i],'time',s[k])).join('')}</div><p>Actual</p><div class="grid">${TF.map((k,i)=>inp(k,TL[i],'time',r[k]||'')).join('')}</div><label>Status<select name="st">${opts(Object.keys(ST),r.st,'Automatic')}</select></label><label>Note<textarea name="note">${E(r.note)}</textarea></label><p id="calc" class="card"></p><div class="row"><button class="pri">Save record</button><button type="reset">Undo changes</button><button type="button" id="clear">Clear times</button><button type="button" id="close">Close</button></div></form>`;
+ $('#dlg').innerHTML=`<form id="day" data-d="${d}"><div class="row"><label>Date<input type="date" name="date" value="${d}" required></label><span class="mu">${day(d).toLocaleString('en',{weekday:'long'})}</span></div><p>Scheduled</p><div class="grid">${TF.map((k,i)=>inp('s'+k,TL[i],'time',s[k])).join('')}</div><p>Actual</p><div class="grid">${TF.map((k,i)=>inp(k,TL[i],'time',r[k]||'')).join('')}</div><label>Status<select name="st">${sopts(r.st)}</select></label><label>Note<textarea name="note">${E(r.note)}</textarea></label><p id="calc" class="card"></p><div class="row"><button class="pri">Save record</button><button type="reset">Undo changes</button><button type="button" id="clear">Reset to default</button><button type="button" id="close">Close</button></div></form>`;
  $('#dlg').showModal();preview();
 }
 function read(){const v=Object.fromEntries(new FormData($('#day'))),old=D.r[$('#day').dataset.d],r={st:v.st,note:v.note,sch:{...(old?.sch||D.s)}};TF.forEach(k=>{r[k]=v[k];r.sch[k]=v['s'+k]});return[v.date,r]}
 function preview(){const[d,r]=read();if(!d)return;const st=status(d,r),x=calc({...r,st});$('#calc').innerHTML=x.err?E(x.err):`<span class="tag" style="--c:${ST[st]}">${st}</span><br>Worked ${hr(x.w)} h, scheduled ${hr(x.sh)} h, difference ${x.w==null||x.sh==null?'—':hr(x.w-x.sh)} h<br>Break ${x.br} min, late ${x.late} min, left early ${x.early} min, overtime ${hr(x.ot)} h`}
 $('#dlg').oninput=preview;
 $('#dlg').onreset=()=>setTimeout(preview);
-$('#dlg').onclick=e=>{if(e.target.id==='close')$('#dlg').close();if(e.target.id==='clear'){TF.forEach(k=>$('#day')[k].value='');preview()}};
+$('#dlg').onclick=e=>{if(e.target.id==='close')$('#dlg').close();if(e.target.id==='clear'){const f=$('#day');TF.forEach(k=>{f[k].value='';f['s'+k].value=D.s[k]});f.st.value='';f.note.value='';preview()}};
 $('#dlg').onsubmit=async e=>{
  e.preventDefault();const[d,r]=read(),from=$('#day').dataset.d,x=calc(r);
  if(!d)return toast('Choose a date.');if(x.err)return toast(x.err);
@@ -330,9 +345,9 @@ function checkImport(){
  const dmy=$('#prev [name=dmy]').checked,good={},bad=[];let dup=0,rep=0;
  sheet.rows.forEach((l,n)=>{
   if(!l.some(Boolean))return;
-  const g=i=>l[col[i]]||'',d=pDate(g(0),dmy),t=[1,2,3,4].map(i=>pTime(g(i))),raw=g(5).toUpperCase().trim(),st=raw==='LEAVE'?'ON LEAVE':raw;
-  if(!d||t.includes(null)||(st&&!ST[st]))return bad.push(n+sheet.start);
-  const r={i:t[0],bo:t[1],bi:t[2],o:t[3],st,note:g(11),sch:{...D.s}};
+  const g=i=>l[col[i]]||'',d=pDate(g(0),dmy),t=[1,2,3,4].map(i=>pTime(g(i))),raw=g(5).toUpperCase().replace(/\(.*\)/,'').replace(/\s+/g,' ').trim(),AL={LEAVE:'LEAVE W/PAY','LEAVE W/ PAY':'LEAVE W/PAY','LEAVE WITH PAY':'LEAVE W/PAY','ON LEAVE':'LEAVE W/PAY','HALF DAY':'UNDERTIME'},st=ST[AL[raw]||raw]?(AL[raw]||raw):'';
+  if(!d||t.includes(null))return bad.push(n+sheet.start);
+  const r={i:t[0],bo:t[1],bi:t[2],o:t[3],st,note:[g(11),raw&&!st?'['+raw+']':''].filter(Boolean).join(' '),sch:{...D.s}};
   if(calc(r).err)return bad.push(n+sheet.start);
   if(good[d])rep++;else if(D.r[d])dup++;good[d]=r;
  });
@@ -342,9 +357,9 @@ function checkImport(){
 async function merge(inc){const dup=Object.keys(inc).filter(d=>D.r[d]).length,over=dup&&await ask('Duplicate dates',`${dup} dates already have records. New dates will be added either way.`,'Overwrite','Keep existing');for(const d in inc)if(!D.r[d]||over)D.r[d]=inc[d];if(await save()){go(page);toast('Records imported')}}
 
 /* ---------- events ---------- */
-$('#menu').onclick=()=>$('#app').classList.toggle('mini');
 $('#app').onclick=async e=>{
- const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ const b=e.target.closest('button');if(!b)return;if(b.classList.contains('burger'))return void $('#app').classList.toggle('mini');const x=b.dataset;
+ if(x.reset&&await ask('Reset settings?','Preferences return to default. Your records and schedule are not changed.','Reset')){D.p=fresh().p;if(await save())go(page)}
  if(x.p)go(x.p);
  if(x.d)edit(x.d);
  if(x.del&&await ask('Delete record?','This removes the record for '+fd(x.del)+'.','Delete')){delete D.r[x.del];if(await save()){go(page);toast('Record deleted')}}
@@ -367,14 +382,14 @@ $('#app').onchange=async e=>{
  if(t.id==='csv'){const a=parseCSV(text),i=a.findIndex(l=>l.some(c=>/date/i.test(c)));if(i<0)return toast('No DATE header found.');sheet={h:a[i],rows:a.slice(i+1),start:i+2};mapUI()}
  else try{
   const j=JSON.parse(text),ok={};
-  for(const[d,r]of Object.entries(j.r)){if(pDate(d)!==d||TF.some(k=>r[k]&&pTime(r[k])!==r[k])||(r.st&&!ST[r.st]))throw 0;ok[d]={st:r.st||'',note:String(r.note||''),sch:{...D.s}};TF.forEach(k=>{ok[d][k]=r[k]||'';const s=r.sch?.[k];if(s!==undefined)ok[d].sch[k]=pTime(s)||''});for(const k of['req','grace'])if(r.sch&&isFinite(r.sch[k]))ok[d].sch[k]=+r.sch[k];for(const k of['paid','night'])if(r.sch)ok[d].sch[k]=!!r.sch[k]}
+  for(const[d,r]of Object.entries(j.r)){if(pDate(d)!==d||TF.some(k=>r[k]&&pTime(r[k])!==r[k]))throw 0;ok[d]={st:ST[r.st]?r.st:'',note:String(r.note||''),sch:{...D.s}};TF.forEach(k=>{ok[d][k]=r[k]||'';const s=r.sch?.[k];if(s!==undefined)ok[d].sch[k]=pTime(s)||''});for(const k of['req','grace'])if(r.sch&&isFinite(r.sch[k]))ok[d].sch[k]=+r.sch[k];for(const k of['paid','night'])if(r.sch)ok[d].sch[k]=!!r.sch[k]}
   await merge(ok);
  }catch{toast('That is not a valid backup file.')}
 };
 $('#app').onsubmit=async e=>{
  e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
  if(f.id==='sched'){if(!(v.req>0&&v.req<=18)||!(v.grace>=0))return toast('Check required hours and grace period.');D.s={...Object.fromEntries(TF.map(k=>[k,v[k]])),req:+v.req,grace:+v.grace,paid:!!v.paid,night:!!v.night,days:[0,1,2,3,4,5,6].filter(i=>v['d'+i])}}
- if(f.id==='prefs')D.p={def:v.def,h24:!!v.h24,dmy:!!v.dmy,mon:!!v.mon};
+ if(f.id==='prefs')D.p={def:v.def,h24:!!v.h24,dmy:!!v.dmy,mon:!!v.mon,sal:Math.max(0,+v.sal||0),dpm:Math.min(31,Math.max(1,+v.dpm||22))};
  if(f.id==='prof'){let m;try{m=meta(v)}catch(x){return toast(x.message)}if(fb){try{await fb.doc(U.id).set({profile:m},{mergeFields:['profile']});U.user_metadata=m}catch(x){return toast(x.message)}}}
  if(await save()){go(page);toast('Saved')}
 };
@@ -386,14 +401,35 @@ $('#theme').onclick=()=>theme(!document.body.classList.contains('light'));theme(
 $('#cookie').hidden=!!pref('at:cookie');$('#ok').onclick=()=>{pref('at:cookie','1');$('#cookie').hidden=true};
 function clock(){const n=new Date(),z='Asia/Manila';$('#pst').textContent=n.toLocaleString('en-US',{timeZone:z,dateStyle:'full',timeStyle:'medium'});}
 clock();setInterval(clock,1000);
-const LEGAL=[['terms','Terms of use',['Attendance Tracker is for keeping your own timekeeping and attendance records.','Provide accurate account details and keep your password private.','Do not try to access, change or disrupt another person’s account or the service.','Hours, lateness and overtime depend on your entries and schedule. Verify them before using them for payroll or disputes.','These records do not replace your employer’s official timekeeping system unless your employer says so.','The service is provided as is. Features may change, and it may sometimes be unavailable.']],
-['collect','Information we collect',['Account details: name, email address, birthdate and gender.','Work data: schedules, check in, break and check out times, statuses and notes.','Google sign-in: your basic profile and email address.','Passwords are handled by Firebase Authentication and are not saved with your records.','Avoid putting sensitive details, such as medical information, in notes unless you need to.']],
-['use','How your information is used and stored',['To sign you in and show your dashboard, calendar and reports.','Stored in Google Firebase, with access rules that limit each account to its own data.','The site’s administrator can access stored data through the Firebase console.','This app does not sell your information or use it for advertising.','Export a backup regularly. No system can promise that data will never be lost.']],
-['cookies','Cookies and browser storage',['Browser storage keeps you signed in.','It also remembers your theme and your cookie notice choice.','This app sets no advertising or analytics cookies.','Google (sign-in and fonts) and jsDelivr (code libraries) receive standard request data.','Clearing your browser data signs you out and resets these preferences.']],
-['rights','Your rights',['Under the Philippine Data Privacy Act of 2012, you may ask what data is held about you.','You may ask for it to be corrected or deleted, and you may object to its processing.','You can edit your profile and export your records inside the app.','For account deletion or privacy concerns, contact Accxs Creations.','You may also raise a complaint with the National Privacy Commission.']],
-['changes','Changes to these terms',['This page may be updated as features change.','The date at the top shows the latest revision.','Continuing to use the app after an update means you accept the revised terms.']]];
-function showPage(k){const h=k==='history';$('#page').innerHTML=`<div><button id="back">← Back</button><h1>${h?'Version History':'Terms & Privacy'}</h1>${h?'<div class="card"><h3>v0.0.1</h3><p>Accounts, calendar, daily time records, schedules, reports, CSV and JSON tools, light and dark themes.</p></div>':'<p class="mu">Last updated December 11, 2026</p>'+LEGAL.map(([id,t,x])=>`<details class="card" id="L${id}" open><summary>${t}</summary><ul>${x.map(i=>`<li>${i}</li>`).join('')}</ul></details>`).join('')}</div>`;$('#page').hidden=false;$('#page').scrollTop=0;if(k==='cookies')$('#Lcookies').scrollIntoView()}
-document.addEventListener('click',e=>{const k=e.target.dataset?.info;if(k)showPage(k);if(e.target.id==='back')$('#page').hidden=true});
+const DOCS={
+terms:{t:'Terms of Service',sub:'Last updated December 12, 2026. Please read these terms before using Attendance Tracker.',s:[
+['accept','Accepting these terms',['By creating an account or signing in, you agree to these terms.','If you do not agree, please do not use the app.','You must give accurate information when you register.']],
+['account','Your account',['You are responsible for your password and your Google account security.','Each account is personal. Do not share it or use someone else’s.','Tell Accxs Creations if you think your account was accessed without permission.']],
+['purpose','What the app is for',['Keeping your own timekeeping records: check in, breaks, check out, statuses and notes.','Estimating worked hours, late minutes, overtime and your 13th month pay.','These are personal records. They do not replace your employer’s official timekeeping or payroll.']],
+['accuracy','Calculations and estimates',['Results depend on the times, schedule and statuses you enter.','The 13th month amount is an estimate. Your employer’s policy and payroll decide the real amount.','Check totals before using them for payroll, disputes or legal matters.']],
+['conduct','Acceptable use',['Do not try to access, change or disrupt another person’s account or data.','Do not probe, overload or try to break the service.','Do not put unlawful or abusive content in notes.']],
+['liability','Availability and liability',['The service is provided as is and may change, pause or contain errors.','Download a backup regularly from Import / Export.','As far as the law allows, Accxs Creations is not liable for losses from using, or being unable to use, the app.']],
+['changes','Changes to these terms',['We may update these terms as features change.','The date at the top shows the latest revision.','Using the app after an update means you accept it.']]]},
+privacy:{t:'Privacy Policy',sub:'Last updated December 12, 2026. This explains what we collect and how it is used.',s:[
+['collect','Information we collect',['Account details: name, email address, birthdate and gender.','Work data: schedule, check in, break and check out times, statuses, notes and salary settings you enter.','Google sign-in: your basic profile and email address.','Passwords are handled by Firebase Authentication and are not saved with your records.']],
+['use','How we use it',['To sign you in and show your dashboard, calendar, reports and 13th month estimate.','To keep your records available on your devices.','We do not sell your information and do not use it for advertising.']],
+['storage','Where it is stored',['In Google Firebase (Authentication and Firestore).','Access rules limit each account to its own records.','The site’s administrator can see stored data through the Firebase console.']],
+['cookies','Cookies and browser storage',['Sign-in session: keeps you logged in.','Theme: remembers dark or light mode.','Cookie notice: remembers that you accepted it.','No advertising or analytics cookies are set by this app.','Google (sign-in and fonts) and jsDelivr (code libraries) receive standard request data.','Clearing browser data signs you out and resets these choices.']],
+['security','Security',['Data travels over HTTPS.','Keep your password private and sign out on shared devices.','No online service can promise perfect security, so export backups.']],
+['retention','How long we keep it',['Your records stay until you ask for deletion or remove them yourself.','You can delete single records inside the app.']],
+['rights','Your rights',['Under the Philippine Data Privacy Act of 2012 you may ask what data we hold about you.','You may ask to correct or delete it, and to object to its processing.','You can edit your profile and export your records in the app.','You may also contact the National Privacy Commission with a complaint.','For privacy requests or account deletion, contact Accxs Creations through its website.']]]},
+howto:{t:'How to use',sub:'A quick tour. Use the buttons to open each page.',s:[
+['start','1. Get started',['Register with your name, email, birthdate and gender, or use Sign in with Google.','Use the sun or moon icon to switch between dark and light mode.','The ☰ button in the side panel collapses it.']],
+['sched','2. Set your schedule',['Open Schedule and enter your usual check in, break and check out times.','Set required hours, grace minutes and your working days.','Changing the schedule does not change old records.'],'Schedule'],
+['record','3. Record a day',['Open Calendar and click a date, or press Record today on the dashboard.','Enter check in, break out, break in and check out.','Hours, late, undertime, overbreak and overtime are calculated for you.','Reset to default clears the day’s entries.'],'Calendar'],
+['status','4. Understand statuses',['Automatic picks PRESENT, LATE, OVERBREAK, UNDERTIME, OVERTIME or RDOT from your times.','Pick a status yourself for PAID OFF, LEAVE w/Pay, ABSENT, NWNP or REST DAY.','Holidays are not a status. Write the holiday in the note.']],
+['records','5. Review records',['Records lists every day with filters for month, year and status.','Edit or delete any day. Deleting asks for confirmation.'],'Records'],
+['reports','6. Reports',['Pick a range, view the charts, then export CSV or print.'],'Reports'],
+['pay','7. 13th month pay',['Enter your monthly basic salary under Settings.','PAID OFF and LEAVE w/Pay count as paid days. ABSENT and NWNP do not.','Late, undertime and overbreak minutes are deducted.'],'13th Month'],
+['backup','8. Back up and import',['Download a JSON backup often.','Import old records from a CSV and match the columns first.'],'Import / Export']]},
+history:{t:'Version history',sub:'What changed in each release.',s:[['v001','v0.0.1',['Sign in with email or Google.','Calendar, daily time records, schedules and records list.','Reports, 13th month estimate, CSV and JSON tools.','Dark and light themes.']]]}};
+function showPage(k){const doc=k==='cookies'?'privacy':k,d=DOCS[doc];$('#page').innerHTML=`<div class="doc"><div class="tabs"><button id="back">← Back</button>${Object.entries(DOCS).map(([i,v])=>`<button data-info="${i}" class="${i===doc?'on':''}">${v.t}</button>`).join('')}</div><h1>${d.t}</h1><p class="mu">${d.sub}</p><div class="docgrid"><aside class="toc card"><small>ON THIS PAGE</small>${d.s.map(([i,t])=>`<a data-go="L${i}">${t}</a>`).join('')}</aside><div>${d.s.map(([i,t,b,go])=>`<section class="card" id="L${i}"><h3>${t}</h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>${go?`<button data-open="${go}">Open ${go}</button>`:''}</section>`).join('')}</div></div></div>`;$('#page').hidden=false;$('#page').scrollTop=0;if(k==='cookies')$('#Lcookies').scrollIntoView()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-info]'),g=e.target.closest('[data-go]'),o=e.target.closest('[data-open]');if(t)showPage(t.dataset.info);if(e.target.id==='back')$('#page').hidden=true;if(g)$('#'+g.dataset.go).scrollIntoView({behavior:'smooth'});if(o){if(!U)return toast('Log in first to open this page.');$('#page').hidden=true;go(o.dataset.open)}});
 
 /* ---------- card glow ---------- */
 document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
