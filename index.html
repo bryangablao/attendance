@@ -215,7 +215,7 @@ const FB={
 
 const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ST={PRESENT:'#2fd08c','PAID OFF':'#4fc3b5','LEAVE W/PAY':'#4c9bf5',ABSENT:'#ef5b5b',NWNP:'#c9475f',LATE:'#f29b38',OVERBREAK:'#e8b84a',UNDERTIME:'#d98a5b',OVERTIME:'#c264e8',RDOT:'#a77bf3','REST DAY':'#8b9490'};
-const NOWORK=['ABSENT','NWNP','PAID OFF','LEAVE W/PAY','REST DAY'],REST=['REST DAY','RDOT'],UNPAID=['ABSENT','NWNP'],PAID=['PAID OFF','LEAVE W/PAY'],LBL={NWNP:'NWNP (No Work No Pay)',RDOT:'RDOT (Rest Day Overtime)','LEAVE W/PAY':'LEAVE w/Pay'};
+const NOWORK=['ABSENT','NWNP','PAID OFF','LEAVE W/PAY','REST DAY'],REST=['REST DAY','RDOT'],UNPAID=['ABSENT','NWNP'],PAID=['PAID OFF','LEAVE W/PAY'],LBL={OVERTIME:'OVERTIME (approved)',NWNP:'NWNP (No Work No Pay)',RDOT:'RDOT (Rest Day Overtime)','LEAVE W/PAY':'LEAVE w/Pay'};
 const sopts=v=>'<option value="">Automatic</option>'+Object.keys(ST).map(k=>`<option value="${k}" ${k==v?'selected':''}>${LBL[k]||k}</option>`).join('');
 const TF=['i','bo','bi','o'], TL=['Check in','Break out','Break in','Check out'];
 let U=null, D=null, remember=true, page='Dashboard', cur=new Date(), filt={m:'',y:'',s:'',q:'',asc:false}, range=null;
@@ -243,22 +243,22 @@ const mn=t=>{const[h,m]=t.split(':');return h*60+ +m};
 const span=(a,b)=>(mn(b)-mn(a)+1440)%1440;
 const near=(a,b)=>(mn(b)-mn(a)+2160)%1440-720;
 function calc(r){
- const s=r.sch||D.s, x={w:null,br:0,late:0,early:0,ot:0,err:'',sh:null,over:0};
+ const s=r.sch||D.s, x={w:null,br:0,late:0,early:0,ot:0,err:'',sh:null,over:0,tot:null,extra:0};
  if(s.i&&s.o)x.sh=Math.max(0,span(s.i,s.o)-(!s.paid&&s.bo&&s.bi?span(s.bo,s.bi):0));
  const work=!NOWORK.includes(r.st);
  if(r.i&&s.i&&work){const l=near(s.i,r.i);if(l>s.grace)x.late=l}
  if(r.o&&s.o&&work)x.early=Math.max(0,-near(s.o,r.o));
  if(!!r.bo!=!!r.bi)x.err='Enter both break times.';
  if(r.i&&r.o){
-  const d=span(r.i,r.o);
+  const d=span(r.i,r.o);x.tot=d;
   if(r.bo&&r.bi){x.br=span(r.bo,r.bi);x.over=Math.max(0,x.br-(s.bo&&s.bi?span(s.bo,s.bi):0));if(span(r.i,r.bo)+x.br>d)x.err='Break times must fall between check in and check out.'}
   if(!s.night&&mn(r.o)<mn(r.i))x.err='Check out is before check in (overnight shifts are off).';
   if(d>1080)x.err='Shift is over 18 hours. Check the times.';
-  if(!x.err&&work){x.w=d-(s.paid?0:x.br);x.ot=Math.max(0,x.w-s.req*60)}
+  if(!x.err&&work){const raw=d-(s.paid?0:x.br),req=s.req*60;if(r.st==='OVERTIME'){x.w=raw;x.ot=Math.max(0,raw-req)}else if(r.st==='RDOT')x.w=raw;else{x.w=Math.min(raw,req);x.extra=Math.max(0,raw-req)}}
  }
  return x;
 }
-function suggest(date,r){const x=calc(r),s=r.sch||D.s,wd=s.days.includes(day(date).getDay());if(!r.i)return wd?D.p.def:'REST DAY';if(!wd)return'RDOT';return x.late?'LATE':x.over>0?'OVERBREAK':x.early?'UNDERTIME':x.ot?'OVERTIME':'PRESENT'}
+function suggest(date,r){const x=calc(r),s=r.sch||D.s,wd=s.days.includes(day(date).getDay());if(!r.i)return wd?D.p.def:'REST DAY';if(!wd)return'RDOT';return x.late?'LATE':x.over>0?'OVERBREAK':x.early?'UNDERTIME':'PRESENT'}
 const status=(d,r)=>r.st||suggest(d,r);
 /* rows with running day count and hours per month */
 function rows(){let m='',n=0,t=0;return Object.keys(D.r).sort().map(d=>{const r=D.r[d],st=status(d,r),x=calc({...r,st});if(d.slice(0,7)!==m){m=d.slice(0,7);n=t=0}if(!REST.includes(st))n++;t+=x.w||0;return{d,r,st,x,n,t}})}
@@ -333,7 +333,7 @@ $('#form').onsubmit=async e=>{
 const inp=(n,l,t,v)=>`<label>${l}<input name="${n}" type="${t}" value="${E(v)}"></label>`;
 const chk=(n,l,v)=>`<label style="display:flex"><input type="checkbox" name="${n}" ${v?'checked':''}>${l}</label>`;
 const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('');
-function card(v){return`<div class="card rec" style="--c:${ST[v.st]}"><strong>${fd(v.d)}</strong><span class="tag">${v.st}</span><span>${TF.map(k=>ft(v.r[k])).join(' / ')}</span><span>${hr(v.x.w)} h</span><span class="mu">Day ${v.n}, month total ${hr(v.t)} h</span><span class="mu">${E(v.r.note)}</span><button data-d="${v.d}">Edit</button><button data-del="${v.d}">Delete</button></div>`}
+function card(v){return`<div class="card rec" style="--c:${ST[v.st]}"><strong>${fd(v.d)}</strong><span class="tag">${v.st}</span><span>${TF.map(k=>ft(v.r[k])).join(' / ')}</span><span>${hr(v.x.w)} h work</span><span class="mu">${hr(v.x.tot)} h total</span><span class="mu">Day ${v.n}, month total ${hr(v.t)} h</span><span class="mu">${E(v.r.note)}</span><button data-d="${v.d}">Edit</button><button data-del="${v.d}">Delete</button></div>`}
 function bars(o,c){const max=Math.max(1,...Object.values(o));return Object.entries(o).map(([k,v])=>`<div class="bar" style="--c:${c?ST[k]:''}"><span>${k}</span><span><i style="display:block;height:100%;width:${v/max*100}%"></i></span><span>${+v.toFixed(2)}</span></div>`).join('')||'<p class="mu">No data in this range.</p>'}
 /* ---------- shared helpers (reports, payroll, company) ---------- */
 const money=n=>'₱'+(+n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -370,7 +370,7 @@ const RG=[
  ['late','Late arrivals','#f29b38','You checked in after your scheduled time plus the grace period.','m'],
  ['over','Overbreaks','#e8b84a','Your break was longer than the scheduled break.','m'],
  ['under','Undertime (left early)','#d98a5b','You checked out before your scheduled end.','m'],
- ['ot','Overtime','#c264e8','You worked more than the required hours on a work day.','m'],
+ ['ot','Overtime','#c264e8','Days marked OVERTIME (approved). Only these days count extra hours.','m'],
  ['rdot','Rest day work (RDOT)','#a77bf3','You worked on a rest day.','m'],
  ['leave','Leave with pay','#4c9bf5','Paid leave days.','d'],
  ['paidoff','Paid off','#4fc3b5','Paid days off.','d'],
@@ -412,7 +412,7 @@ function reportsView(all){
   h+=`<div class="pay2"><div class="card"><h3>Hours per day</h3><p class="mu">Bar color is the day's status. The dashed line is your required ${D.s.req} hours.</p>${a.length<=62?cols(a.map(v=>[fd(v.d)+' · '+v.st,(v.x.w||0)/60,ST[v.st],v.d.slice(8)]),{line:D.s.req,ll:'Required',u:' h'}):'<p class="mu">This range has too many days for a daily chart. Choose a range of about two months, or see the monthly chart.</p>'}</div><div class="card"><h3>Hours per month</h3>${cols(Object.entries(mh).map(([m,v])=>[m,v,'var(--em)',MONTHS[+m.slice(5)-1].slice(0,3)]),{u:' h'})}</div><div class="card"><h3>Status breakdown</h3>${donut(sd,ST)}</div><div class="card"><h3>Absences and lates by weekday</h3><p class="mu">Shows which weekdays you miss or arrive late most.</p>${cols(wk.map(x=>[x.n,x.v,'#f29b38',x.n]),{u:' days'})}</div><div class="card"><h3>Time lost (minutes)</h3>${bars({Late:sm('late'),Undertime:sm('early'),Overbreak:sm('over')})}</div><div class="card"><h3>Day-by-day strip</h3>${strip(range)}</div></div>`;
  }
  if(rt==='log'){
-  h+=`<div class="card tw"><table class="tbl"><thead><tr><th>Date</th><th>Day</th><th>Status</th><th>In</th><th>Break out</th><th>Break in</th><th>Out</th><th class="n">Hours</th><th class="n">Late (min)</th><th class="n">Under (min)</th><th class="n">Over (min)</th><th class="n">OT (h)</th><th>Note</th><th></th></tr></thead><tbody>${a.map(v=>`<tr><td>${fd(v.d)}</td><td>${dow(v.d)}</td><td><span class="tag" style="--c:${ST[v.st]}">${v.st}</span></td><td>${ft(v.r.i)}</td><td>${ft(v.r.bo)}</td><td>${ft(v.r.bi)}</td><td>${ft(v.r.o)}</td><td class="n">${hr(v.x.w)}</td><td class="n">${v.x.late||''}</td><td class="n">${v.x.early||''}</td><td class="n">${v.x.over||''}</td><td class="n">${v.x.ot?hr(v.x.ot):''}</td><td>${E(v.r.note)}</td><td><button data-d="${v.d}">Edit</button></td></tr>`).join('')||'<tr><td colspan="14" class="mu">No records in this range.</td></tr>'}</tbody><tfoot><tr><td colspan="7">Totals</td><td class="n">${hr(sm('w'))}</td><td class="n">${sm('late')}</td><td class="n">${sm('early')}</td><td class="n">${sm('over')}</td><td class="n">${hr(sm('ot'))}</td><td colspan="2"></td></tr></tfoot></table></div>`;
+  h+=`<div class="card tw"><table class="tbl"><thead><tr><th>Date</th><th>Day</th><th>Status</th><th>In</th><th>Break out</th><th>Break in</th><th>Out</th><th class="n">Hours</th><th class="n">Total (h)</th><th class="n">Late (min)</th><th class="n">Under (min)</th><th class="n">Over (min)</th><th class="n">OT (h)</th><th>Note</th><th></th></tr></thead><tbody>${a.map(v=>`<tr><td>${fd(v.d)}</td><td>${dow(v.d)}</td><td><span class="tag" style="--c:${ST[v.st]}">${v.st}</span></td><td>${ft(v.r.i)}</td><td>${ft(v.r.bo)}</td><td>${ft(v.r.bi)}</td><td>${ft(v.r.o)}</td><td class="n">${hr(v.x.w)}</td><td class="n">${hr(v.x.tot)}</td><td class="n">${v.x.late||''}</td><td class="n">${v.x.early||''}</td><td class="n">${v.x.over||''}</td><td class="n">${v.x.ot?hr(v.x.ot):''}</td><td>${E(v.r.note)}</td><td><button data-d="${v.d}">Edit</button></td></tr>`).join('')||'<tr><td colspan="15" class="mu">No records in this range.</td></tr>'}</tbody><tfoot><tr><td colspan="7">Totals</td><td class="n">${hr(sm('w'))}</td><td class="n">${hr(sm('tot'))}</td><td class="n">${sm('late')}</td><td class="n">${sm('early')}</td><td class="n">${sm('over')}</td><td class="n">${hr(sm('ot'))}</td><td colspan="2"></td></tr></tfoot></table></div>`;
  }
  return h;
 }
@@ -568,7 +568,7 @@ function edit(d){
  $('#dlg').showModal();preview();
 }
 function read(){const v=Object.fromEntries(new FormData($('#day'))),old=D.r[$('#day').dataset.d],r={st:v.st,note:v.note,sch:{...(old?.sch||D.s)}};TF.forEach(k=>{r[k]=v[k];r.sch[k]=v['s'+k]});return[v.date,r]}
-function preview(){const[d,r]=read();if(!d)return;const st=status(d,r),x=calc({...r,st});$('#calc').innerHTML=x.err?E(x.err):`<span class="tag" style="--c:${ST[st]}">${st}</span><br>Worked ${hr(x.w)} h, scheduled ${hr(x.sh)} h, difference ${x.w==null||x.sh==null?'—':hr(x.w-x.sh)} h<br>Break ${x.br} min, late ${x.late} min, left early ${x.early} min, overtime ${hr(x.ot)} h`}
+function preview(){const[d,r]=read();if(!d)return;const st=status(d,r),x=calc({...r,st});$('#calc').innerHTML=x.err?E(x.err):`<span class="tag" style="--c:${ST[st]}">${st}</span><br>Worked ${hr(x.w)} h, scheduled ${hr(x.sh)} h, difference ${x.w==null||x.sh==null?'—':hr(x.w-x.sh)} h<br>Total time spent ${x.tot==null?'—':mins(x.tot)}${x.tot==null?'':` = ${mins(x.w||0)} work + ${mins(x.br)} break${x.extra?` + ${mins(x.extra)} extra (not counted. Set the status to OVERTIME to count it)`:''}`}<br>Break ${x.br} min, late ${x.late} min, left early ${x.early} min, overtime ${hr(x.ot)} h`}
 $('#dlg').oninput=preview;
 $('#dlg').onreset=()=>setTimeout(preview);
 $('#dlg').onclick=e=>{if(e.target.id==='close')$('#dlg').close();if(e.target.id==='clear'){const f=$('#day');TF.forEach(k=>{f[k].value='';f['s'+k].value=D.s[k]});f.st.value='';f.note.value='';preview()}};
@@ -581,9 +581,9 @@ $('#dlg').onsubmit=async e=>{
 };
 
 /* ---------- import / export ---------- */
-const HEAD=['DATE','CHECK IN','BREAK OUT','BREAK IN','CHECK OUT','STATUS','TOTAL HRS.','YEAR','MONTH',"DAY'S COUNT",'TOTAL HOURS','NOTE'];
+const HEAD=['DATE','CHECK IN','BREAK OUT','BREAK IN','CHECK OUT','STATUS','TOTAL HRS.','YEAR','MONTH',"DAY'S COUNT",'TOTAL HOURS','NOTE','TIME SPENT'];
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function exportCSV(a){const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return`"${v.replace(/"/g,'""')}"`};download('attendance.csv','\ufeff'+[HEAD,...a.map(v=>[v.d,...TF.map(k=>v.r[k]),v.st,v.x.w==null?'':hr(v.x.w),v.d.slice(0,4),day(v.d).toLocaleString('en',{month:'long'}),v.n,hr(v.t),v.r.note])].map(l=>l.map(q).join(',')).join('\r\n'),'text/csv')}
+function exportCSV(a){const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return`"${v.replace(/"/g,'""')}"`};download('attendance.csv','\ufeff'+[HEAD,...a.map(v=>[v.d,...TF.map(k=>v.r[k]),v.st,v.x.w==null?'':hr(v.x.w),v.d.slice(0,4),day(v.d).toLocaleString('en',{month:'long'}),v.n,hr(v.t),v.r.note,v.x.tot==null?'':hr(v.x.tot)])].map(l=>l.map(q).join(',')).join('\r\n'),'text/csv')}
 function parseCSV(t){const out=[[]];let c='',q=false;t=t.replace(/^\ufeff/,'');for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','||ch==='\n'){out.at(-1).push(c.trim());c='';if(ch==='\n')out.push([])}else c+=ch}out.at(-1).push(c.trim());return out}
 function pDate(s,dmy){let m=s.match(/^(\d{4})-(\d\d?)-(\d\d?)$/),y,mo,d;if(m)[,y,mo,d]=m;else if(m=s.match(/^(\d\d?)[\/-](\d\d?)[\/-](\d\d(?:\d\d)?)$/)){[,mo,d,y]=m;if(dmy)[mo,d]=[d,mo];if(y.length<3)y='20'+y}else{if(!/\d{4}/.test(s))return null;const t=new Date(s);return isNaN(t)?null:iso(t)}const t=new Date(y,mo-1,d);return t.getMonth()==mo-1?iso(t):null}
 function pTime(s){if(!s||/^[-—]+$/.test(s))return'';const m=s.match(/^(\d\d?):(\d\d)(?::\d\d)?\s*([ap])?\.?(?:m\.?)?$/i);if(!m)return null;let h=+m[1];if(m[3]){if(h<1||h>12)return null;h=h%12+(m[3].toLowerCase()==='p'?12:0)}return h<24&&m[2]<60?String(h).padStart(2,'0')+':'+m[2]:null}
@@ -691,7 +691,7 @@ howto:{t:'How to use',sub:'A quick tour. Use the buttons to open each page.',s:[
 ['start','1. Get started',['Register with your name, email, birthdate and gender, or use Sign in with Google.','Use the sun or moon icon to switch between dark and light mode.','The ☰ button in the side panel collapses it.']],
 ['sched','2. Set your schedule',['Open Schedule and enter your usual check in, break and check out times.','Set required hours, grace minutes and your working days.','Changing the schedule does not change old records.'],'Schedule'],
 ['record','3. Record a day',['Open Calendar and click a date, or press Record today on the dashboard.','Enter check in, break out, break in and check out.','Hours, late, undertime, overbreak and overtime are calculated for you.','Reset to default clears the day’s entries.'],'Calendar'],
-['status','4. Understand statuses',['Automatic picks PRESENT, LATE, OVERBREAK, UNDERTIME, OVERTIME or RDOT from your times.','Pick a status yourself for PAID OFF, LEAVE w/Pay, ABSENT, NWNP or REST DAY.','Holidays are not a status. Write the holiday in the note.']],
+['status','4. Understand statuses',['Automatic picks PRESENT, LATE, OVERBREAK, UNDERTIME or RDOT from your times. Extra minutes after your required hours are shown as total time but not counted.','Choose OVERTIME yourself when overtime was approved. Only then are the extra hours counted and paid.','Pick a status yourself for PAID OFF, LEAVE w/Pay, ABSENT, NWNP or REST DAY.','Holidays are not a status. Write the holiday in the note.']],
 ['records','5. Review records',['Records lists every day with filters for month, year and status.','Edit or delete any day. Deleting asks for confirmation.'],'Records'],
 ['reports','6. Reports',['Pick a date range at the top.','Summary shows totals. Problem dates lists every absent, late, overbreak and undertime date.','Charts and Daily log give graphs and a full table. Export CSV or print.'],'Reports'],
 ['payroll','7. Payroll',['Open Salary setup and enter your basic salary, how often you are paid, allowances and deductions.','This cut-off shows your estimated payslip. Monthly summary and Yearly estimate add it all up.'],'Payroll'],
