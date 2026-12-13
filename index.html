@@ -148,6 +148,31 @@ input[type=radio]{width:auto!important;padding:0;accent-color:var(--em)}label te
 .card .ir b,.card .pl b,.card .lg b{font-size:inherit;display:inline;color:inherit;font-family:Figtree,system-ui,sans-serif}.card .pl b{font-size:15px}.card .ring2 b{font-size:26px;display:block;color:var(--tx)}.card .ten b{font-size:17px;display:block;color:var(--tx)}
 @media(max-width:560px){.ir{grid-template-columns:96px 1fr auto}.ir>.mu{display:none}.pay2{grid-template-columns:1fr}}
 @media print{.toolbar,.chips,.how,.seg,.legend{display:none!important}.tw{max-height:none;overflow:visible}}
+/* v0.0.3 */
+html{scroll-behavior:smooth}
+main{padding:24px clamp(16px,3vw,32px)}#view{max-width:1200px;margin-inline:auto}
+#view>h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:22px 0 12px}#view>h3::before{content:"";width:4px;height:18px;border-radius:3px;background:var(--em)}
+.pri{background:linear-gradient(135deg,var(--em),color-mix(in srgb,var(--em) 70%,#fff));box-shadow:0 6px 18px color-mix(in srgb,var(--em) 30%,transparent)}
+.rec{padding:14px 16px;gap:8px 20px}
+#view .grid:has(>.card){grid-template-columns:repeat(auto-fill,minmax(148px,176px))!important;justify-content:start;gap:14px}
+#view .grid>.card{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:14px;overflow:hidden;font-size:13px;line-height:1.35;color:var(--mu);text-align:left;border-top:3px solid var(--c,var(--line));background-image:linear-gradient(165deg,color-mix(in srgb,var(--c,var(--em)) 12%,transparent),transparent 60%)}
+#view .grid>.card br{display:none}
+#view .grid>.card>small.mu:first-child{order:5}
+#view .grid>.card>b,#view .grid>.card>strong{font:800 22px/1.15 'Bricolage Grotesque',system-ui,sans-serif;color:var(--c,var(--tx));display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+#view .grid>.card small{font-size:11.5px;line-height:1.35;color:var(--mu);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.phead{display:flex;align-items:center;gap:12px;margin-bottom:18px}.phead h2{margin:0;font-size:30px}
+.qm{width:30px;height:30px;border-radius:50%;padding:0;display:grid;place-items:center;font:800 15px 'Bricolage Grotesque',sans-serif;color:var(--em);border:1.5px solid var(--em);background:transparent}
+.qm:hover{background:var(--em);color:#08121a;box-shadow:0 0 18px color-mix(in srgb,var(--em) 45%,transparent)}
+#howpop{position:fixed;z-index:20;width:min(380px,92vw);padding:18px 20px;background:var(--card);box-shadow:0 24px 70px #000a;animation:in .2s}#howpop:hover{transform:none}
+#howpop strong{font:800 18px 'Bricolage Grotesque',sans-serif;color:var(--em)}#howpop ol{margin:10px 0 14px 20px;font-size:13.5px}#howpop li{margin:5px 0}
+nav .grp{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:6px 10px;border:0;background:none;color:var(--mu);font:700 11px Sora,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:10px}
+nav .grp span{flex:1;text-align:left}nav .grp em{font-style:normal;font-size:10px;background:var(--line);border-radius:10px;padding:1px 7px}
+nav .grp i{font-style:normal;transition:transform .25s;transform:rotate(90deg)}nav .grp[aria-expanded=false] i{transform:none}
+nav .grp:hover{color:var(--em);background:color-mix(in srgb,var(--em) 10%,transparent);transform:none}
+nav .gl{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s ease}nav .gl.shut{grid-template-rows:0fr}
+nav .gl>div{overflow:hidden;display:grid;gap:3px;min-height:0}
+.mini nav .grp{display:none}.mini nav .gl,.mini nav .gl.shut{grid-template-rows:1fr}
+@media(max-width:760px){nav .gl,nav .grp{width:100%}}
 </style>
 </head>
 <body>
@@ -169,7 +194,7 @@ input[type=radio]{width:auto!important;padding:0;accent-color:var(--em)}label te
 <section id="page" hidden></section>
 <button id="theme"></button>
 <div id="cookie" class="card" hidden role="dialog" aria-label="Cookie notice"><div class="ck"><span>🍪</span><div><h4>Your privacy matters</h4><p class="mu">This app stores only what it needs to work. There are no ads and no tracking cookies.</p><ul><li><b>Sign-in session:</b> keeps you logged in</li><li><b>Theme:</b> remembers dark or light mode</li><li><b>This notice:</b> remembers your choice</li></ul></div></div><div class="row"><button class="pri" id="ok">Accept</button><button data-info="privacy">Read privacy policy</button></div></div>
-<dialog id="dlg"></dialog><dialog id="ask"></dialog><dialog id="adm"></dialog><dialog id="sub"></dialog><div id="toast" class="card" role="status" hidden></div>
+<dialog id="dlg"></dialog><dialog id="ask"></dialog><dialog id="adm"></dialog><dialog id="sub"></dialog><div id="toast" class="card" role="status" hidden></div><div id="howpop" class="card" hidden role="dialog" aria-label="How this page works"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -329,7 +354,7 @@ const DESC={
  Settings:['How times and dates look, and the default status for work days with no times.',['Change the options and press Save settings.','Salary and deductions are now set in Payroll › Salary setup.']],
  'My Profile':['Your account details, your current company and your sign-in information.',['Edit your name, birthdate and gender at the bottom, then Save profile.']]
 };
-const phead=p=>{const d=DESC[p];return`<div class="phead"><h2>${p}</h2>${d?`<p class="mu">${d[0]}</p><details class="how"><summary>How does this page work?</summary><ol>${d[1].map(x=>`<li>${x}</li>`).join('')}</ol></details>`:''}</div>`};
+const phead=p=>`<div class="phead"><h2>${p}</h2>${DESC[p]?`<button class="qm" data-how="${p}" title="How does this page work?" aria-label="How does this page work?">?</button>`:''}</div>`;
 
 /* ---------- small charts ---------- */
 function donut(o,col){const t=Object.values(o).reduce((a,b)=>a+b,0);if(!t)return'<p class="mu">No data in this range.</p>';let s=0;const seg=Object.entries(o).map(([k,v])=>{const a=s/t*100;s+=v;return`${col[k]||'#888'} ${a}% ${s/t*100}%`}).join(',');return`<div class="dn"><div class="ring2" style="background:radial-gradient(closest-side,var(--card) 64%,transparent 66%),conic-gradient(${seg})"><b>${t}</b><small class="mu">days</small></div><div class="lg">${Object.entries(o).map(([k,v])=>`<span><i style="background:${col[k]||'#888'}"></i>${LBL[k]||k} <b>${v}</b> <small class="mu">${Math.round(v/t*100)}%</small></span>`).join('')}</div></div>`}
@@ -495,8 +520,7 @@ function go(p){
  if(p==='Logout')return void ask('Log out?','Your saved records stay in your account. You can sign in again anytime.','Log out','Stay').then(ok=>{if(ok){leave();fb.auth.signOut()}});
  document.body.classList.add('in');
  page=p;
- const who=U.user_metadata?.name||U.email;
- $('#nav').innerHTML=`<div class="logo"><b>${icon(NAV.Schedule)}</b><span>Attendance Tracker</span><button class="burger" aria-label="Collapse menu">${icon('<path d="M4 6h16M4 12h16M4 18h16"/>')}</button></div>`+GROUPS.map(([g,l])=>`<small>${g}</small>`+l.map(n=>`<button data-p="${n}" title="${n}" class="${n===p?'on':''}">${icon(NAV[n])}<span>${n}</span></button>`).join('')).join('')+`<div class="me"><b>${E(who[0].toUpperCase())}</b><span>${E(who)}<br>${badge(U.role||'Member')}</span></div>`;
+ drawNav(p);$('#howpop').hidden=true;
  tick();
  let h=phead(p);const all=rows(),y=cur.getFullYear(),mo=cur.getMonth(),key=iso(cur).slice(0,7),title=cur.toLocaleString('en',{month:'long',year:'numeric'});
  if(p==='Dashboard'){
@@ -586,6 +610,9 @@ async function merge(inc){const dup=Object.keys(inc).filter(d=>D.r[d]).length,ov
 /* ---------- events ---------- */
 $('#app').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;if(b.classList.contains('burger'))return void $('#app').classList.toggle('mini');const x=b.dataset;
+ if(x.g){const gl=b.nextElementSibling;NAVC[x.g]=!NAVC[x.g];gl.classList.toggle('shut',NAVC[x.g]);b.setAttribute('aria-expanded',!NAVC[x.g]);pref('at:navc',JSON.stringify(NAVC));return}
+ if(x.how){howPop(b,x.how);return}
+ if(x.closehow){$('#howpop').hidden=true;return}
  if(b.id==='openadm')return openAdmin();if(x.co)return coForm(x.co==='new'?'':x.co);if(x.codel){if(await ask('Delete company?','This removes it from your company list.','Delete')){D.co=D.co.filter(c=>c.id!==x.codel);if(await save())go(page)}return}if(x.jm){const[a,c]=x.jm.split('-');cur=new Date(+a,+c,1);filt.cy='';return go(page)}
  if(x.reset&&await ask('Reset settings?','Preferences return to default. Your records, schedule and salary setup are not changed.','Reset')){D.p={...fresh().p,sal:D.p.sal,dpm:D.p.dpm};if(await save())go(page)}
  if(x.p)go(x.p);
@@ -630,6 +657,14 @@ $('#app').onsubmit=async e=>{
 
 /* ---------- theme, footer, cookies ---------- */
 const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
+const NAVC=JSON.parse(pref('at:navc')||'{}');
+function drawNav(p){
+ const who=U.user_metadata?.name||U.email,cg=GROUPS.find(g=>g[1].includes(p));if(cg)delete NAVC[cg[0]];
+ $('#nav').innerHTML=`<div class="logo"><b>${icon(NAV.Schedule)}</b><span>Attendance Tracker</span><button class="burger" aria-label="Collapse menu">${icon('<path d="M4 6h16M4 12h16M4 18h16"/>')}</button></div>`+GROUPS.map(([g,l])=>`<button class="grp" data-g="${g}" aria-expanded="${!NAVC[g]}"><span>${g}</span><em>${l.length}</em><i>›</i></button><div class="gl ${NAVC[g]?'shut':''}"><div>${l.map(n=>`<button data-p="${n}" title="${n}" class="${n===p?'on':''}">${icon(NAV[n])}<span>${n}</span></button>`).join('')}</div></div>`).join('')+`<div class="me"><b>${E(who[0].toUpperCase())}</b><span>${E(who)}<br>${badge(U.role||'Member')}</span></div>`}
+function howPop(btn,p){const d=DESC[p],pop=$('#howpop');pop.innerHTML=`<strong>${p}</strong><p class="mu" style="margin:6px 0">${d[0]}</p><ol>${d[1].map(x=>`<li>${x}</li>`).join('')}</ol><button class="pri" data-closehow="1">Got it</button>`;pop.hidden=false;const r=btn.getBoundingClientRect();pop.style.left=Math.max(12,Math.min(r.left,innerWidth-pop.offsetWidth-12))+'px';pop.style.top=Math.max(12,Math.min(r.bottom+10,innerHeight-pop.offsetHeight-12))+'px'}
+document.addEventListener('click',e=>{if(e.target.closest('[data-closehow]')||!e.target.closest('#howpop,.qm'))$('#howpop').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#howpop').hidden=true});
+new MutationObserver(()=>document.querySelectorAll('#view .grid>.card').forEach(c=>c.title=c.textContent.replace(/\s+/g,' ').trim())).observe($('#view'),{childList:true});
 function theme(light){document.body.classList.toggle('light',light);const b=$('#theme');b.innerHTML=icon(light?'<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>');b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');pref('at:theme',light?'light':'dark')}
 $('#theme').onclick=()=>theme(!document.body.classList.contains('light'));theme(pref('at:theme')==='light');
 $('#cookie').hidden=!!pref('at:cookie');$('#ok').onclick=()=>{pref('at:cookie','1');$('#cookie').hidden=true};
