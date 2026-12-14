@@ -173,6 +173,17 @@ nav .gl{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s e
 nav .gl>div{overflow:hidden;display:grid;gap:3px;min-height:0}
 .mini nav .grp{display:none}.mini nav .gl,.mini nav .gl.shut{grid-template-rows:1fr}
 @media(max-width:760px){nav .gl,nav .grp{width:100%}}
+.qp{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px;background-image:linear-gradient(120deg,color-mix(in srgb,var(--em) 14%,transparent),transparent 70%)}.qp p{margin:2px 0 0}
+.qpb{padding:12px 26px;font-size:16px;border-radius:12px;animation:pulse 2.4s infinite}@keyframes pulse{50%{box-shadow:0 6px 24px color-mix(in srgb,var(--em) 55%,transparent)}}
+.sbar{display:grid;gap:12px}.sr{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:10px}.sr small{color:var(--mu)}.tr{position:relative;height:22px;border-radius:7px;background:color-mix(in srgb,var(--line) 35%,transparent)}
+.sg{position:absolute;top:0;bottom:0;border-radius:6px}.sg.s{background:color-mix(in srgb,var(--em) 28%,transparent)}.sg.sbk{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 8px)}.sg.a{background:linear-gradient(90deg,#2fd08c,#4a97b5)}.sg.bk{background:#e8b84a}
+.nowm{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ef5b5b}.nowm em{position:absolute;top:-16px;left:-12px;font:700 10px Sora,sans-serif;color:#ef5b5b;font-style:normal}
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;text-align:center}.rg{display:grid;justify-items:center;gap:4px}
+.rr{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 70%,transparent 72%),conic-gradient(var(--c) var(--p),var(--line) 0);transition:background .6s}.rr span{font:800 18px 'Bricolage Grotesque',sans-serif}
+.duo.wide{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.spk{display:grid;gap:4px}.spk strong{font:800 26px 'Bricolage Grotesque',sans-serif}.spk svg{width:100%;height:42px}
+.card:has(.tlw){overflow-x:auto}.tlw{min-width:560px}.tlr{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;margin:7px 0}.tll{min-width:0}.tll strong,.tll small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tlt{position:relative;height:26px;border-radius:8px;background:color-mix(in srgb,var(--line) 40%,transparent)}.tlt.ax{background:none;height:18px;border-bottom:1px solid var(--line)}.yt{position:absolute;top:0;font-size:11px;color:var(--mu)}
+.tlb{position:absolute;top:3px;bottom:3px;border-radius:6px;background:#8b9490;display:flex;align-items:center;padding:0 8px;overflow:hidden;font-style:normal}.tlb.on{background:linear-gradient(90deg,#2fd08c,#4a97b5)}.tlb em{font-style:normal;font-size:11px;font-weight:700;color:#08121a;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -528,7 +539,7 @@ function go(p){
   const due=a.filter(v=>!REST.includes(v.st)),rate=due.length?Math.round(due.filter(v=>!UNPAID.includes(v.st)).length/due.length*100):0;
   let wdays=0;for(let i=1;i<=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();i++)if(D.s.days.includes(new Date(now.getFullYear(),now.getMonth(),i).getDay()))wdays++;const pct=wdays?Math.min(100,Math.round(a.length/wdays*100)):0;
   const week=[6,5,4,3,2,1,0].map(n=>{const d=new Date(now);d.setDate(d.getDate()-n);const k=iso(d),r=D.r[k],st=r&&status(k,r);return`<button data-d="${k}" style="--c:${ST[st]||'var(--line)'}"><small>${d.toLocaleString('en',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${st||'No record'}</small></button>`}).join('');
-  h=`<div class="banner card"><div><h2>Good ${now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'}, ${E((U.user_metadata?.first||U.user_metadata?.name||'there').split(' ')[0])}</h2><p class="mu">${today?`Today is marked ${today.st}, ${hr(today.x.w)} hours worked.`:'You have not recorded today yet.'}</p><div class="row"><button class="pri" data-d="${t}">${today?'Edit today':'Record today'}</button><button data-p="Calendar">Open calendar</button><button data-p="Reports">View reports</button><button data-p="Payroll">Payroll estimate</button></div></div><div class="gauge" style="--p:${rate}%"><b>${rate}%</b><small>attendance</small></div></div><div class="duo"><div class="card"><h3>Today’s shift</h3><b>${ft(D.s.i)} – ${ft(D.s.o)}</b><p class="mu">Break ${ft(D.s.bo)} – ${ft(D.s.bi)} · ${D.s.req} hours required</p></div><div class="card"><h3>Month progress</h3><div class="meter"><i style="width:${pct}%"></i></div><p class="mu">${a.length} of ${wdays} scheduled days recorded</p></div></div><h3>Last 7 days</h3><div class="week">${week}</div><h3>This month</h3><div class="grid stats">${stats(a)}</div><h3>Recent records</h3>${a.slice(-5).reverse().map(card).join('')||'<div class="card mu">Nothing yet this month. Record today or import a CSV file.</div>'}`;
+  h=`<div class="banner card"><div><h2>Good ${now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'}, ${E((U.user_metadata?.first||U.user_metadata?.name||'there').split(' ')[0])}</h2><p class="mu">${today?`Today is marked ${today.st}, ${hr(today.x.w)} hours worked.`:'You have not recorded today yet.'}</p><div class="row"><button class="pri" data-d="${t}">${today?'Edit today':'Record today'}</button><button data-p="Calendar">Open calendar</button><button data-p="Reports">View reports</button><button data-p="Payroll">Payroll estimate</button></div></div><div class="gauge" style="--p:${rate}%"><b>${rate}%</b><small>attendance</small></div></div>${dashExtra(all,a,now)}<div class="duo"><div class="card"><h3>Month progress</h3><div class="meter"><i style="width:${pct}%"></i></div><p class="mu">${a.length} of ${wdays} scheduled days recorded</p></div></div><h3>Last 7 days</h3><div class="week">${week}</div><h3>This month</h3><div class="grid stats">${stats(a)}</div><h3>Recent records</h3>${a.slice(-5).reverse().map(card).join('')||'<div class="card mu">Nothing yet this month. Record today or import a CSV file.</div>'}`;
  }
  if(p==='Calendar'){
   const off=(new Date(y,mo,1).getDay()-(D.p.mon?1:0)+7)%7,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];if(D.p.mon)wd.push(wd.shift());
@@ -544,7 +555,7 @@ function go(p){
  }
  if(p==='Schedule'){const s=D.s;h+=`<form id="sched"><fieldset class="fs"><legend>1 · Shift times</legend><p class="mu">Your normal check in, break and check out.</p><div class="grid">${TF.map((k,i)=>inp(k,TL[i],'time',s[k])).join('')}</div></fieldset><fieldset class="fs"><legend>2 · Rules</legend><div class="grid">${inp('req','Required hours per day','number',s.req)}${inp('grace','Grace period (minutes)','number',s.grace)}</div><div class="row">${chk('paid','Paid break',s.paid)}${chk('night','Overnight shifts',s.night)}</div><p class="hint">Grace period: minutes you can arrive late before it counts as late. Paid break: the break is counted as worked time.</p></fieldset><fieldset class="fs"><legend>3 · Working days</legend><p class="mu">Unchecked days are rest days.</p><div class="row">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((n,i)=>chk('d'+i,n,s.days.includes(i))).join('')}</div></fieldset><button class="pri">Save schedule</button><p class="mu">Saved records keep the schedule they were recorded with.</p></form>`}
  if(p==='Reports'){range=range||[key+'-01',iso(new Date(y,mo+1,0))];h+=reportsView(all)}
- if(p==='Company'){const co=[...(D.co||[])].sort((a,b)=>b.active-a.active||(b.hired||b.start||'').localeCompare(a.hired||a.start||'')),n=co.filter(c=>c.active).length,ds=co.map(tenure).filter(Boolean),tot=ds.reduce((s,o)=>s+o.days,0),best=ds.reduce((m,o)=>Math.max(m,o.days),0),curd=co.filter(c=>c.active).map(tenure).filter(Boolean).reduce((m,o)=>Math.max(m,o.days),0);h+=`<div class="grid sm"><div class="card"><b>${co.length}</b>Companies</div><div class="card" style="--c:#2fd08c"><b>${n}</b>Active</div><div class="card"><b>${co.length-n}</b>Inactive</div><div class="card"><b>${tot?ydm(tot):'—'}</b>Total time employed<small class="mu"><br>${tot.toLocaleString()} days (overlaps counted twice)</small></div><div class="card"><b>${best?ydm(best):'—'}</b>Longest stay</div><div class="card"><b>${curd?ydm(curd):'—'}</b>Current company so far</div></div><div class="row"><button class="pri" data-co="new">+ Add company</button></div>${co.map(coCard).join('')||'<div class="card mu">No company yet. Add where you work now or where you have worked.</div>'}`}
+ if(p==='Company'){const co=[...(D.co||[])].sort((a,b)=>b.active-a.active||(b.hired||b.start||'').localeCompare(a.hired||a.start||'')),n=co.filter(c=>c.active).length,ds=co.map(tenure).filter(Boolean),tot=ds.reduce((s,o)=>s+o.days,0),best=ds.reduce((m,o)=>Math.max(m,o.days),0),curd=co.filter(c=>c.active).map(tenure).filter(Boolean).reduce((m,o)=>Math.max(m,o.days),0);h+=`<div class="grid sm"><div class="card"><b>${co.length}</b>Companies</div><div class="card" style="--c:#2fd08c"><b>${n}</b>Active</div><div class="card"><b>${co.length-n}</b>Inactive</div><div class="card"><b>${tot?ydm(tot):'—'}</b>Total time employed<small class="mu"><br>${tot.toLocaleString()} days (overlaps counted twice)</small></div><div class="card"><b>${best?ydm(best):'—'}</b>Longest stay</div><div class="card"><b>${curd?ydm(curd):'—'}</b>Current company so far</div></div>${timeline(co)}<div class="row"><button class="pri" data-co="new">+ Add company</button></div>${co.map(coCard).join('')||'<div class="card mu">No company yet. Add where you work now or where you have worked.</div>'}`}
  if(p==='Import / Export')h+=`<div class="pay2"><div class="card"><h3>1 · Export to CSV</h3><p class="mu">Download your records as a spreadsheet file.</p><div class="row"><button data-x="">All records</button><button data-x="${key}">${title}</button><button data-x="${y}">Year ${y}</button></div></div><div class="card"><h3>2 · Backup and restore</h3><p class="mu">A JSON backup keeps everything. Restore it later or on another device.</p><div class="row"><button id="backup">Download JSON backup</button></div><label>Restore a JSON backup<input type="file" id="json" accept=".json"></label></div></div><div class="card"><h3>3 · Import from CSV</h3><p class="mu">Bring in old records. In Google Sheets use File › Download › CSV. Then match the columns and preview before importing.</p><label>Choose CSV file<input type="file" id="csv" accept=".csv"></label><div id="prev"></div></div><p class="mu">Google Sheets is not connected. Transfer records by CSV.</p>`;
  if(p==='Payroll')h+=payView(all);
  if(p==='13th Month'){
@@ -558,7 +569,7 @@ function go(p){
  }
  $('#view').innerHTML=h;const vw=$('#view');vw.style.animation='none';vw.offsetWidth;vw.style.animation='';
 }
-function tick(){if(U)$('#hello').innerHTML=`Welcome, <strong>${E(U.user_metadata?.name||U.email)}</strong><br><span class="mu">${new Date().toLocaleString('en',{dateStyle:'full',timeStyle:'medium',hour12:!D.p.h24})}</span>`}
+function tick(){if(U){const q=$('#qptext');if(q){const i=qpInfo();q.textContent=qpText(i.r,i.nx)}}if(U)$('#hello').innerHTML=`Welcome, <strong>${E(U.user_metadata?.name||U.email)}</strong><br><span class="mu">${new Date().toLocaleString('en',{dateStyle:'full',timeStyle:'medium',hour12:!D.p.h24})}</span>`}
 setInterval(tick,1000);
 
 /* ---------- day editor ---------- */
@@ -612,6 +623,7 @@ $('#app').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;if(b.classList.contains('burger'))return void $('#app').classList.toggle('mini');const x=b.dataset;
  if(x.g){const gl=b.nextElementSibling;NAVC[x.g]=!NAVC[x.g];gl.classList.toggle('shut',NAVC[x.g]);b.setAttribute('aria-expanded',!NAVC[x.g]);pref('at:navc',JSON.stringify(NAVC));return}
  if(x.how){howPop(b,x.how);return}
+ if(x.qp){quickPunch(x.qp);return}
  if(x.closehow){$('#howpop').hidden=true;return}
  if(b.id==='openadm')return openAdmin();if(x.co)return coForm(x.co==='new'?'':x.co);if(x.codel){if(await ask('Delete company?','This removes it from your company list.','Delete')){D.co=D.co.filter(c=>c.id!==x.codel);if(await save())go(page)}return}if(x.jm){const[a,c]=x.jm.split('-');cur=new Date(+a,+c,1);filt.cy='';return go(page)}
  if(x.reset&&await ask('Reset settings?','Preferences return to default. Your records, schedule and salary setup are not changed.','Reset')){D.p={...fresh().p,sal:D.p.sal,dpm:D.p.dpm};if(await save())go(page)}
@@ -690,7 +702,7 @@ privacy:{t:'Privacy Policy',sub:'Last updated December 12, 2026. This explains w
 howto:{t:'How to use',sub:'A quick tour. Use the buttons to open each page.',s:[
 ['start','1. Get started',['Register with your name, email, birthdate and gender, or use Sign in with Google.','Use the sun or moon icon to switch between dark and light mode.','The ☰ button in the side panel collapses it.']],
 ['sched','2. Set your schedule',['Open Schedule and enter your usual check in, break and check out times.','Set required hours, grace minutes and your working days.','Changing the schedule does not change old records.'],'Schedule'],
-['record','3. Record a day',['Open Calendar and click a date, or press Record today on the dashboard.','Enter check in, break out, break in and check out.','Hours, late, undertime, overbreak and overtime are calculated for you.','Reset to default clears the day’s entries.'],'Calendar'],
+['record','3. Record a day',['Open Calendar and click a date, or press Record today on the dashboard.','Or use Quick punch on the Dashboard. One button records the current time for Clock in, Start break, End break and Clock out.','Enter check in, break out, break in and check out.','Hours, late, undertime, overbreak and overtime are calculated for you.','Reset to default clears the day’s entries.'],'Calendar'],
 ['status','4. Understand statuses',['Automatic picks PRESENT, LATE, OVERBREAK, UNDERTIME or RDOT from your times. Extra minutes after your required hours are shown as total time but not counted.','Choose OVERTIME yourself when overtime was approved. Only then are the extra hours counted and paid.','Pick a status yourself for PAID OFF, LEAVE w/Pay, ABSENT, NWNP or REST DAY.','Holidays are not a status. Write the holiday in the note.']],
 ['records','5. Review records',['Records lists every day with filters for month, year and status.','Edit or delete any day. Deleting asks for confirmation.'],'Records'],
 ['reports','6. Reports',['Pick a date range at the top.','Summary shows totals. Problem dates lists every absent, late, overbreak and undertime date.','Charts and Daily log give graphs and a full table. Export CSV or print.'],'Reports'],
@@ -735,6 +747,51 @@ function coPreview(){const p=$('#co-ten');if(!p)return;const v=i=>$('#co-'+i).va
 async function saveCo(id){const v=i=>$('#co-'+i).value.trim(),name=v('name');if(!name)return toast('Enter the company name.');const act=$('#co-act').value==='1',base=v('hired')||v('start'),end=act?'':v('end');
  if(!act&&!end)return toast('Enter the date ended for a company you no longer work at.');if(end&&base&&end<base)return toast('The end date cannot be before the hired date.');
  const c={id:id||crypto.randomUUID().slice(0,8),name,ind:v('ind'),addr:v('addr'),type:v('type'),estat:v('estat'),pos:v('pos'),dept:v('dept'),start:v('start'),hired:v('hired'),end,active:act};D.co=[...(D.co||[]).filter(x=>x.id!==c.id),c];if(await save()){$('#sub').close();go(page);toast('Company saved')}}
+
+
+/* ---------- quick punch, shift bar, rings, trends, timeline ---------- */
+const QL={i:'Clock in',bo:'Start break',bi:'End break',o:'Clock out'};
+const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function qpInfo(){const t=iso(new Date()),r=D.r[t]||{};return{t,r,nx:r.o?undefined:TF.find(k=>!r[k])}}
+function qpText(r,nx){if(!r.i)return'You have not clocked in today.';if(!nx)return'Shift complete. Total time '+mins(span(r.i,r.o))+'.';const from=nx==='bi'?r.bo:r.i;return(nx==='bi'?'On break since ':'On duty since ')+ft(from)+' · '+mins(span(from,hhmm(new Date())))+(nx==='bi'?'':' so far')}
+function qpCard(){const{r,nx}=qpInfo();return`<div class="card qp"><div><h3 style="margin:0">Quick punch</h3><p id="qptext" class="mu">${qpText(r,nx)}</p></div><div class="row" style="margin:0">${nx?`<button class="pri qpb" data-qp="next">${QL[nx]}</button>`:'<span class="tag" style="--c:#2fd08c">✓ Done for today</span>'}${r.i&&!r.bo&&!r.o?'<button data-qp="skip">Clock out (no break)</button>':''}${TF.some(k=>r[k])?'<button data-qp="undo">Undo last</button>':''}</div></div>`}
+async function quickPunch(a){
+ const{t,nx}=qpInfo(),old=D.r[t],rec={i:'',bo:'',bi:'',o:'',st:'',note:'',sch:{...D.s},...(old||{})},at=hhmm(new Date());let msg;
+ if(a==='undo'){const k=[...TF].reverse().find(k=>rec[k]);if(!k)return;msg='Removed '+QL[k]+' '+ft(rec[k]);rec[k]=''}
+ else{const k=a==='skip'?'o':nx;if(!k)return;rec[k]=at;msg=QL[k]+' at '+ft(at)}
+ const x=calc({...rec,st:status(t,rec)});if(x.err&&x.err!=='Enter both break times.')return toast(x.err);
+ if(!TF.some(k=>rec[k])&&!rec.st&&!rec.note)delete D.r[t];else D.r[t]=rec;
+ if(await save()){toast(msg);go(page)}else{if(old)D.r[t]=old;else delete D.r[t]}
+}
+function shiftCard(){
+ const s=D.s,r=D.r[iso(new Date())]||{},nm=hhmm(new Date()),off=x=>near(s.i,x),dur=span(s.i,s.o)||1440,pts=[0,dur];
+ if(r.i)pts.push(off(r.i));if(r.o)pts.push(off(r.o));if(r.i&&!r.o)pts.push(off(nm));
+ const A=Math.min(...pts)-30,B=Math.max(...pts)+30,p=v=>((v-A)/(B-A)*100).toFixed(2)+'%',w=(a,b)=>Math.max(0,(b-a)/(B-A)*100).toFixed(2)+'%',seg=(a,b,c)=>`<i class="sg ${c}" style="left:${p(a)};width:${w(a,b)}"></i>`;
+ const sb=s.bo&&s.bi?[off(s.bo),off(s.bi)]:null,sch=sb?seg(0,sb[0],'s')+seg(sb[0],sb[1],'sbk')+seg(sb[1],dur,'s'):seg(0,dur,'s');
+ let act='';if(r.i){const end=r.o?off(r.o):off(nm),a0=off(r.i);if(r.bo){const b0=off(r.bo),b1=r.bi?off(r.bi):end;act=seg(a0,b0,'a')+seg(b0,b1,'bk')+(r.bi?seg(b1,end,'a'):'')}else act=seg(a0,end,'a')}
+ const n=off(nm);
+ return`<div class="card"><h3 style="margin:0 0 4px">Today’s shift</h3><p class="mu" style="margin:0 0 14px">${ft(s.i)} – ${ft(s.o)}${s.bo?' · break '+ft(s.bo)+' – '+ft(s.bi):''} · ${s.req} hours required</p><div class="sbar"><div class="sr"><small>Scheduled</small><div class="tr">${sch}</div></div><div class="sr"><small>Actual</small><div class="tr">${act}${!r.o&&n>=A&&n<=B?`<span class="nowm" style="left:${p(n)}"><em>Now</em></span>`:''}</div></div></div><div class="legend"><span><i style="background:#2fd08c"></i>Worked</span><span><i style="background:#e8b84a"></i>Break</span><span><i style="background:color-mix(in srgb,var(--em) 28%,transparent)"></i>Scheduled</span></div></div>`}
+const ring=(pct,val,label,cap,c)=>`<div class="rg"><div class="rr" style="--p:${Math.max(0,Math.min(100,pct))}%;--c:${c}"><span>${val}</span></div><strong>${label}</strong><small class="mu">${cap}</small></div>`;
+function ringsCard(a,now){
+ const req=D.s.req*60,r=D.r[iso(now)]||{};let wk=0;
+ if(r.i){const nm=hhmm(now),end=r.o||nm;wk=Math.max(0,span(r.i,end)-(D.s.paid||!r.bo?0:span(r.bo,r.bi||end)))}
+ let days=0;for(let i=1;i<=now.getDate();i++)if(D.s.days.includes(new Date(now.getFullYear(),now.getMonth(),i).getDay()))days++;
+ const wd=a.filter(v=>v.x.w!=null),mh=wd.reduce((n,v)=>n+v.x.w,0),late=wd.filter(v=>v.x.late).length,pun=wd.length?Math.round((1-late/wd.length)*100):100;
+ return`<div class="card"><h3 style="margin:0 0 14px">Progress</h3><div class="rings">${ring(wk/req*100,hr(Math.min(wk,req))+'h','Today','of '+D.s.req+' required hours','var(--em)')}${ring(days?mh/(days*req)*100:0,hr(mh)+'h','This month','of '+hr(days*req)+' h expected so far','#4a97b5')}${ring(pun,pun+'%','Punctuality',late+' late of '+wd.length+' worked days','#2fd08c')}</div></div>`}
+function trendsCard(all,now){
+ const RM={};all.forEach(v=>RM[v.d]=v);
+ const val=(k,d)=>{const v=RM[d];return!v?0:k==='h'?(v.x.w||0)/60:k==='l'?(v.x.late||0):UNPAID.includes(v.st)?1:0};
+ const days=Array.from({length:28},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()-27+i);return iso(d)});
+ const mk=(k,title,unit,good,fmt)=>{const s=days.map(d=>val(k,d)),prev=s.slice(0,14).reduce((a,b)=>a+b,0),cur=s.slice(14).reduce((a,b)=>a+b,0),sp=s.slice(14),mx=Math.max(1e-9,...sp),pts=sp.map((v,i)=>`${(i/13*120).toFixed(1)},${(34-v/mx*30).toFixed(1)}`).join(' '),d=prev?(cur-prev)/prev*100:(cur?100:0),flat=Math.abs(d)<1,ok=good==='down'?d<0:d>0;
+  return`<div class="card spk"><small class="mu">${title}</small><strong>${fmt(cur)}${unit}</strong><svg viewBox="0 0 120 38" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,36 ${pts} 120,36" style="fill:color-mix(in srgb,var(--em) 18%,transparent)"/><polyline points="${pts}" fill="none" stroke-width="2" style="stroke:var(--em)"/></svg><small style="color:${flat?'var(--mu)':ok?'#2fd08c':'#ef5b5b'}">${flat?'No change':(d>0?'▲ ':'▼ ')+Math.abs(Math.round(d))+'% vs previous 14 days'}</small></div>`};
+ return`<h3>Last 14 days</h3><div class="duo">${mk('h','Hours worked',' h','up',v=>v.toFixed(1))}${mk('l','Late minutes',' min','down',v=>Math.round(v))}${mk('a','Absent days','','down',v=>v)}</div>`}
+const dashExtra=(all,a,now)=>qpCard()+`<div class="duo wide">${shiftCard()}${ringsCard(a,now)}</div>`+trendsCard(all,now);
+function timeline(co){
+ const td=iso(new Date()),it=co.map(c=>({c,a:c.hired||c.start,b:c.active?td:c.end})).filter(x=>x.a&&x.b&&x.b>=x.a).sort((p,q)=>p.a.localeCompare(q.a));
+ if(!it.length)return'<div class="card mu" style="margin-bottom:14px">Add a hired date (and an end date for past companies) to see your career timeline.</div>';
+ const end=it.reduce((m,x)=>x.b>m?x.b:m,td),min=day(it[0].a),T=Math.max(1,day(end)-min),pc=d=>(day(d)-min)/T*100,Y0=min.getFullYear(),Y1=day(end).getFullYear(),step=Math.ceil((Y1-Y0+1)/10);
+ let ys='';for(let y=Y0;y<=Y1;y+=step)ys+=`<span class="yt" style="left:${Math.max(0,pc(y+'-01-01'))}%">${y}</span>`;
+ return`<div class="card" style="margin-bottom:14px"><h3 style="margin:0 0 4px">Career timeline</h3><p class="mu" style="margin:0 0 12px">${it.length} ${it.length>1?'companies':'company'} · career span ${durTxt(dur(it[0].a,end))}</p><div class="tlw"><div class="tlr"><div></div><div class="tlt ax">${ys}</div></div>${it.map(({c,a,b})=>{const l=pc(a),w=Math.max(1.2,pc(b)-l),o=dur(a,b);return`<div class="tlr"><div class="tll"><strong>${E(c.name)}</strong><small class="mu">${E([c.pos||c.role,c.dept].filter(Boolean).join(' · ')||'—')}</small></div><div class="tlt"><i class="tlb ${c.active?'on':''}" style="left:${l}%;width:${w}%" title="${E(c.name)}: ${durTxt(o)}"><em>${w>16?durTxt(o).split(',').slice(0,2).join(','):''}</em></i></div></div>`}).join('')}</div></div>`}
 
 /* ---------- start ---------- */
 authView('login');ticker();
