@@ -287,6 +287,17 @@ nav .me img.av,.me img{width:34px;height:34px;border-radius:50%;object-fit:cover
 .ticker-ic{display:inline-flex;vertical-align:-3px;margin:0 4px;color:#ff6b8a}
 
 .phd .lnk.sm{margin-left:auto;margin-top:12px}
+/* sidebar: everything left-aligned (the global button centering was leaking in) */
+nav button{justify-content:flex-start;text-align:left}
+nav .gl button{width:100%;min-height:42px;padding:0 12px}
+nav .gl button svg{width:20px;height:20px}
+nav .gl button span{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav .grp{justify-content:flex-start;text-align:left}
+nav .grp span{flex:1}
+nav .grp em{margin-left:auto;min-width:22px;text-align:center}
+nav .grp i{width:12px;text-align:center}
+nav .me{justify-content:flex-start;text-align:left}
+.mini nav button,.mini nav .gl button{justify-content:center;padding:0}
 
 </style>
 </head>
