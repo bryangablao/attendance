@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Attendance Tracker</title>
 <meta name="description" content="Smart timekeeping: daily time records, working hours, schedules and reports.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🕒</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%23ffbd59' stroke-width='3'/><path d='M16 8v8l5 4' fill='none' stroke='%23ffbd59' stroke-width='3' stroke-linecap='round'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&family=Sora:wght@400;700&family=Quicksand:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d1330;--card:#182046;--line:#303a6b;--tx:#f3f4ff;--mu:#a9b1d9;--em:#ffbd59}
@@ -184,24 +184,110 @@ nav .gl>div{overflow:hidden;display:grid;gap:3px;min-height:0}
 .card:has(.tlw){overflow-x:auto}.tlw{min-width:560px}.tlr{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;margin:7px 0}.tll{min-width:0}.tll strong,.tll small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tlt{position:relative;height:26px;border-radius:8px;background:color-mix(in srgb,var(--line) 40%,transparent)}.tlt.ax{background:none;height:18px;border-bottom:1px solid var(--line)}.yt{position:absolute;top:0;font-size:11px;color:var(--mu)}
 .tlb{position:absolute;top:3px;bottom:3px;border-radius:6px;background:#8b9490;display:flex;align-items:center;padding:0 8px;overflow:hidden;font-style:normal}.tlb.on{background:linear-gradient(90deg,#2fd08c,#4a97b5)}.tlb em{font-style:normal;font-size:11px;font-weight:700;color:#08121a;white-space:nowrap}
-/* v0.0.4 */
-.pico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#4a97b5,#ffbd59);color:#08121a}
-label input.sw{width:40px}.sw{appearance:none;-webkit-appearance:none;height:22px;border-radius:12px;background:var(--line);position:relative;padding:0;flex:none;transition:.2s;cursor:pointer;border:0}.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}.sw:checked{background:var(--em)}.sw:checked::after{left:21px}.swl{display:flex!important;align-items:center;gap:10px;color:var(--tx)}
-#dlg{width:min(660px,95vw);max-height:93vh;overflow:auto}
-.dayrep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}.dayrep>div{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--em) 6%,transparent)}.dayrep small{display:block;color:var(--mu);font-size:12px}.dayrep b{display:block;font:800 22px 'Bricolage Grotesque',sans-serif}.dayrep em{font-style:normal;font-size:12px;color:var(--mu)}.dayrep p{grid-column:1/-1;margin:0}.derr{color:#ef5b5b}.sd{margin:12px 0}.sd summary{cursor:pointer;color:var(--em);font-weight:700;font-size:13px;margin-bottom:8px}
-.cal button.hasnote{box-shadow:inset 0 0 0 2px var(--n);background:color-mix(in srgb,var(--n) 14%,var(--card))}.cal .cn{display:block;font-size:10px;color:var(--n);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.note,.cnl{border-top:4px solid var(--nc,var(--line));background-image:linear-gradient(160deg,color-mix(in srgb,var(--nc,transparent) 16%,transparent),transparent 70%)}.note{display:grid;gap:8px;align-content:start}.nh{display:flex;justify-content:space-between;gap:8px}.np{margin:0;min-height:42px}.na{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cnl{display:grid;text-align:left;gap:2px}
-.swc{width:18px;height:18px;border-radius:50%;padding:0}.sws{display:flex;gap:5px;align-items:center}.note.pinned{box-shadow:0 0 0 1px var(--em)}
-#note{width:min(920px,96vw);max-height:94vh;overflow:auto;border-top-color:var(--nc,var(--em))}.nbar{display:flex;gap:10px}.nbar input{flex:1;font:800 20px 'Bricolage Grotesque',sans-serif}.ntool{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.ntool select,.ntool button{padding:6px 10px}
-.tc{position:relative;padding:6px 12px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-weight:700;color:var(--tx)}.tc input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0}
-.nbody{min-height:320px;max-height:52vh;overflow:auto;padding:16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--nc,var(--card)) 8%,var(--card));outline:none;line-height:1.7}.nbody:focus{border-color:var(--em)}.nbody table{border-collapse:collapse;width:100%}.nbody td{border:1px solid var(--line);padding:6px 8px;min-width:50px}
-.nfoot{margin:14px 0 0;align-items:center}.nfoot .on{border-color:var(--em);color:var(--em)}.pin{text-align:center;letter-spacing:.5em;font:800 24px 'Bricolage Grotesque',sans-serif}.lnk{border:0;background:none;color:var(--em);padding:0}
-.cfg{display:grid;grid-template-columns:minmax(170px,1fr) 150px;gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.cfg small{grid-column:1/-1;color:var(--mu);font-size:12px}
-.slip{padding:0;overflow:hidden}.slh{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px;background:linear-gradient(120deg,color-mix(in srgb,var(--em) 22%,transparent),transparent 70%)}.slh p{margin:2px 0 0}
-.rr.big{width:128px;height:128px}.rr.big small{display:block;font:600 11px Figtree,sans-serif;color:var(--mu)}.chips2{display:flex;flex-wrap:wrap;gap:10px;padding:14px 22px}.chips2 span{padding:6px 14px;border-radius:20px;border:1px solid var(--line);font-size:13px;color:var(--mu)}.slip .chips2 b{font:700 14px Figtree,sans-serif;display:inline;color:var(--tx)}
-.pcover{padding:0;overflow:hidden}.pbg{height:96px;background:linear-gradient(120deg,#4a97b5,#7c8cff88,#ffbd59)}.pmain{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:0 22px 20px;margin-top:-36px}.pcover h2{margin:0}.avatar.big{width:96px;height:96px;font-size:42px;border:4px solid var(--bg)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.pitem{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 70%,transparent);transition:.2s}.pitem:hover{border-color:var(--em);transform:translateY(-2px)}.pitem>div{flex:1;min-width:0}.pitem small{display:block;color:var(--mu)}.pitem strong{display:block;overflow-wrap:anywhere}.pi{font-size:22px}
-.hmw{overflow-x:auto;padding-bottom:6px}.hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:3px;width:max-content}.hm i{border-radius:4px;background:var(--line)}.hm i.e{background:none}
+/* ===== v0.1.0 design system ===== */
+[hidden]{display:none!important}
+.ic{flex:none;vertical-align:-3px}
+.err{color:#ef5b5b;font-size:13px;min-height:1px;margin:0}.err:empty{display:none}
+.hint{color:var(--mu);font-size:12.5px}
+.danger{color:#ef5b5b;border-color:color-mix(in srgb,#ef5b5b 45%,var(--line))}.danger:hover{background:color-mix(in srgb,#ef5b5b 14%,transparent);border-color:#ef5b5b}
+button{display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.ibtn{width:36px;height:36px;padding:0;border-radius:10px}.ibtn.on{color:var(--em);border-color:var(--em)}
+.ibtn.glass{background:#0009;color:#fff;border-color:#fff3;backdrop-filter:blur(6px)}
+.lnk{background:none;border:0;padding:2px 4px;color:var(--em);font-weight:700;text-align:left}.lnk.sm{font-size:12px}.lnk:hover{text-decoration:underline}
+.sech{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:16px}
+.sech .ic{color:var(--em)}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.mh h2{margin:0;font-size:22px;display:flex;gap:8px;align-items:center}
+.mf{margin:16px 0 0}.grid3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:12px 0}
+.two{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.two-col{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+.empty{display:grid;justify-items:center;gap:6px;text-align:center;padding:40px 16px;border:1px dashed var(--line);border-radius:16px;color:var(--mu)}.empty b{color:var(--tx);font-size:16px}.empty .ic{color:var(--em)}.empty.sm{padding:22px 12px}
+.toolbar2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.srch{position:relative;display:flex;align-items:center;flex:1;max-width:380px}.srch .ic{position:absolute;left:11px;color:var(--mu)}.srch input{width:100%;padding-left:34px}
+/* flat stat strips instead of squares */
+.sgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-bottom:16px}.sgrid.two{grid-template-columns:repeat(2,minmax(130px,1fr));margin:0}
+.sc{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--c,var(--em));background:linear-gradient(120deg,color-mix(in srgb,var(--c,var(--em)) 10%,var(--card)),var(--card) 70%)}
+.sc span{font-size:12px;color:var(--mu)}.sc b{font:800 21px/1.2 'Bricolage Grotesque',sans-serif;overflow-wrap:anywhere}
+/* un-square the remaining tiles */
+#view .grid:has(>.card){grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important}
+#view .grid>.card{aspect-ratio:auto!important;min-height:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 8px 28px #0003}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.ph h3{margin:0;display:flex;align-items:center;gap:8px;font-size:17px}.ph h3 .ic{color:var(--em)}
+.kvs{display:grid;gap:0}.kv{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 2px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.kv:last-child{border:0}
+.kv span{display:flex;gap:8px;align-items:center;color:var(--mu);font-size:13.5px}.kv b{text-align:right;font-weight:600;overflow-wrap:anywhere;display:flex;align-items:center;gap:6px}
+.tbl.stack td.act{display:flex;gap:4px;justify-content:flex-end}
+@media(max-width:700px){.tbl.stack thead{display:none}.tbl.stack tr{display:block;padding:10px 4px;border-bottom:1px solid var(--line)}.tbl.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px;text-align:right}.tbl.stack td::before{content:attr(data-l);color:var(--mu);font-size:12px;text-align:left}.tbl.stack td.act::before{content:none}.tbl.stack td.n{text-align:right}}
+tr.now{background:color-mix(in srgb,var(--em) 9%,transparent)}
+.dot2{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:8px}
+/* day report (modal + calendar panel) */
+.rep{display:grid;gap:12px}.rep-h{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.rp-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.rp{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--c,var(--em));background:color-mix(in srgb,var(--c,var(--em)) 7%,var(--card))}
+.rp .ri{color:var(--c,var(--em))}.rp small{display:block;color:var(--mu);font-size:12px}.rp b{display:block;font:800 18px/1.2 'Bricolage Grotesque',sans-serif}.rp em{font-style:normal;font-size:12px;color:var(--mu)}
+.rp-notes{list-style:none;padding:0;display:grid;gap:6px;font-size:13px}.rp-notes li{display:flex;gap:8px;align-items:flex-start;color:var(--mu)}.rp-notes li.ok .ic{color:#2fd08c}.rp-notes li.bad{color:#f29b38}.rp-notes li.bad .ic{color:#f29b38}
+.rp-err{color:#ef5b5b;display:flex;gap:6px}.rp-note{display:flex;gap:8px;color:var(--mu);font-size:13px;margin-top:10px}
+.msec{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.msec h4{display:flex;gap:6px;align-items:center;margin-bottom:8px;color:var(--mu);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.t4{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+#dlg{width:min(680px,95vw);max-height:92vh}
+/* calendar */
+.calnav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.cn-b,.cn-s{display:flex;gap:6px;align-items:center}.cn-s select{font-weight:700;font-size:16px}
+.msum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.mc{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:4px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line)}.mc i{width:8px;height:8px;border-radius:50%;background:var(--c)}.mc b{font-weight:800}
+.calwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media(max-width:1000px){.calwrap{grid-template-columns:1fr}}
+.calmain{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.calh,.cal2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calh span{text-align:center;font-size:12px;font-weight:700;color:var(--mu);padding:6px 0;text-transform:uppercase;letter-spacing:.06em}
+.dc{position:relative;min-height:78px;padding:6px 8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;text-align:left;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--c,transparent) 11%,var(--bg));box-shadow:inset 3px 0 0 var(--c,transparent);overflow:hidden}
+.dc.ph{border:0;background:none;box-shadow:none;pointer-events:none}.dc.off:not(.sel){opacity:.6}
+.dc .dn{font:800 15px 'Bricolage Grotesque',sans-serif}.dc .ds{font-size:10.5px;font-weight:700;color:var(--c);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dc .dh{font-size:11px;color:var(--mu)}
+.dc.today .dn{background:var(--em);color:#08121a;border-radius:99px;min-width:24px;padding:0 6px;text-align:center}
+.dc.sel{border-color:var(--em);box-shadow:0 0 0 2px var(--em),inset 3px 0 0 var(--c,transparent)}
+@media(max-width:620px){.dc{min-height:54px;padding:4px}.dc .ds,.dc .dh{display:none}.dc::after{content:"";position:absolute;left:50%;bottom:6px;width:8px;height:8px;border-radius:50%;background:var(--c,transparent);transform:translateX(-50%)}.dc .dn{font-size:13px}}
+.dpanel{position:sticky;top:12px}.dp-h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}.dp-h h3{margin:0}
+.lnk .ic{margin-right:4px}
+/* notes */
+.ngrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.nc{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:140px;padding:16px;border-radius:18px;color:#fff;overflow:hidden;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 10px 26px color-mix(in srgb,var(--g1) 30%,#0006);transition:transform .2s,box-shadow .2s}
+.nc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,#fff3 0,transparent 45%),repeating-linear-gradient(135deg,#ffffff12 0 2px,transparent 2px 14px);pointer-events:none}
+.nc::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;border:18px solid #ffffff14;pointer-events:none}
+.nc:hover{transform:translateY(-3px)}.nc.lk{filter:saturate(.75)}
+.nc-b{position:relative;display:flex;gap:6px;min-height:22px}.nb{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#0004}
+.nc-t{position:relative;margin:0;font-size:19px;line-height:1.25;color:#fff;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 6px #0004}
+.nc-a{position:relative;display:flex;gap:6px}.ni{width:36px;height:36px;padding:0;border-radius:10px;color:#fff;background:#0003;border:1px solid #fff3;backdrop-filter:blur(4px)}.ni:hover{background:#0006;border-color:#fff}.ni.on{background:#fff;color:#222}
+.note-tip{display:flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--em) 10%,transparent);border:1px solid color-mix(in srgb,var(--em) 30%,var(--line));margin-bottom:14px;font-size:13.5px}.note-tip a{color:var(--em);font-weight:700;cursor:pointer}
+#nt{width:min(640px,95vw)}#nt textarea,#nt input{width:100%}
+/* payroll */
+.kv2{display:flex;flex-wrap:wrap;gap:12px 28px;margin:10px 0 14px}.kv2>div{display:flex;gap:10px;align-items:flex-start}.kv2 .ic{color:var(--em);margin-top:3px}.kv2 small{display:block;color:var(--mu);font-size:12px}.kv2 b{display:block}.kv2 em{font-style:normal;color:var(--mu);font-size:12px;font-weight:400}
+.prow{display:grid;grid-template-columns:150px 1fr 1.6fr;gap:12px;align-items:end;margin:10px 0}.prow>b{padding-bottom:10px}
+@media(max-width:700px){.prow{grid-template-columns:1fr}.prow>b{padding:0}}
+.crs{display:grid;gap:10px}.cr{display:grid;grid-template-columns:150px 120px 140px 1fr;gap:10px;align-items:end;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.cr>b{padding-bottom:10px}
+@media(max-width:800px){.cr{grid-template-columns:1fr 1fr}.cr>b{grid-column:1/-1;padding:0}}
+/* company */
+.mstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--em) 9%,var(--card)),var(--card));margin-bottom:18px;overflow:hidden}
+.mstrip>div{padding:14px 18px;border-right:1px solid var(--line);min-width:0}.mstrip>div:last-child{border:0}.mstrip small{display:block;color:var(--mu);font-size:12px}.mstrip b{display:block;font:800 20px/1.25 'Bricolage Grotesque',sans-serif;overflow-wrap:anywhere}.mstrip em{display:block;font-style:normal;font-size:11px;color:var(--mu)}
+@media(max-width:700px){.mstrip>div{border-bottom:1px solid var(--line)}}
+.cur{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;border-radius:14px;margin-bottom:8px;background:linear-gradient(120deg,color-mix(in srgb,#2fd08c 12%,var(--card)),var(--card))}
+.cur .cl{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,#2fd08c 20%,transparent);color:#2fd08c}.cur>span:nth-child(2){flex:1;min-width:0}.cur b,.cur small{display:block}.cur small{color:var(--mu)}.ct2{font-size:12.5px;color:var(--mu);text-align:right}
+.plist{display:grid;gap:6px}.pi{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:12px;justify-content:flex-start}.pi small{margin-left:auto;color:var(--mu)}.pi.on{border-color:var(--em);background:color-mix(in srgb,var(--em) 9%,var(--card))}
+/* profile */
+.pcover{height:clamp(130px,22vw,210px);border-radius:20px 20px 0 0;background:linear-gradient(120deg,#2b7f9e,#6c7bff 45%,#ff8a5b),radial-gradient(circle at 20% 0,#fff3,transparent 50%);background-size:cover;background-position:center;position:relative;overflow:hidden}
+.pcover:not(.has)::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff12 0 2px,transparent 2px 18px),radial-gradient(circle at 85% 20%,#fff4,transparent 40%)}
+.pc-a{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.phd{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;padding:0 22px 18px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px}
+.pav{position:relative;margin-top:-52px;width:104px;height:104px;border-radius:50%;border:4px solid var(--card);background:linear-gradient(135deg,#4a97b5,#ffbd59);display:grid;place-items:center;font:800 42px 'Bricolage Grotesque';color:#08121a;box-shadow:0 8px 24px #0005}.pav img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pav .cam{position:absolute;right:-2px;bottom:-2px;width:32px;height:32px}
+.pid{flex:1;min-width:200px;padding-top:12px}.pid h2{margin:0 0 2px}.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.chip2{display:inline-flex;gap:5px;align-items:center;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.ptabs{margin:16px 0}.pbody{display:grid;gap:0}
+.pstats{display:flex;gap:10px;margin-bottom:14px}.pstats>div{flex:1;padding:10px;border-radius:12px;background:var(--bg);text-align:center}.pstats b{display:block;font:800 22px 'Bricolage Grotesque',sans-serif}.pstats small{color:var(--mu)}
+.badges{display:flex;flex-wrap:wrap;gap:6px}.bd{display:inline-flex;gap:5px;align-items:center;font-size:12px;padding:4px 10px;border-radius:99px;border:1px dashed var(--line);color:var(--mu);opacity:.6}.bd.on{opacity:1;border-style:solid;color:var(--em);border-color:var(--em);background:color-mix(in srgb,var(--em) 10%,transparent)}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}.heat i{display:block;aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--c) 85%,transparent);border:1px solid var(--line)}
+#img{width:min(560px,95vw)}.pv{display:grid;place-items:center;background:var(--bg);border-radius:14px;padding:12px}.pv.av img{width:200px;height:200px;border-radius:50%;object-fit:cover}.pv.cv img{width:100%;border-radius:10px}
+#pin{width:min(380px,94vw)}#pin input{width:100%;letter-spacing:.4em;text-align:center;font-size:20px}
+nav .me img.av,.me img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.ticker-ic{display:inline-flex;vertical-align:-3px;margin:0 4px;color:#ff6b8a}
+
+.phd .lnk.sm{margin-left:auto;margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -211,7 +297,7 @@ label input.sw{width:40px}.sw{appearance:none;-webkit-appearance:none;height:22p
  <div>
   <h1>Attendance Tracker</h1><p><strong>Every Hour Counts.</strong> Smart timekeeping. Simplified management.</p>
   <p class="mu">Attendance Tracker replaces manual spreadsheets with a private digital timesheet. Enter your check in, break and check out times, and it works out worked hours, lateness, early departures and overtime. Review any past date on the calendar, set your own work schedule, and export reports whenever you need them.</p>
-  <div class="tiles"><div class="card tile"><i>⏱️</i><strong>Daily time records</strong><span>Check in, breaks and check out for every date.</span></div><div class="card tile"><i>📅</i><strong>Calendar history</strong><span>Color-coded days you can open and edit.</span></div><div class="card tile"><i>📈</i><strong>Reports</strong><span>Absent, late and overbreak dates with charts.</span></div><div class="card tile"><i>💰</i><strong>Payroll estimate</strong><span>Salary per cut-off, month and year.</span></div><div class="card tile"><i>🗂️</i><strong>Import and export</strong><span>Bring in CSV files and back up your data.</span></div></div>
+  <div class="tiles"><div class="card tile"><i><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><strong>Daily time records</strong><span>Check in, breaks and check out for every date.</span></div><div class="card tile"><i><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><strong>Calendar history</strong><span>Color-coded days you can open and edit.</span></div><div class="card tile"><i><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><strong>Reports</strong><span>Absent, late and overbreak dates with charts.</span></div><div class="card tile"><i><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12v4M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2zM16 14h.01"/></svg></i><strong>Payroll estimate</strong><span>Salary per cut-off, month and year.</span></div><div class="card tile"><i><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></i><strong>Import and export</strong><span>Bring in CSV files and back up your data.</span></div></div>
  </div>
  <form id="form" class="card" novalidate></form>
 </section>
@@ -219,11 +305,11 @@ label input.sw{width:40px}.sw{appearance:none;-webkit-appearance:none;height:22p
  <nav id="nav"></nav>
  <main><header class="row"><button class="burger top" aria-label="Open menu">☰</button><div id="hello"></div></header><div id="view"></div></main>
 </div>
-<footer><div class="f1"><strong>Attendance Tracker</strong><span>© 2025–2026 <a class="brand" href="https://bryangablao.github.io/Accxs-Creations/" target="_blank" rel="noopener">Accxs Creations</a>. All rights reserved.</span><span>Version v0.0.2</span></div><div class="f2"><span><svg viewBox="0 0 36 18" width="32" height="16" role="img" aria-label="Philippine flag"><path fill="#0038a8" d="M0 0h36v9H0z"/><path fill="#ce1126" d="M0 9h36v9H0z"/><path fill="#fff" d="M0 0l15.6 9L0 18z"/><path stroke="#fcd116" d="M2.2 9h6.6M5.5 5.7v6.6M3.2 6.7l4.6 4.6M7.8 6.7l-4.6 4.6"/><g fill="#fcd116"><circle cx="5.5" cy="9" r="2"/><circle cx="1.4" cy="2.6" r=".8"/><circle cx="1.4" cy="15.4" r=".8"/><circle cx="12.8" cy="9" r=".8"/></g></svg> <b>Philippine Standard Time</b></span><span id="pst"></span></div><div class="f3"><a data-info="howto">How to use</a><a data-info="terms">Terms of Service</a><a data-info="privacy">Privacy Policy</a><a data-info="cookies">Cookie notice</a><a data-info="history">Version history</a></div></footer>
+<footer><div class="f1"><strong>Attendance Tracker</strong><span>© 2025–2026 <a class="brand" href="https://bryangablao.github.io/Accxs-Creations/" target="_blank" rel="noopener">Accxs Creations</a>. All rights reserved.</span><span>Version v0.1.0</span></div><div class="f2"><span><svg viewBox="0 0 36 18" width="32" height="16" role="img" aria-label="Philippine flag"><path fill="#0038a8" d="M0 0h36v9H0z"/><path fill="#ce1126" d="M0 9h36v9H0z"/><path fill="#fff" d="M0 0l15.6 9L0 18z"/><path stroke="#fcd116" d="M2.2 9h6.6M5.5 5.7v6.6M3.2 6.7l4.6 4.6M7.8 6.7l-4.6 4.6"/><g fill="#fcd116"><circle cx="5.5" cy="9" r="2"/><circle cx="1.4" cy="2.6" r=".8"/><circle cx="1.4" cy="15.4" r=".8"/><circle cx="12.8" cy="9" r=".8"/></g></svg> <b>Philippine Standard Time</b></span><span id="pst"></span></div><div class="f3"><a data-info="howto">How to use</a><a data-info="terms">Terms of Service</a><a data-info="privacy">Privacy Policy</a><a data-info="cookies">Cookie notice</a><a data-info="history">Version history</a></div></footer>
 <section id="page" hidden></section>
 <button id="theme"></button>
-<div id="cookie" class="card" hidden role="dialog" aria-label="Cookie notice"><div class="ck"><span>🍪</span><div><h4>Your privacy matters</h4><p class="mu">This app stores only what it needs to work. There are no ads and no tracking cookies.</p><ul><li><b>Sign-in session:</b> keeps you logged in</li><li><b>Theme:</b> remembers dark or light mode</li><li><b>This notice:</b> remembers your choice</li></ul></div></div><div class="row"><button class="pri" id="ok">Accept</button><button data-info="privacy">Read privacy policy</button></div></div>
-<dialog id="dlg"></dialog><dialog id="ask"></dialog><dialog id="adm"></dialog><dialog id="sub"></dialog><dialog id="note"></dialog><div id="toast" class="card" role="status" hidden></div><div id="howpop" class="card" hidden role="dialog" aria-label="How this page works"></div>
+<div id="cookie" class="card" hidden role="dialog" aria-label="Cookie notice"><div class="ck"><span><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h4>Your privacy matters</h4><p class="mu">This app stores only what it needs to work. There are no ads and no tracking cookies.</p><ul><li><b>Sign-in session:</b> keeps you logged in</li><li><b>Theme:</b> remembers dark or light mode</li><li><b>This notice:</b> remembers your choice</li></ul></div></div><div class="row"><button class="pri" id="ok">Accept</button><button data-info="privacy">Read privacy policy</button></div></div>
+<dialog id="dlg"></dialog><dialog id="ask"></dialog><dialog id="adm"></dialog><dialog id="sub"></dialog><dialog id="pin"></dialog><dialog id="nt"></dialog><dialog id="img"></dialog><div id="toast" class="card" role="status" hidden></div><div id="howpop" class="card" hidden role="dialog" aria-label="How this page works"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -255,11 +341,11 @@ function bdList(){const m=U?.user_metadata||{},a=[...BDAYS];if(m.birth&&m.birth.
 async function pubBday(m,id){try{if(m.birth)await fb.bday().doc(id).set({name:bdName(m),md:m.birth.slice(5)})}catch(e){console.warn('Birthday not shared:',e.code)}}
 function loadBdays(){if(!fb||!U)return;const md=manilaMD();if(bdUnsub&&bdMD===md)return;bdUnsub?.();bdMD=md;bdUnsub=fb.bday().where('md','==',md).onSnapshot(q=>{BDAYS=q.docs.map(d=>d.data().name);ticker()},e=>{console.warn('Birthday list unavailable:',e.code);BDAYS=[];ticker()})}
 const live=b=>b&&(b.perm||b.until>=iso(new Date()));
-function banned(b){sub(`<div class="ban-head"><span class="ban-ico">⛔</span><div><h2>Account suspended</h2><p class="mu">You can’t sign in to Attendance Tracker right now.</p></div></div><div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><small class="mu">Suspension</small><br><strong>${b.perm?'Permanent':'Temporary'}</strong></div><div class="card"><small class="mu">Access returns</small><br><strong>${b.perm?'Not scheduled':E(b.until)+' (after this date)'}</strong></div></div><div class="card"><small class="mu">Reason given${b.at?' on '+E(b.at):''}</small><p>${E(b.reason||'No reason was recorded.')}</p></div><p class="mu">Your records have not been deleted. If you think this is a mistake, contact Accxs Creations through its website and mention the email you registered with.</p><div class="row" style="justify-content:flex-end"><a class="linkbtn" href="https://bryangablao.github.io/Accxs-Creations/" target="_blank" rel="noopener">Contact Accxs Creations</a><button class="pri" data-x="1">Back to login</button></div>`)}
+function banned(b){sub(`<div class="ban-head"><span class="ban-ico"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.600 5.600l12.800 12.800"/></svg></span><div><h2>Account suspended</h2><p class="mu">You can’t sign in to Attendance Tracker right now.</p></div></div><div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><small class="mu">Suspension</small><br><strong>${b.perm?'Permanent':'Temporary'}</strong></div><div class="card"><small class="mu">Access returns</small><br><strong>${b.perm?'Not scheduled':E(b.until)+' (after this date)'}</strong></div></div><div class="card"><small class="mu">Reason given${b.at?' on '+E(b.at):''}</small><p>${E(b.reason||'No reason was recorded.')}</p></div><p class="mu">Your records have not been deleted. If you think this is a mistake, contact Accxs Creations through its website and mention the email you registered with.</p><div class="row" style="justify-content:flex-end"><a class="linkbtn" href="https://bryangablao.github.io/Accxs-Creations/" target="_blank" rel="noopener">Contact Accxs Creations</a><button class="pri" data-x="1">Back to login</button></div>`)}
 const RANKS={Owner:7,'Co-Owner':6,Administrator:5,Moderator:4,Manager:3,VIP:2,Member:1},ROLES=Object.keys(RANKS),ADMIN=5;
 const badge=r=>`<span class="role r-${r.toLowerCase().replace(/\W/g,'')}">${r}</span>`,myRank=()=>RANKS[U.role]||1,online=p=>Date.now()-(p.lastSeen||0)<180000;
 const pub=m=>({name:m.name||'',first:m.first||'',middle:m.middle||'',last:m.last||'',suffix:m.suffix||'',birth:m.birth||'',gender:m.gender||''});
-const fresh=()=>({co:[],cal:{},notes:[],r:{},s:{i:'08:00',bo:'12:00',bi:'13:00',o:'17:00',req:8,paid:false,grace:5,night:true,days:[1,2,3,4,5]},p:{h24:false,dmy:false,mon:false,def:'ABSENT',sal:0,dpm:22}});
+const fresh=()=>({co:[],r:{},s:{i:'08:00',bo:'12:00',bi:'13:00',o:'17:00',req:8,paid:false,grace:5,night:true,days:[1,2,3,4,5]},p:{h24:false,dmy:false,mon:false,def:'ABSENT',sal:0,dpm:22}});
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t.x);t.x=setTimeout(()=>t.hidden=true,4000)}
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const day=s=>new Date(s+'T00:00');
@@ -272,9 +358,9 @@ const mn=t=>{const[h,m]=t.split(':');return h*60+ +m};
 const span=(a,b)=>(mn(b)-mn(a)+1440)%1440;
 const near=(a,b)=>(mn(b)-mn(a)+2160)%1440-720;
 function calc(r){
- const s=r.sch||D.s, x={w:null,br:0,late:0,early:0,ot:0,err:'',sh:null,over:0,tot:null,extra:0};
+ const s=r.sch||D.s, x={w:null,br:0,late:0,early:0,ot:0,err:'',sh:null,over:0,tot:null,extra:0,raw:null,shift:''};
  if(s.i&&s.o)x.sh=Math.max(0,span(s.i,s.o)-(!s.paid&&s.bo&&s.bi?span(s.bo,s.bi):0));
- const work=!NOWORK.includes(r.st);
+ x.shift=shiftOf(r.i||s.i);const work=!NOWORK.includes(r.st);
  if(r.i&&s.i&&work){const l=near(s.i,r.i);if(l>s.grace)x.late=l}
  if(r.o&&s.o&&work)x.early=Math.max(0,-near(s.o,r.o));
  if(!!r.bo!=!!r.bi)x.err='Enter both break times.';
@@ -282,7 +368,7 @@ function calc(r){
   const d=span(r.i,r.o);x.tot=d;
   if(r.bo&&r.bi){x.br=span(r.bo,r.bi);x.over=Math.max(0,x.br-(s.bo&&s.bi?span(s.bo,s.bi):0));if(span(r.i,r.bo)+x.br>d)x.err='Break times must fall between check in and check out.'}
   if(!s.night&&mn(r.o)<mn(r.i))x.err='Check out is before check in (overnight shifts are off).';
-  if(d>1080)x.err='Shift is over 18 hours. Check the times.';
+  if(d>1080)x.err='Shift is over 18 hours. Check the times.';x.raw=d-(s.paid?0:x.br);
   if(!x.err&&work){const raw=d-(s.paid?0:x.br),req=s.req*60;if(r.st==='OVERTIME'){x.w=raw;x.ot=Math.max(0,raw-req)}else if(r.st==='RDOT')x.w=raw;else{x.w=Math.min(raw,req);x.extra=Math.max(0,raw-req)}}
  }
  return x;
@@ -293,23 +379,126 @@ const status=(d,r)=>r.st||suggest(d,r);
 function rows(){let m='',n=0,t=0;return Object.keys(D.r).sort().map(d=>{const r=D.r[d],st=status(d,r),x=calc({...r,st});if(d.slice(0,7)!==m){m=d.slice(0,7);n=t=0}if(!REST.includes(st))n++;t+=x.w||0;return{d,r,st,x,n,t}})}
 function stats(a){
  const c=f=>a.filter(f).length, sum=k=>a.reduce((n,v)=>n+(v.x[k]||0),0), w=c(v=>v.x.w!=null);
- return[['Working days',c(v=>!REST.includes(v.st))],['Present days',c(v=>!NOWORK.includes(v.st)),'PRESENT'],['Absent days',c(v=>UNPAID.includes(v.st)),'ABSENT'],['Late arrivals',c(v=>v.x.late||v.st==='LATE'),'LATE'],['Leave days',c(v=>PAID.includes(v.st)),'LEAVE W/PAY'],['Total hours',hr(sum('w'))],['Average daily hours',hr(w?sum('w')/w:0)],['Overtime hours',hr(sum('ot')),'OVERTIME']].map(([l,v,k])=>`<div class="card" style="--c:${ST[k]||'var(--tx)'}"><b>${v}</b>${l}</div>`).join('');
+ return[['Working days',c(v=>!REST.includes(v.st))],['Present days',c(v=>!NOWORK.includes(v.st)),'PRESENT'],['Absent days',c(v=>UNPAID.includes(v.st)),'ABSENT'],['Late arrivals',c(v=>v.x.late||v.st==='LATE'),'LATE'],['Leave days',c(v=>PAID.includes(v.st)),'LEAVE W/PAY'],['Total hours',hr(sum('w'))],['Average daily hours',hr(w?sum('w')/w:0)],['Overtime hours',hr(sum('ot')),'OVERTIME']].map(([l,v,k])=>`<div class="sc" style="--c:${ST[k]||'var(--em)'}"><span>${l}</span><b>${v}</b></div>`).join('');
 }
 
 /* ---------- storage ---------- */
-async function save(){
- try{
-  if(fb)await fb.doc(U.id).set({data:JSON.parse(JSON.stringify(D))},{mergeFields:['data']});
-  return true;
- }catch(e){toast('Not saved: '+e.message);return false}
+/* ---------- icon system: one SVG set (24px grid, 1.8 stroke, round caps) ---------- */
+const IC={
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ coffee:'<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 2v3M11 2v3M15 2v3"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ chevL:'<path d="M15 6l-6 6 6 6"/>',chevR:'<path d="M9 6l6 6-6 6"/>',chevD:'<path d="M6 9l6 6 6-6"/>',chevUp:'<path d="M6 15l6-6 6 6"/>',
+ dblL:'<path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/>',dblR:'<path d="M13 6l6 6-6 6M5 6l6 6-6 6"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ pin:'<path d="M12 17v5M8 3h8l-1 7 3 3v2H6v-2l3-3z"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
+ open:'<path d="M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-7 15-7 16 0"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-5.5 11.2-5.5 12 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.4 2.6 3.5 5.5"/>',
+ building:'<path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 10h5a1 1 0 0 1 1 1v10M3 21h18M8 8h2M8 12h2M8 16h2"/>',
+ camera:'<path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>',
+ image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ logout:'<path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M15 8l4 4-4 4M19 12H9"/>',
+ dollar:'<path d="M12 3v18M16 7h-5a3 3 0 0 0 0 6h2a3 3 0 0 1 0 6H8"/>',
+ wallet:'<path d="M4 7a2 2 0 0 1 2-2h12v4M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2zM16 14h.01"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+ settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+ download:'<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>',
+ upload:'<path d="M12 16V5M7 9l5-5 5 5M4 20h16"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
+ award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+ flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+ home:'<path d="M3 11l9-8 9 8M5 10v11h14V10"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ file:'<path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/>',
+ note:'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5"/>',
+ save:'<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ cake:'<path d="M4 21h16M5 21v-7h14v7M5 17c2 1.5 3.500 1.500 7 0s5-1.500 7 0M12 14V9M12 9a1.500 1.500 0 0 0 0-3c-1.500 1.500 0 3 0 3z"/>',
+ ban:'<circle cx="12" cy="12" r="9"/><path d="M5.600 5.600l12.800 12.800"/>',
+ heart:'<path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/>',
+ refresh:'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
+ id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.500-2 6 0M14 10h4M14 14h4"/>',
+ palette:'<path d="M12 3a9 9 0 0 0 0 18c1.500 0 2-1 1.500-2s-.5-2 1-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.500 11h.01M10 7.500h.01M15 8h.01"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',
+ star:'<path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/>',
+ sunrise:'<path d="M5 18a7 7 0 0 1 14 0M12 5v3M4.200 11.200l1.500 1.500M19.800 11.200l-1.500 1.500M2 18h20"/>',
+ chevR:'<path d="M9 6l6 6-6 6"/>',dblR:'<path d="M6 6l6 6-6 6M13 6l6 6-6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',
+ hourglass:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>'
+};
+const ico=(n,s=18)=>`<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+
+/* ---------- storage: small, serialized, field-level writes ---------- */
+/* Before: every save rewrote the whole `data` field (all records, notes, settings) in one write.
+   Now: only the records/notes/settings that changed are written, one save at a time, so saving stays fast
+   as the history grows and two devices no longer overwrite each other's unrelated changes. */
+const DEL=Symbol('del'),MAPS=['r','notes'];
+let SNAP={},saveQ=Promise.resolve(),inflight=0;
+const jstr=v=>JSON.stringify(v===undefined?null:v);
+function snapOf(d){const s={};for(const k of Object.keys(d||{})){const v=d[k];if(MAPS.includes(k)&&v&&typeof v==='object'){s[k]={};for(const i of Object.keys(v))s[k][i]=jstr(v[i])}else s[k]=jstr(v)}return s}
+function diffD(){const cur=snapOf(D),ops=[];for(const k of new Set([...Object.keys(cur),...Object.keys(SNAP)])){const a=cur[k],b=SNAP[k];if(MAPS.includes(k)){const A=a||{},B=b||{};for(const i of new Set([...Object.keys(A),...Object.keys(B)]))if(A[i]!==B[i])ops.push([[k,i],i in A?JSON.parse(A[i]):DEL])}else if(a!==b)ops.push([[k],a===undefined?DEL:JSON.parse(a)])}return{ops,cur}}
+async function doSave(){
+ if(!fb||!U||!D)return true;
+ const{ops,cur}=diffD();if(!ops.length)return true;
+ const F=firebase.firestore,ref=fb.doc(U.id),args=[];
+ for(const[p,v]of ops)args.push(new F.FieldPath('data',...p),v===DEL?F.FieldValue.delete():v);
+ try{await ref.update(...args)}catch(e){if(e.code!=='not-found')throw e;await ref.set({data:JSON.parse(JSON.stringify(D))},{mergeFields:['data']})}
+ SNAP=cur;return true;
+}
+function save(){
+ const run=saveQ.then(doSave);saveQ=run.catch(()=>{});
+ inflight++;document.body.dataset.saving='1';
+ const slow=setTimeout(()=>{if(inflight)toast('Still saving. Check your internet connection.')},8000),done=()=>{clearTimeout(slow);if(!--inflight)delete document.body.dataset.saving};
+ return run.then(()=>{done();return true},e=>{done();toast('Not saved: '+(e.code==='permission-denied'?'permission denied. Check your Firestore rules.':e.message||e));return false});
+}
+/* one submit at a time per form: disables the buttons while it runs so nothing is sent twice */
+const guard=fn=>async function(e){const f=e.target;if(f.dataset&&f.dataset.busy){e.preventDefault();return}if(f.dataset)f.dataset.busy='1';const bs=f.querySelectorAll?[...f.querySelectorAll('button')].filter(b=>b.type!=='button'&&!b.disabled):[];bs.forEach(b=>b.disabled=true);try{return await fn.call(this,e)}finally{if(f.dataset)delete f.dataset.busy;bs.forEach(b=>b.disabled=false)}};
+/* profile and birthday records are synced in the background and only when something changed */
+function syncProfile(m,pr){
+ const pb={...pub(m),name:m.name||U.email,email:U.email,created:U.created_at||''},ch=Object.keys(pb).some(k=>pr[k]!==pb[k]);
+ if(ch||Date.now()-(pr.lastSeen||0)>6e5)fb.prof(U.id).set({...pb,lastSeen:Date.now()},{merge:true}).catch(e=>console.warn('Profile sync:',e.code));
+ if(ch)pubBday(m,U.id);
 }
 async function enter(u){
- let data;
- if(fb){try{const x=(await fb.doc(u.uid).get()).data()||{};data=x.data;u={id:u.uid,email:u.email,created_at:u.metadata.creationTime,user_metadata:x.profile||{name:u.displayName}};const m=u.user_metadata,pr=(await fb.prof(u.id).get()).data()||{};if(live(pr.ban)){await fb.auth.signOut();return banned(pr.ban)}await fb.prof(u.id).set({...pub(m),name:m.name||u.email,email:u.email,created:u.created_at||'',lastSeen:Date.now()},{merge:true});await pubBday(m,u.id);u.role=RANKS[pr.role]?pr.role:'Member'}catch(e){return toast('Could not load records: '+e.message)}}
- U=u;D=Object.assign(fresh(),data);D.pay=D.pay||{};D.cal=D.cal||{};D.notes=D.notes||[];for(const r of Object.values(D.r))r.st={'ON LEAVE':'LEAVE W/PAY','HALF DAY':'UNDERTIME',HOLIDAY:'',LEAVE:'LEAVE W/PAY'}[r.st]??r.st;if(!ST[D.p.def])D.p.def='ABSENT';D.co=(D.co||[]).map(c=>({...c,pos:c.pos??c.role??''}));
- $('#auth').hidden=true;$('#app').hidden=false;go('Dashboard');ticker();loadBdays();clearInterval(bdT);bdT=setInterval(loadBdays,6e4);clearInterval(beatT);beatT=setInterval(()=>fb.prof(U.id).set({lastSeen:Date.now()},{merge:true}).catch(()=>{}),120000);toast('Signed in');
+ let data,x={},pr={};
+ if(fb){try{
+  const[a,b]=await Promise.all([fb.doc(u.uid).get(),fb.prof(u.uid).get()]);   // both reads at the same time
+  x=a.data()||{};pr=b.data()||{};data=x.data;
+  u={id:u.uid,email:u.email,created_at:u.metadata.creationTime,user_metadata:x.profile||{name:u.displayName},media:x.media||{}};
+  if(live(pr.ban)){await fb.auth.signOut();return banned(pr.ban)}                // ban check still happens before the app opens
+  u.role=RANKS[pr.role]?pr.role:'Member';
+ }catch(e){return toast('Could not load records: '+e.message)}}
+ U=u;SNAP=snapOf(data||{});D=Object.assign(fresh(),data);D.pay=D.pay||{};D.notes=D.notes||{};
+ for(const r of Object.values(D.r))r.st={'ON LEAVE':'LEAVE W/PAY','HALF DAY':'UNDERTIME',HOLIDAY:'',LEAVE:'LEAVE W/PAY'}[r.st]??r.st;
+ if(!ST[D.p.def])D.p.def='ABSENT';D.co=(D.co||[]).map(c=>({...c,pos:c.pos??c.role??''}));
+ $('#auth').hidden=true;$('#app').hidden=false;go('Dashboard');ticker();loadBdays();
+ clearInterval(bdT);bdT=setInterval(loadBdays,6e4);clearInterval(beatT);beatT=setInterval(()=>fb&&U&&fb.prof(U.id).set({lastSeen:Date.now()},{merge:true}).catch(()=>{}),120000);
+ toast('Signed in');
+ if(fb)syncProfile(U.user_metadata,pr);                                           // not awaited: the app is already usable
 }
-function leave(){U=D=null;$('#dlg').close();$('#view').innerHTML='';filt={m:'',y:'',s:'',q:'',asc:false};range=sheet=pending=null;cur=new Date();$('#hello').innerHTML='';ticker();document.body.classList.remove('in');clearInterval(bdT);bdUnsub?.();bdUnsub=null;bdMD='';BDAYS=[];clearInterval(beatT);nUnl=false;['ask','adm','sub','note'].forEach(i=>$('#'+i).close());$('#app').hidden=true;$('#auth').hidden=false;authView('login')}
+
+function leave(){U=D=null;$('#dlg').close();$('#view').innerHTML='';filt={m:'',y:'',s:'',q:'',asc:false};range=sheet=pending=null;cur=new Date();$('#hello').innerHTML='';ticker();document.body.classList.remove('in');clearInterval(bdT);bdUnsub?.();bdUnsub=null;bdMD='';BDAYS=[];clearInterval(beatT);['ask','adm','sub'].forEach(i=>$('#'+i).close());$('#app').hidden=true;$('#auth').hidden=false;authView('login')}
 
 /* ---------- authentication ---------- */
 const SETUP='Sign-in is not available yet. The site setup is not finished.';
@@ -360,7 +549,7 @@ $('#form').onsubmit=async e=>{
 /* ---------- pages ---------- */
 /* sidebar groups are defined in the helpers below */
 const inp=(n,l,t,v)=>`<label>${l}<input name="${n}" type="${t}" value="${E(v)}"></label>`;
-const chk=(n,l,v)=>`<label class="swl"><input type="checkbox" class="sw" name="${n}" ${v?'checked':''}><span>${l}</span></label>`;
+const chk=(n,l,v)=>`<label style="display:flex"><input type="checkbox" name="${n}" ${v?'checked':''}>${l}</label>`;
 const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('');
 function card(v){return`<div class="card rec" style="--c:${ST[v.st]}"><strong>${fd(v.d)}</strong><span class="tag">${v.st}</span><span>${TF.map(k=>ft(v.r[k])).join(' / ')}</span><span>${hr(v.x.w)} h work</span><span class="mu">${hr(v.x.tot)} h total</span><span class="mu">Day ${v.n}, month total ${hr(v.t)} h</span><span class="mu">${E(v.r.note)}</span><button data-d="${v.d}">Edit</button><button data-del="${v.d}">Delete</button></div>`}
 function bars(o,c){const max=Math.max(1,...Object.values(o));return Object.entries(o).map(([k,v])=>`<div class="bar" style="--c:${c?ST[k]:''}"><span>${k}</span><span><i style="display:block;height:100%;width:${v/max*100}%"></i></span><span>${+v.toFixed(2)}</span></div>`).join('')||'<p class="mu">No data in this range.</p>'}
@@ -372,7 +561,6 @@ const mins=m=>m>=60?`${Math.floor(m/60)}h ${Math.round(m%60)}m`:`${Math.round(m)
 const MONTHS=Array.from({length:12},(_,i)=>new Date(2000,i,1).toLocaleString('en',{month:'long'}));
 const GROUPS=[['Daily use',['Dashboard','Calendar','Records','Notes']],['Reports & pay',['Reports','Payroll','13th Month']],['Setup',['Schedule','Company','Settings']],['Data',['Import / Export']],['Account',['My Profile','Logout']]];
 const DESC={
- Notes:['Write notes with fonts, colors, tables and charts. Pin, color, lock or delete them.',['Press New note, type a title and write.','Use the toolbar for font, size, colors, highlight, bold, italic, underline, strikethrough and alignment.','Insert a table or a bar chart from the toolbar.','Set one 6-digit PIN to lock notes. The same PIN opens all of them.','Forgot your PIN? Verify with your account and create a new one.','Use the search box to find a note by title or text.']],
  Calendar:['See the whole month at a glance. Every day is color-coded by its status. Click a day to add or fix it.',['Use ‹ and › to change the month (« » change the year).','Click any date to enter check in, break and check out.','Scroll down for the Year overview and click a month to jump to it.']],
  Records:['A searchable list of every day you saved. Use the filters to find a date or status, then edit or delete it.',['Pick a date, month, year or status to narrow the list.','Press Edit to fix a day, or Delete to remove it.','Press Add record to enter a new day.']],
  Schedule:['Your normal work hours. The app compares your real times with this schedule to find late, undertime, overbreak and overtime.',['Enter your usual check in, break and check out times.','Set required hours and the grace period (minutes you can be late without it counting).','Tick your working days. Unticked days are rest days.']],
@@ -384,7 +572,13 @@ const DESC={
  Settings:['How times and dates look, and the default status for work days with no times.',['Change the options and press Save settings.','Salary and deductions are now set in Payroll › Salary setup.']],
  'My Profile':['Your account details, your current company and your sign-in information.',['Edit your name, birthdate and gender at the bottom, then Save profile.']]
 };
-const phead=p=>`<div class="phead"><span class="pico">${icon(NAV[p]||'')}</span><h2>${p}</h2>${DESC[p]?`<button class="qm" data-how="${p}" title="How does this page work?" aria-label="How does this page work?">?</button>`:''}</div>`;
+DESC.Notes=['Private notes. The board shows only the title of each note.',['Press New note to write one.','Open, pin, lock or delete a note with the four icons on it.','Create a PIN in Settings › Security to lock notes. A locked note needs the PIN to open or delete.']];
+DESC.Calendar=['A month view with every day color-coded by status. Pick a day to see its report on the side.',['Use the arrows or the month and year lists to move around.','Click a day to see actual time spent, breaks, working hours and shift.','Press Edit record (or Add record) to change that day.','Scroll down for the year overview.']];
+DESC.Company=['Your employers, past and present, with dates and time spent in each.',['Overview: your current job and the details of the selected company.','Employment history: every company in one table.','Career timeline: a bar for every company over the years.']];
+DESC['My Profile']=['Your picture, cover image, personal details and account information.',['Use the camera buttons to change your picture or cover. You see a preview first.','Personal info: edit your name, birthdate and gender.','Account & security: copy your email, reset your password, manage your PIN.']];
+DESC.Payroll=['Estimates the salary you will receive for each cut-off, each month and the whole year, using your attendance records.',['Salary setup: pick your payroll schedule (week, quarter, half month, month or specific dates), payout dates, and the amount and frequency of every allowance and deduction.','This cut-off: coverage period, expected payout date and the full breakdown.','Monthly summary and Yearly estimate: totals built from every cut-off.']];
+
+const phead=p=>`<div class="phead"><h2>${p}</h2>${DESC[p]?`<button class="qm" data-how="${p}" title="How does this page work?" aria-label="How does this page work?">?</button>`:''}</div>`;
 
 /* ---------- small charts ---------- */
 function donut(o,col){const t=Object.values(o).reduce((a,b)=>a+b,0);if(!t)return'<p class="mu">No data in this range.</p>';let s=0;const seg=Object.entries(o).map(([k,v])=>{const a=s/t*100;s+=v;return`${col[k]||'#888'} ${a}% ${s/t*100}%`}).join(',');return`<div class="dn"><div class="ring2" style="background:radial-gradient(closest-side,var(--card) 64%,transparent 66%),conic-gradient(${seg})"><b>${t}</b><small class="mu">days</small></div><div class="lg">${Object.entries(o).map(([k,v])=>`<span><i style="background:${col[k]||'#888'}"></i>${LBL[k]||k} <b>${v}</b> <small class="mu">${Math.round(v/t*100)}%</small></span>`).join('')}</div></div>`}
@@ -419,7 +613,7 @@ function issues(a,rg){const o={},td=iso(new Date());RG.forEach(g=>o[g[0]]=[]);
   if(x.err||(r.i&&!r.o))o.bad.push({d:v.d,t:x.err||'Checked in but no check-out time',v:1});
  });return o}
 function igroup(g,list){const[k,t,col,help,u]=g,tot=list.reduce((n,i)=>n+i.v,0),cnt=`${list.length} day${list.length===1?'':'s'}`;
- return`<details class="card ig" style="--c:${col}" ${list.length?'open':''}><summary><span class="sw"></span><strong>${t}</strong><span class="ct">${cnt}${u==='m'&&list.length?' · '+mins(tot)+' total':''}</span></summary><p class="mu" style="margin:8px 0 4px">${help}</p>${list.map(i=>`<div class="ir"><b>${fd(i.d)}</b><span class="mu">${dow(i.d)}</span><span>${E(i.t)}</span><button data-d="${i.d}">${k==='norec'?'Add':'Edit'}</button></div>`).join('')||'<p class="mu" style="margin:6px 0 0">None in this range. 👍</p>'}</details>`}
+ return`<details class="card ig" style="--c:${col}" ${list.length?'open':''}><summary><span class="sw"></span><strong>${t}</strong><span class="ct">${cnt}${u==='m'&&list.length?' · '+mins(tot)+' total':''}</span></summary><p class="mu" style="margin:8px 0 4px">${help}</p>${list.map(i=>`<div class="ir"><b>${fd(i.d)}</b><span class="mu">${dow(i.d)}</span><span>${E(i.t)}</span><button data-d="${i.d}">${k==='norec'?'Add':'Edit'}</button></div>`).join('')||'<p class="mu" style="margin:6px 0 0">None in this range.</p>'}</details>`}
 function reportsView(all){
  const a=all.filter(v=>v.d>=range[0]&&v.d<=range[1]),rt=filt.rt||'sum',ps=presets(),on=n=>ps[n][0]===range[0]&&ps[n][1]===range[1],iss=issues(a,range),
   nIss=['absent','norec','late','over','under','bad'].reduce((n,k)=>n+iss[k].length,0),
@@ -431,7 +625,7 @@ function reportsView(all){
   const k=(l,v,hint,col)=>`<div class="card kpi" ${col?`style="--c:${col}"`:''}><b>${v}</b>${l}<small>${hint}</small></div>`;
   h+=`<h3>Attendance</h3><div class="grid stats">${k('Working days',due.length,'Days you were expected to work. Rest days are not counted.')}${k('Present days',c(v=>!NOWORK.includes(v.st)),'Days you actually worked.',ST.PRESENT)}${k('Absent days',c(v=>UNPAID.includes(v.st)),'ABSENT or NWNP. These days are not paid.',ST.ABSENT)}${k('Leave with pay',c(v=>v.st==='LEAVE W/PAY'),'Paid leave days used.',ST['LEAVE W/PAY'])}${k('Attendance rate',rate+'%','Working days that were not absent.')}</div><h3>Time</h3><div class="grid stats">${k('Total hours',hr(sm('w')),'Hours worked, breaks not counted.')}${k('Average per day',hr(w?sm('w')/w:0),'Hours per worked day.')}${k('Late',c(v=>v.x.late),mins(sm('late'))+' in total. Arrived after the grace period.',ST.LATE)}${k('Undertime',mins(sm('early')),'Minutes you left before your scheduled end.',ST.UNDERTIME)}${k('Overbreak',mins(sm('over')),'Minutes beyond your scheduled break.',ST.OVERBREAK)}${k('Overtime',hr(sm('ot'))+' h','Hours beyond your required hours.',ST.OVERTIME)}</div>
   <div class="duo" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><h3>Status breakdown</h3>${donut(sd,ST)}</div><div class="card"><h3>Day-by-day strip</h3>${strip(range)}</div></div>
-  <div class="card"><h3>Absent dates</h3>${iss.absent.length?`<div class="row" style="margin:0">${iss.absent.slice(0,60).map(i=>`<button data-d="${i.d}" title="Open this day">${fd(i.d)} <small class="mu">${dow(i.d)}</small></button>`).join('')}</div>`:'<p class="mu">No absences in this range. 🎉</p>'}<p class="mu" style="margin-top:10px">Late, overbreak, undertime and overtime dates are listed in <strong>Problem dates</strong>.</p><button data-fb="rt:iss">Open Problem dates</button></div>`;
+  <div class="card"><h3>Absent dates</h3>${iss.absent.length?`<div class="row" style="margin:0">${iss.absent.slice(0,60).map(i=>`<button data-d="${i.d}" title="Open this day">${fd(i.d)} <small class="mu">${dow(i.d)}</small></button>`).join('')}</div>`:'<p class="mu">No absences in this range.</p>'}<p class="mu" style="margin-top:10px">Late, overbreak, undertime and overtime dates are listed in <strong>Problem dates</strong>.</p><button data-fb="rt:iss">Open Problem dates</button></div>`;
  }
  if(rt==='iss'){
   const rg=filt.rg||'';
@@ -448,39 +642,199 @@ function reportsView(all){
 }
 
 /* ---------- payroll ---------- */
-const FREQ={monthly:'Once a month',semi:'Twice a month (15th and end of month)',weekly:'Every week',daily:'Every day'};
-const ppm=f=>({monthly:1,semi:2,weekly:52/12,daily:D.p.dpm||22})[f]||1;
-function period(f,a){const d=day(a),Y=d.getFullYear(),M=d.getMonth();
- if(f==='monthly')return[iso(new Date(Y,M,1)),iso(new Date(Y,M+1,0))];
- if(f==='semi')return d.getDate()<=15?[iso(new Date(Y,M,1)),iso(new Date(Y,M,15))]:[iso(new Date(Y,M,16)),iso(new Date(Y,M+1,0))];
+const FREQ={weekly:'Every Week',quarter:'Every Quarter',half:'Every Half Month',month:'Every Month',specific:'Specific Dates'};
+const FLEG={semi:'half',monthly:'month'};            // old saved values keep working
+const CMPS=[['rice','Rice allowance','e'],['abonus','Attendance bonus','e'],['inc','Incentives','e'],['comm','Commission','e'],['tenure','Tenure bonus','e'],['sss','SSS','d'],['ph','PhilHealth','d'],['pi','Pag-IBIG','d']];
+const CF={day:'Per day',period:'Per cut-off',month:'Per month'};
+const RULES={any:'No condition',worked:'Days worked only',clean:'On time only (no late or absence)'};
+const TMS={even:'Split evenly across cut-offs',first:'Take on the cut-off with the 1st',last:'Take on the cut-off with the month end'};
+const ord=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10<4?n%10:0]);
+const dim=(Y,M)=>new Date(Y,M+1,0).getDate();
+const cl=(Y,M,n)=>iso(new Date(Y,M,Math.min(n,dim(Y,M))));
+const dd=(a,b)=>Math.round((day(b)-day(a))/864e5)+1;
+const ppm=(f,dpm)=>({month:1,half:2,specific:2,weekly:52/12,quarter:1/3,daily:dpm||22})[f]||1;
+const POD=()=>({a:{d:0,m:0},b:{d:15,m:1},s:{d:0,m:0},wlag:5});
+const CBASE=()=>({rice:{amt:0,freq:'day',rule:'worked',t:'even'},abonus:{amt:0,freq:'day',rule:'clean',t:'even'},inc:{amt:0,freq:'day',rule:'worked',t:'even'},comm:{amt:0,freq:'period',rule:'any',t:'even'},tenure:{amt:0,freq:'period',rule:'any',t:'even'},sss:{amt:650,freq:'month',rule:'any',t:'even'},ph:{amt:325,freq:'month',rule:'any',t:'even'},pi:{amt:200,freq:'month',rule:'any',t:'even'}});
+/* Reads the saved setup. A setup saved by an older version is converted here on the fly and is only rewritten when you press Save. */
+function pcfg(){
+ const P=D.pay||{},old=P.cmp===undefined&&P.freq!==undefined,c={freq:'half',c1:15,c2:31,mode:'fixed',unrec:true,nd:10,otr:125,rdr:130,holx:100,tax:0,other:0,...P};
+ c.freq=FLEG[c.freq]||c.freq;if(!FREQ[c.freq]&&c.freq!=='daily')c.freq='half';
+ c.po={...POD(),...(P.po||{})};
+ const B=CBASE(),L=old?{rice:{amt:+P.rice||0,freq:'period',rule:'any'},abonus:{amt:+P.bonus||0,freq:'period',rule:P.abonus?'clean':'any'},comm:{amt:+P.comm||0},tenure:{amt:+P.tenure||0},sss:{amt:P.sss??650,t:P.bsplit==='last'?'last':'even'},ph:{amt:P.ph??325,t:P.bsplit==='last'?'last':'even'},pi:{amt:P.pi??200,t:P.bsplit==='last'?'last':'even'}}:{};
+ c.cmp={};for(const[k]of CMPS)c.cmp[k]={...B[k],...(L[k]||{}),...((P.cmp||{})[k]||{})};
+ return c;
+}
+/* One cut-off containing date a. Half month = Specific Dates with cut-offs on the 15th and the month end. */
+function period(c,a){
+ const d=day(a),Y=d.getFullYear(),M=d.getMonth(),n=d.getDate(),f=c.freq;
+ if(f==='month')return[iso(new Date(Y,M,1)),iso(new Date(Y,M+1,0))];
+ if(f==='quarter'){const q=Math.floor(M/3)*3;return[iso(new Date(Y,q,1)),iso(new Date(Y,q+3,0))]}
+ if(f==='half'||f==='specific'){
+  const c1=f==='half'?15:c.c1,c2=f==='half'?31:c.c2,a1=Math.min(c1,dim(Y,M)),a2=Math.min(c2,dim(Y,M));
+  if(n<=a1)return[addDays(cl(Y,M-1,c2),1),cl(Y,M,c1)];
+  if(n<=a2)return[addDays(cl(Y,M,c1),1),cl(Y,M,c2)];
+  return[addDays(cl(Y,M,c2),1),cl(Y,M+1,c1)];
+ }
  if(f==='weekly'){const s=new Date(d);s.setDate(d.getDate()-(d.getDay()-(D.p.mon?1:0)+7)%7);const e=new Date(s);e.setDate(s.getDate()+6);return[iso(s),iso(e)]}
- return[a,a]}
+ return[a,a];
+}
+/* The setup that applied on date a. Older versions (D.pay.hist) keep their own schedule, amounts and salary, so changing the setup never rewrites past pay. */
+function pAt(a){
+ const c=pcfg(),h=[...((D.pay&&D.pay.hist)||[])].sort((x,y)=>x.upto<y.upto?-1:1);
+ let cf=c,lo='0000-01-01',hi='9999-12-31';
+ for(const e of h){if(a<=e.upto){cf={...c,...e.cfg};hi=e.upto;break}lo=addDays(e.upto,1)}
+ const[s0,e0]=period(cf,a),from=s0<lo?lo:s0,to=e0>hi?hi:e0;
+ return{from,to,cf,full:[s0,e0],frac:dd(from,to)/dd(s0,e0)};
+}
+function payout(P){
+ const cf=P.cf,f=cf.freq,e=P.full[1],d=day(e),Y=d.getFullYear(),M=d.getMonth();
+ if(f==='weekly')return addDays(e,+cf.po.wlag||0);if(f==='daily')return e;
+ const r=f==='half'||f==='specific'?(d.getDate()<=Math.min(f==='half'?15:cf.c1,dim(Y,M))?cf.po.a:cf.po.b):cf.po.s;
+ return cl(Y,M+(r.m?1:0),r.d===0?31:r.d);
+}
+const ruleTxt=r=>`${r.d===0?'last day':ord(r.d)} of the ${r.m?'following':'same'} month`;
+function schedText(c){
+ const f=c.freq,po=c.po;
+ if(f==='weekly')return`Every week (${D.p.mon?'Mon to Sun':'Sun to Sat'}). Paid ${po.wlag} day${po.wlag==1?'':'s'} after the week ends.`;
+ if(f==='quarter')return`Every calendar quarter. Paid on the ${ruleTxt(po.s)} of the quarter's last month.`;
+ if(f==='month')return`Every calendar month. Paid on the ${ruleTxt(po.s)}.`;
+ if(f==='daily')return'Every day.';
+ const c1=f==='half'?15:c.c1,c2=f==='half'?31:c.c2;
+ return`1st cut-off: ${c2>=31?'1st':ord(c2+1)+' of last month'} to ${ord(c1)}, paid on the ${ruleTxt(po.a)}. 2nd cut-off: ${ord(c1+1)} to ${c2>=31?'month end':ord(c2)}, paid on the ${ruleTxt(po.b)}.`;
+}
 function nightMin(r,s){if(!r.i||!r.o)return 0;const seg=(a,b)=>{const st=mn(a),e=st+span(a,b);return[[0,360],[1320,1800]].reduce((n,[x,y])=>n+Math.max(0,Math.min(e,y)-Math.max(st,x)),0)};return r.bo&&r.bi&&!s.paid?seg(r.i,r.bo)+seg(r.bi,r.o):seg(r.i,r.o)}
-function periodsOf(Y,f){const o=[];let p=period(f,Y+'-01-01');while(p[1].slice(0,4)==Y&&o.length<400){o.push(p);p=period(f,addDays(p[1],1))}return o}
-function yearCalc(Y,RM,c){const m=Array.from({length:12},()=>({n:0,gross:0,ded:0,net:0,late:0,under:0,over:0,list:[]})),T={e:{},d:{},gross:0,ded:0,net:0,b13:0,so:0},td=iso(new Date());
- periodsOf(Y,c.freq).forEach(([f,t])=>{const R=payCalc(f,t,RM,c),M=m[+t.slice(5,7)-1];M.n++;M.gross+=R.gross;M.ded+=R.ded;M.net+=R.net;M.late+=R.t.late;M.under+=R.t.under;M.over+=R.t.over;M.list.push(R);
-  for(const k in R.e)T.e[k]=(T.e[k]||0)+R.e[k];for(const k in R.d)T.d[k]=(T.d[k]||0)+R.d[k];T.gross+=R.gross;T.ded+=R.ded;T.net+=R.net;T.b13+=R.b13;if(t<=td)T.so+=R.net});
+const EARN=[['basic','Basic pay'],['leave','Leave with pay'],['paidoff','Paid off days'],['nd','Night differential'],['hol','Regular holiday pay'],['ot','Overtime'],['rice','Rice allowance'],['abonus','Attendance bonus'],['inc','Incentives'],['comm','Commission'],['tenure','Tenure bonus']];
+const DEDU=[['absent','Absences (no work, no pay)'],['late','Late'],['under','Undertime'],['over','Overbreak'],['sss','SSS'],['ph','PhilHealth'],['pi','Pag-IBIG'],['tax','Withholding tax'],['other','Other deductions']];
+function payCalc(P,RM){
+ const c=P.cf,from=P.from,to=P.to,hd=(D.pay&&D.pay.hd)||{},sal=c.sal!==undefined?c.sal:(D.p.sal||0),dpm=c.dpm||D.p.dpm||22,daily=sal/dpm,hourly=daily/(D.s.req||8),mm=hourly/60,fx=c.mode==='fixed',p=c.freq,pm=ppm(p,dpm),F=P.frac,
+  t={worked:0,absent:0,unrec:0,leave:0,paidoff:0,sched:0,late:0,lateDays:0,clean:0,under:0,over:0,ot:0,rd:0,nd:0,hol:0,m1:0,mL:0};
+ for(let d=from;d<=to;d=addDays(d,1)){
+  const dt=day(d),sc=D.s.days.includes(dt.getDay()),v=RM[d];
+  if(dt.getDate()===1)t.m1++;if(new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1).getDate()===1)t.mL++;
+  if(sc)t.sched++;
+  if(!v){if(sc){if(c.unrec){t.worked++;t.clean++}else t.unrec++}continue}
+  const st=v.st,x=v.x;
+  if(UNPAID.includes(st)){if(sc)t.absent++}
+  else if(st==='LEAVE W/PAY')t.leave++;
+  else if(st==='PAID OFF')t.paidoff++;
+  else if(sc&&st!=='REST DAY'){t.worked++;if(!x.late)t.clean++}
+  t.late+=x.late||0;t.under+=x.early||0;t.over+=x.over||0;if(x.late)t.lateDays++;
+  if(st==='RDOT')t.rd+=x.w||0;else t.ot+=x.ot||0;
+  if(x.w!=null&&!NOWORK.includes(st)){t.nd+=nightMin(v.r,v.r.sch||D.s);if(/holiday/i.test(v.r.note||''))t.hol++}
+ }
+ const hol=t.hol+(+hd[from]||0),e={},en={},d={},dn={},unpaid=t.absent+t.unrec;
+ const per=({month:'1 cut-off',half:'2 cut-offs',specific:'2 cut-offs',weekly:'4.33 weeks',daily:dpm+' days'})[p];
+ if(fx){e.basic=p==='daily'?(t.sched?daily:0):sal/pm*F;en.basic=p==='daily'?`1 work day × ${money(daily)}`:p==='quarter'?`${money(sal)} × 3 months${F<1?' (prorated)':''}`:`${money(sal)} monthly salary ÷ ${per}${F<1?' (prorated)':''}`;
+  e.leave=0;en.leave=t.leave?`${t.leave} day(s). Already included in basic pay.`:'No leave in this cut-off';e.paidoff=0;en.paidoff=t.paidoff?`${t.paidoff} day(s). Already included in basic pay.`:'No paid off days in this cut-off'}
+ else{e.basic=t.worked*daily;en.basic=`${t.worked} day(s) worked × ${money(daily)} daily rate`;e.leave=t.leave*daily;en.leave=`${t.leave} day(s) × ${money(daily)}`;e.paidoff=t.paidoff*daily;en.paidoff=`${t.paidoff} day(s) × ${money(daily)}`}
+ e.nd=t.nd/60*hourly*c.nd/100;en.nd=`${(t.nd/60).toFixed(2)} night hours (10 PM to 6 AM) × ${money(hourly)} × ${c.nd}%`;
+ e.hol=hol*daily*c.holx/100;en.hol=hol?`${hol} holiday day(s) worked × ${money(daily)} × ${c.holx}%. Notes containing “holiday” are counted automatically.`:'No regular holiday worked. Write “holiday” in a day’s note or add it below.';
+ e.ot=t.ot/60*hourly*c.otr/100+t.rd/60*hourly*c.rdr/100;en.ot=`${hr(t.ot)} h overtime × ${c.otr}%${t.rd?` + ${hr(t.rd)} h rest day work × ${c.rdr}%`:''} at ${money(hourly)} per hour`;
+ /* every allowance, bonus and contribution has its own amount and its own frequency */
+ const cmp=k=>{
+  const o=c.cmp[k],a=+o.amt||0;if(!a)return[0,'Not set. Add it in Salary setup.'];
+  if(o.freq==='day'){const n=o.rule==='any'?t.sched:o.rule==='clean'?t.clean:t.worked,lab={any:'scheduled days',worked:'days worked',clean:'on-time days'}[o.rule]||'days';return[n*a,`${n} ${lab} × ${money(a)} per day`]}
+  if(o.freq==='period'){const ok=o.rule==='clean'?(t.lateDays===0&&unpaid===0):o.rule==='worked'?t.worked>0:true;return[ok?a*F:0,ok?`${money(a)} once per cut-off${F<1?' (prorated)':''}`:'Not earned: '+(o.rule==='clean'?'late or absent in this cut-off':'no days worked')]}
+  if(o.t==='last'||o.t==='first'){const n=o.t==='last'?t.mL:t.m1;return[n*a,n?`${money(a)} monthly, taken here (${o.t==='last'?'month end':'1st of the month'} falls in this cut-off)`:`Not taken in this cut-off. It is taken on the cut-off with the ${o.t==='last'?'month end':'1st of the month'}.`]}
+  return[a/pm*F,`${money(a)} monthly ÷ ${p==='quarter'?'1/3 (3 months per quarter)':per}${F<1?' (prorated)':''}`];
+ };
+ for(const[k,,w]of CMPS){const[v,n]=cmp(k);(w==='e'?e:d)[k]=v;(w==='e'?en:dn)[k]=n}
+ d.absent=fx?unpaid*daily:0;dn.absent=fx?(unpaid?`${unpaid} day(s) × ${money(daily)}`:'No absences'):'Not paid in the first place, so nothing to deduct';
+ d.late=t.late*mm;dn.late=`${t.late} min × ${money(mm)} per minute`;d.under=t.under*mm;dn.under=`${t.under} min × ${money(mm)} per minute`;d.over=t.over*mm;dn.over=`${t.over} min × ${money(mm)} per minute`;
+ d.tax=+c.tax||0;dn.tax=d.tax?'Fixed amount per cut-off':'Not set';d.other=+c.other||0;dn.other=d.other?'Fixed amount per cut-off':'Not set';
+ const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),gross=sum(e),ded=sum(d);
+ return{from,to,P,e,en,d,dn,gross,ded,net:gross-ded,t,hol,hourly,daily,pay:payout(P),b13:fx?e.basic-d.absent:e.basic+e.leave+e.paidoff};
+}
+function periodsIn(Y){const o=[];let P=pAt(Y+'-01-01');while(P.to<Y+'-01-01'&&o.length<1000)P=pAt(addDays(P.to,1));while(P.to.slice(0,4)==Y&&o.length<400){o.push(P);P=pAt(addDays(P.to,1))}return o}
+function yearCalc(Y,RM){const m=Array.from({length:12},()=>({n:0,gross:0,ded:0,net:0,late:0,under:0,over:0,list:[]})),T={e:{},d:{},gross:0,ded:0,net:0,b13:0,so:0},td=iso(new Date());
+ periodsIn(Y).forEach(P=>{const R=payCalc(P,RM),M=m[+R.to.slice(5,7)-1];M.n++;M.gross+=R.gross;M.ded+=R.ded;M.net+=R.net;M.late+=R.t.late;M.under+=R.t.under;M.over+=R.t.over;M.list.push(R);
+  for(const k in R.e)T.e[k]=(T.e[k]||0)+R.e[k];for(const k in R.d)T.d[k]=(T.d[k]||0)+R.d[k];T.gross+=R.gross;T.ded+=R.ded;T.net+=R.net;T.b13+=R.b13;if(R.to<=td)T.so+=R.net});
  return{m,T}}
+const sig=(c,s,d)=>JSON.stringify([s,d,c.freq,c.c1,c.c2,c.mode,c.unrec,c.nd,c.otr,c.rdr,c.holx,c.tax,c.other,c.po,c.cmp]);
+/* validates and saves the setup. Returns an error message, or '' when saved */
+function savePay(v){
+ const n=k=>Math.max(0,+v[k]||0),old=pcfg(),had=D.pay&&(D.pay.freq!==undefined||D.pay.cmp!==undefined),freq=FREQ[v.freq]?v.freq:old.freq==='daily'&&v.freq==='daily'?'daily':'half';
+ const sal=n('sal'),dpm=Math.min(31,Math.max(1,Math.floor(+v.dpm)||22));
+ let c1=Math.floor(+v.c1),c2=Math.floor(+v.c2);
+ if(freq==='specific'){
+  if(!(c1>=1&&c1<=31&&c2>=1&&c2<=31))return'Cut-off days must be whole numbers from 1 to 31.';
+  if(c1===c2)return'The two cut-off days cannot be the same.';
+  if(c1>c2)return'The first cut-off day must be earlier than the second one (for example 2 and 17).';
+ }else{c1=15;c2=31}
+ const rule=p=>{const d=Math.floor(+v[p+'_d']),m=v[p+'_m']==='1'?1:0;return Number.isInteger(d)&&d>=0&&d<=31?{d,m}:null};
+ const a=rule('pa'),b=rule('pb'),s=rule('ps'),lag=Math.floor(+v.wlag);
+ if(!a||!b||!s)return'Payout day must be a whole number from 0 to 31 (0 means the last day of the month).';
+ if(!(lag>=0&&lag<=14))return'Weekly payout delay must be 0 to 14 days.';
+ const early=(r,end,who)=>r.m===0&&r.d>0&&r.d<end?`${who} payout date is before its cut-off ends. Choose the following month, or a later day.`:'';
+ const er=freq==='half'||freq==='specific'?early(a,c1,'1st cut-off')||early(b,c2>=31?31:c2,'2nd cut-off'):freq==='month'||freq==='quarter'?early(s,31,'The'):'';
+ if(er)return er;
+ const cmp={};
+ for(const[k]of CMPS){const f=v[k+'_freq'];cmp[k]={amt:n(k+'_amt'),freq:CF[f]?f:'day',rule:RULES[v[k+'_rule']]?v[k+'_rule']:'any',t:TMS[v[k+'_t']]?v[k+'_t']:'even'}}
+ const pay={...(D.pay||{}),freq,c1,c2,mode:v.mode==='daily'?'daily':'fixed',unrec:!!v.unrec,nd:n('nd'),otr:n('otr'),rdr:n('rdr'),holx:n('holx'),tax:n('tax'),other:n('other'),po:{a,b,s,wlag:lag},cmp};
+ for(const k of['rice','bonus','abonus','comm','tenure','sss','ph','pi','bsplit'])delete pay[k];
+ const eff=v.eff;
+ if(eff&&(had||D.p.sal)&&sig(old,D.p.sal||0,D.p.dpm||22)!==sig(pay,sal,dpm)){
+  if(pDate(eff)!==eff)return'Enter a valid date for “apply changes from”.';
+  const hist=[...(pay.hist||[])],last=hist.reduce((m,h)=>h.upto>m?h.upto:m,'');
+  if(last&&eff<=last)return`“Apply changes from” must be after ${fd(last)}, the end of your last saved version.`;
+  const snap={...old};delete snap.hist;hist.push({upto:addDays(eff,-1),cfg:{...snap,sal:D.p.sal||0,dpm:D.p.dpm||22}});pay.hist=hist;
+ }
+ D.p.sal=sal;D.p.dpm=dpm;D.pay=pay;filt.pt='cut';filt.pp=null;return'';
+}
+function payShow(){const f=$('#paycfg');if(!f)return;const fr=f.freq.value;
+ f.querySelectorAll('[data-fr]').forEach(e=>e.hidden=!e.dataset.fr.split(' ').includes(fr));
+ f.querySelectorAll('[data-cf]').forEach(e=>{const[k,ok]=e.dataset.cf.split(':');e.hidden=!ok.split(' ').includes(f[k+'_freq'].value)})}
 function payView(all){
  const c=pcfg(),RM={};all.forEach(v=>RM[v.d]=v);
- const tab=filt.pt||'cut',tabs=[['cut','This cut-off'],['mon','Monthly summary'],['yr','Yearly estimate'],['set','Salary setup']];
+ const tab=filt.pt||(D.p.sal?'cut':'set'),tabs=[['cut','This cut-off'],['mon','Monthly summary'],['yr','Yearly estimate'],['set','Salary setup']];
  let h=`<div class="chips" style="margin:0 0 16px">${tabs.map(([k,l])=>`<button data-fb="pt:${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div>`;
+ if(!D.p.sal&&tab!=='set')return h+`<div class="card"><h3>Start with your salary</h3><p class="mu">Payroll needs your monthly basic salary. It takes about a minute to set up.</p><button class="pri" data-fb="pt:set">Open Salary setup</button></div>`;
  const pl=(l,a,n,neg)=>`<div class="pl ${a?'':'zero'}"><span>${l}</span><b>${neg&&a?'− ':''}${money(a)}</b><small>${E(n||'')}</small></div>`;
- if(tab==='cut')h+=payCut(c,RM);
+ if(tab==='cut'){
+  const P=pAt(filt.pp||iso(new Date())),R=payCalc(P,RM),hd=(D.pay&&D.pay.hd)||{},T=R.t,f=R.from,cf=P.cf;
+  const sc=(l,v,c)=>`<div class="sc" ${c?`style="--c:${c}"`:''}><span>${l}</span><b>${v}</b></div>`;
+  h+=`<div class="banner card"><div><p class="mu">Estimated take-home pay · ${FREQ[cf.freq]||'Every Day'}</p><div class="net">${money(R.net)}</div>
+  <div class="kv2"><div>${ico('calendar',16)}<span><small>Coverage period</small><b>${fd(f)}${f===R.to?'':' to '+fd(R.to)}</b>${P.frac<1?'<em>Part of a cut-off because the setup changed here</em>':''}</span></div><div>${ico('wallet',16)}<span><small>Expected payout date</small><b>${fd(R.pay)} <em>${dow(R.pay)}</em></b></span></div></div>
+  <div class="row"><button data-pn="-1">‹ Previous</button><button data-pn="0">Current</button><button data-pn="1">Next ›</button><button id="print">Print</button></div></div><div class="sgrid two"><div class="sc" style="--c:#2fd08c"><span>Gross pay</span><b>${money(R.gross)}</b></div><div class="sc" style="--c:#ef5b5b"><span>Total deductions</span><b>${money(R.ded)}</b></div></div></div>
+  <div class="pay2"><div class="card"><h3>Earnings</h3>${EARN.map(([k,l])=>pl(l,R.e[k],R.en[k])).join('')}<div class="pl tot"><span>Gross pay</span><b>${money(R.gross)}</b></div></div><div class="card"><h3>Deductions</h3>${DEDU.map(([k,l])=>pl(l,R.d[k],R.dn[k],1)).join('')}<div class="pl tot"><span>Total deductions</span><b>− ${money(R.ded)}</b></div><div class="pl tot"><span>Net pay</span><b>${money(R.net)}</b></div></div></div>
+  <h3>Attendance used for this cut-off</h3><div class="sgrid">${sc('Scheduled days',T.sched)}${sc('Days paid as worked',T.worked)}${sc('On-time days',T.clean)}${sc('Absent days',T.absent+T.unrec,'#ef5b5b')}${sc('Leave / paid off',T.leave+T.paidoff,'#4c9bf5')}${sc('Late minutes',T.late,'#f29b38')}${sc('Undertime minutes',T.under,'#d98a5b')}${sc('Overbreak minutes',T.over,'#e8b84a')}${sc('Overtime hours',hr(T.ot+T.rd),'#c264e8')}${sc('Night hours',(T.nd/60).toFixed(2))}</div>
+  <div class="card" style="margin-top:14px"><h3>Regular holiday worked</h3><p class="mu">Days written with “holiday” in the note are counted for you (${T.hol} found). Add more here if needed.</p><label>Extra regular holidays worked in this cut-off<input type="number" min="0" step="1" data-hd="${f}" value="${hd[f]||''}" placeholder="0" style="max-width:200px"></label></div>
+  <p class="mu" style="margin-top:12px">${E(schedText(cf))}<br>Hourly rate ${money(R.hourly)} · daily rate ${money(R.daily)}. This is an estimate. Your employer’s payroll sets the real amount. Change rates in <button class="lnk" data-fb="pt:set">Salary setup</button>.</p>`;
+ }
  if(tab==='mon'||tab==='yr'){
-  const td=new Date(),Y=+(filt.py||td.getFullYear()),{m,T}=yearCalc(Y,RM,c),yrs=[...new Set([...all.map(v=>v.d.slice(0,4)),String(td.getFullYear()),String(Y)])].sort();
+  const td=new Date(),Y=+(filt.py||td.getFullYear()),{m,T}=yearCalc(Y,RM),yrs=[...new Set([...all.map(v=>v.d.slice(0,4)),String(td.getFullYear()),String(Y)])].sort();
   const state=i=>Y<td.getFullYear()||(Y===td.getFullYear()&&i<td.getMonth())?'Past':Y===td.getFullYear()&&i===td.getMonth()?'This month':'Projected';
   h+=`<div class="row"><label>Year<select data-f="py">${opts(yrs,String(Y))}</select></label></div>`;
   if(tab==='mon'){
-   h+=`<p class="mu">A record of what you earn each month, built from every cut-off. “Projected” months assume you attend as scheduled.</p><div class="card"><h3>Take-home pay per month</h3>${cols(m.map((x,i)=>[MONTHS[i]+': '+money(x.net),Math.max(0,x.net),state(i)==='Projected'?'color-mix(in srgb,var(--em) 45%,transparent)':'var(--em)',MONTHS[i].slice(0,3)]),{u:' ₱'})}<p class="mu" style="font-size:12px">Solid bars are past or current months. Faded bars are projected.</p></div><div class="card tw" style="margin-top:12px"><table class="tbl"><thead><tr><th>Month</th><th>Status</th><th class="n">Cut-offs</th><th class="n">Gross pay</th><th class="n">Deductions</th><th class="n">Net pay</th></tr></thead><tbody>${m.map((x,i)=>`<tr><td>${MONTHS[i]}</td><td>${state(i)}</td><td class="n">${x.n}</td><td class="n">${money(x.gross)}</td><td class="n">${money(x.ded)}</td><td class="n"><strong>${money(x.net)}</strong></td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total ${Y}</td><td class="n">${m.reduce((n,x)=>n+x.n,0)}</td><td class="n">${money(T.gross)}</td><td class="n">${money(T.ded)}</td><td class="n">${money(T.net)}</td></tr></tfoot></table></div><h3 style="margin-top:16px">Cut-offs in each month</h3>${m.map((x,i)=>x.list.length?`<details class="card ig" style="--c:var(--em)"><summary><span class="sw"></span><strong>${MONTHS[i]}</strong><span class="ct">${money(x.net)}</span></summary>${x.list.map(R=>`<div class="ir" style="grid-template-columns:1fr auto auto auto"><b>${fd(R.from)}${R.from===R.to?'':' to '+fd(R.to)}</b><span class="mu">Gross ${money(R.gross)}</span><span class="mu">Less ${money(R.ded)}</span><span><strong>${money(R.net)}</strong> <button data-pa="${R.from}">Open</button></span></div>`).join('')}</details>`:'').join('')}`;
+   h+=`<p class="mu">A record of what you earn each month, built from every cut-off (a cut-off counts in the month it ends). “Projected” months assume you attend as scheduled.</p><div class="card"><h3>Take-home pay per month</h3>${cols(m.map((x,i)=>[MONTHS[i]+': '+money(x.net),Math.max(0,x.net),state(i)==='Projected'?'color-mix(in srgb,var(--em) 45%,transparent)':'var(--em)',MONTHS[i].slice(0,3)]),{u:' ₱'})}<p class="mu" style="font-size:12px">Solid bars are past or current months. Faded bars are projected.</p></div><div class="card tw" style="margin-top:12px"><table class="tbl"><thead><tr><th>Month</th><th>Status</th><th class="n">Cut-offs</th><th class="n">Gross pay</th><th class="n">Deductions</th><th class="n">Net pay</th></tr></thead><tbody>${m.map((x,i)=>`<tr><td>${MONTHS[i]}</td><td>${state(i)}</td><td class="n">${x.n}</td><td class="n">${money(x.gross)}</td><td class="n">${money(x.ded)}</td><td class="n"><strong>${money(x.net)}</strong></td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total ${Y}</td><td class="n">${m.reduce((n,x)=>n+x.n,0)}</td><td class="n">${money(T.gross)}</td><td class="n">${money(T.ded)}</td><td class="n">${money(T.net)}</td></tr></tfoot></table></div><h3 style="margin-top:16px">Cut-offs in each month</h3>${m.map((x,i)=>x.list.length?`<details class="card ig" style="--c:var(--em)"><summary><span class="sw"></span><strong>${MONTHS[i]}</strong><span class="ct">${money(x.net)}</span></summary>${x.list.map(R=>`<div class="ir" style="grid-template-columns:1fr auto auto auto"><b>${fd(R.from)}${R.from===R.to?'':' to '+fd(R.to)}<small class="mu" style="display:block;font-weight:400">Payout ${fd(R.pay)}</small></b><span class="mu">Gross ${money(R.gross)}</span><span class="mu">Less ${money(R.ded)}</span><span><strong>${money(R.net)}</strong> <button data-pa="${R.from}">Open</button></span></div>`).join('')}</details>`:'').join('')}`;
   }else{
    const th=T.b13/12;
-   h+=`<div class="banner card"><div><p class="mu">Estimated yearly income ${Y} (take-home, including 13th month)</p><div class="net">${money(T.net+th)}</div><p class="mu">Net pay ${money(T.net)} + 13th month ${money(th)}</p></div></div><div class="grid sm"><div class="card"><b>${money(T.gross)}</b>Gross pay for the year</div><div class="card"><b>${money(T.ded)}</b>Total deductions</div><div class="card"><b>${money(T.net)}</b>Net pay (before 13th month)</div><div class="card"><b>${money(th)}</b>13th month pay (estimate)</div><div class="card"><b>${money(T.net/12)}</b>Average net per month</div><div class="card"><b>${money(T.so)}</b>Already earned up to today</div></div><div class="pay2"><div class="card"><h3>Where the money comes from</h3>${mbars(Object.fromEntries(EARN.map(([k,l])=>[l,T.e[k]||0])),'#2fd08c')}</div><div class="card"><h3>Where it goes</h3>${mbars(Object.fromEntries(DEDU.map(([k,l])=>[l,T.d[k]||0])),'#ef5b5b')}</div></div><p class="mu">13th month pay is your basic pay earned in the year ÷ 12. Future scheduled days are projected as worked (you can turn this off in Payroll setup). Estimate only.</p>`;
+   h+=`<div class="banner card"><div><p class="mu">Estimated yearly income ${Y} (take-home, including 13th month)</p><div class="net">${money(T.net+th)}</div><p class="mu">Net pay ${money(T.net)} + 13th month ${money(th)}</p></div></div><div class="sgrid">${[['Gross pay for the year',T.gross],['Total deductions',T.ded],['Net pay (before 13th month)',T.net],['13th month pay (estimate)',th],['Average net per month',T.net/12],['Already earned up to today',T.so]].map(([l,v])=>`<div class="sc"><span>${l}</span><b>${money(v)}</b></div>`).join('')}</div><div class="pay2"><div class="card"><h3>Where the money comes from</h3>${mbars(Object.fromEntries(EARN.map(([k,l])=>[l,T.e[k]||0])),'#2fd08c')}</div><div class="card"><h3>Where it goes</h3>${mbars(Object.fromEntries(DEDU.map(([k,l])=>[l,T.d[k]||0])),'#ef5b5b')}</div></div><p class="mu">13th month pay is your basic pay earned in the year ÷ 12. Months without records are projected as if you attend every scheduled day (this can be turned off in Salary setup). Estimate only.</p>`;
   }
  }
- if(tab==='set')h+=payForm(c);
+ if(tab==='set'){
+  const n=(k,l,v,hint,x='')=>`<label>${l}<input name="${k}" type="number" min="0" step="any" value="${v}" ${x}><span class="hint">${hint}</span></label>`,
+   s=(k,l,o,v,hint)=>`<label>${l}<select name="${k}">${Object.entries(o).map(([a,b])=>`<option value="${a}" ${a==v?'selected':''}>${b}</option>`).join('')}</select><span class="hint">${hint}</span></label>`,dpm=D.p.dpm||22,F=Object.assign({},FREQ),H=(D.pay&&D.pay.hist)||[];
+  if(c.freq==='daily')F.daily='Every Day (old setting)';
+  const po=c.po,pr=(k,l,r)=>`<div class="prow"><b>${l}</b><label>Day of month<input name="${k}_d" type="number" min="0" max="31" step="1" value="${r.d}"></label><label>In the<select name="${k}_m"><option value="0" ${r.m?'':'selected'}>same month as the cut-off ends</option><option value="1" ${r.m?'selected':''}>following month</option></select></label></div>`;
+  const cr=([k,l,w])=>{const o=c.cmp[k];return`<div class="cr"><b>${l}</b><label>Amount (₱)<input name="${k}_amt" type="number" min="0" step="any" value="${o.amt||''}" placeholder="0"></label><label>Frequency<select name="${k}_freq">${opts2(CF,o.freq)}</select></label><label data-cf="${k}:day period" ${o.freq==='month'?'hidden':''}>Condition<select name="${k}_rule">${opts2(RULES,o.rule)}</select></label><label data-cf="${k}:month" ${o.freq==='month'?'':'hidden'}>Taken<select name="${k}_t">${opts2(TMS,o.t)}</select></label></div>`};
+  const P0=pAt(iso(new Date()));
+  h+=`<form id="paycfg"><p class="mu">Fill in what applies to you. Anything left at 0 is ignored. Late, undertime and overbreak are taken from your attendance records automatically.</p>
+  <fieldset class="fs"><legend>1 · Salary</legend><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${n('sal','Basic salary per month (₱)',D.p.sal||'','Your current monthly basic pay.')}${n('dpm','Paid days per month',dpm,'Daily rate = salary ÷ this number.')}${s('mode','Pay basis',{fixed:'Fixed monthly salary (absences deducted)',daily:'Paid per day worked'},c.mode,'Most monthly-paid employees use Fixed.')}</div>${chk('unrec','Count work days with no record as worked',c.unrec)}<p class="hint">Keep this on to see your full expected pay in advance. Turn it off to pay only the days you recorded.</p>${D.p.sal?`<p class="hint">Current rates: ${money(D.p.sal/dpm)} per day · ${money(D.p.sal/dpm/(D.s.req||8))} per hour.</p>`:''}</fieldset>
+  <fieldset class="fs"><legend>2 · Pay schedule</legend><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${s('freq','Payroll schedule',F,c.freq,'How often you are paid.')}</div>
+  <div data-fr="specific" ${c.freq==='specific'?'':'hidden'}><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">${n('c1','1st cut-off day',c.c1,'Example: 2, 1, 5 or 10.','min="1" max="31" step="1"')}${n('c2','2nd cut-off day',c.c2>=31&&c.freq!=='specific'?'':c.c2,'Example: 17, 15, 20 or 25. Must be after the 1st.','min="1" max="31" step="1"')}</div><p class="hint">Cut-offs after the end of a short month are moved to the last day (February, 30-day months, leap years). For 29, 30 or 31 prefer the “1st” or “month end” timing in section 3.</p></div>
+  <div data-fr="half specific" ${c.freq==='half'||c.freq==='specific'?'':'hidden'}><p class="hint">Payout dates are editable. 0 means the last day of the month. Philippine default: 1st–15th is paid on the last day of the month, 16th–end is paid on the 15th of the following month.</p>${pr('pa','1st cut-off paid on',po.a)}${pr('pb','2nd cut-off paid on',po.b)}</div>
+  <div data-fr="month quarter" ${c.freq==='month'||c.freq==='quarter'?'':'hidden'}>${pr('ps','Paid on',po.s)}</div>
+  <div data-fr="weekly" ${c.freq==='weekly'?'':'hidden'}>${n('wlag','Days after the week ends until payout',po.wlag,'0 to 14.','min="0" max="14" step="1"')}</div>
+  <p class="hint" id="schedtxt">Now: ${E(schedText(c))}</p></fieldset>
+  <fieldset class="fs"><legend>3 · Allowances, bonuses and contributions</legend><p class="hint">Each one has its own amount and frequency. Per day: paid for each qualifying day, so it can never be counted twice. Per cut-off: once in every cut-off. Per month: one amount for the whole month, split across cut-offs or taken once, so a monthly deduction is never doubled.</p><div class="crs">${CMPS.map(cr).join('')}</div></fieldset>
+  <fieldset class="fs"><legend>4 · Percent rates and other items</legend><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${n('nd','Night differential (%)',c.nd,'Extra pay for hours from 10 PM to 6 AM. Usual rate is 10%.')}${n('otr','Overtime rate (%)',c.otr,'Usual rate is 125%.')}${n('rdr','Rest day work rate (%)',c.rdr,'Usual rate is 130%.')}${n('holx','Regular holiday worked (%)',c.holx,'Extra pay on top of the daily rate. Usual extra is 100%.')}${n('tax','Withholding tax per cut-off (₱)',c.tax||'','Leave 0 if none.')}${n('other','Other deductions per cut-off (₱)',c.other||'','Loans, uniform and similar.')}</div></fieldset>
+  <fieldset class="fs"><legend>5 · Keep past pay unchanged</legend><label>Apply changes from (date)<input type="date" name="eff" value="${P0.full[0]}"><span class="hint">Pay before this date keeps the old schedule, amounts and salary, so earlier cut-offs do not change. Clear the date to apply the changes to every cut-off after your last saved version. Your attendance records are never touched.</span></label>${H.length?`<p class="hint">Earlier versions kept: ${[...H].sort((a,b)=>a.upto<b.upto?-1:1).map(x=>`until ${fd(x.upto)} (${FREQ[FLEG[x.cfg.freq]||x.cfg.freq]||'Every Day'})`).join(', ')}.</p>`:''}</fieldset>
+  <div class="row"><button class="pri">Save salary setup</button></div></form>`;
+ }
  return h;
 }
+const opts2=(o,v)=>Object.entries(o).map(([a,b])=>`<option value="${a}" ${a==v?'selected':''}>${b}</option>`).join('');
 
 /* ---------- company time spent ---------- */
 function dur(a,b){const A=day(a),B=day(b);B.setDate(B.getDate()+1);if(B<A)return null;let y=B.getFullYear()-A.getFullYear(),m=B.getMonth()-A.getMonth(),d=B.getDate()-A.getDate();if(d<0){m--;d+=new Date(B.getFullYear(),B.getMonth(),0).getDate()}if(m<0){y--;m+=12}return{y,m,d,days:Math.round((B-A)/864e5)}}
@@ -490,12 +844,12 @@ const tenure=c=>{const a=c.hired||c.start,b=c.active?iso(new Date()):c.end;retur
 
 function ask(title,text,yes='Confirm',no='Cancel'){return new Promise(done=>{const d=$('#ask');d.innerHTML=`<h2>${E(title)}</h2><p class="mu">${E(text)}</p><form method="dialog" class="row"><button value="no">${no}</button><button value="yes" class="pri">${yes}</button></form>`;d.returnValue='';d.onclose=()=>done(d.returnValue==='yes');d.showModal()})}
 const PAGES=GROUPS.flatMap(g=>g[1]);
-const NAV={Notes:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/>',Company:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>','13th Month':'<path d="M12 3v18M16 7h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8"/>',Dashboard:'<path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/>',Calendar:'<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>',Records:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',Schedule:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',Reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',Payroll:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/>','Import / Export':'<path d="M8 4v14l-4-4M16 20V6l4 4"/>',Settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','My Profile':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',Logout:'<path d="M10 4H4v16h6M16 8l4 4-4 4M20 12H9"/>'};
+const NAV={Notes:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',Company:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>','13th Month':'<path d="M12 3v18M16 7h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8"/>',Dashboard:'<path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/>',Calendar:'<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>',Records:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',Schedule:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',Reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',Payroll:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/>','Import / Export':'<path d="M8 4v14l-4-4M16 20V6l4 4"/>',Settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','My Profile':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',Logout:'<path d="M10 4H4v16h6M16 8l4 4-4 4M20 12H9"/>'};
 function go(p){
  if(p==='Logout')return void ask('Log out?','Your saved records stay in your account. You can sign in again anytime.','Log out','Stay').then(ok=>{if(ok){leave();fb.auth.signOut()}});
  document.body.classList.add('in');
  page=p;
- if(p!=='Notes')nUnl=false;drawNav(p);$('#howpop').hidden=true;
+ drawNav(p);$('#howpop').hidden=true;
  tick();
  let h=phead(p);const all=rows(),y=cur.getFullYear(),mo=cur.getMonth(),key=iso(cur).slice(0,7),title=cur.toLocaleString('en',{month:'long',year:'numeric'});
  if(p==='Dashboard'){
@@ -503,52 +857,79 @@ function go(p){
   const due=a.filter(v=>!REST.includes(v.st)),rate=due.length?Math.round(due.filter(v=>!UNPAID.includes(v.st)).length/due.length*100):0;
   let wdays=0;for(let i=1;i<=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();i++)if(D.s.days.includes(new Date(now.getFullYear(),now.getMonth(),i).getDay()))wdays++;const pct=wdays?Math.min(100,Math.round(a.length/wdays*100)):0;
   const week=[6,5,4,3,2,1,0].map(n=>{const d=new Date(now);d.setDate(d.getDate()-n);const k=iso(d),r=D.r[k],st=r&&status(k,r);return`<button data-d="${k}" style="--c:${ST[st]||'var(--line)'}"><small>${d.toLocaleString('en',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${st||'No record'}</small></button>`}).join('');
-  h=`<div class="banner card"><div><h2>Good ${now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'}, ${E((U.user_metadata?.first||U.user_metadata?.name||'there').split(' ')[0])}</h2><p class="mu">${today?`Today is marked ${today.st}, ${hr(today.x.w)} hours worked.`:'You have not recorded today yet.'}</p><div class="row"><button class="pri" data-d="${t}">${today?'Edit today':'Record today'}</button><button data-p="Calendar">Open calendar</button><button data-p="Reports">View reports</button><button data-p="Payroll">Payroll estimate</button></div></div><div class="gauge" style="--p:${rate}%"><b>${rate}%</b><small>attendance</small></div></div>${dashExtra(all,a,now)}<div class="duo"><div class="card"><h3>Month progress</h3><div class="meter"><i style="width:${pct}%"></i></div><p class="mu">${a.length} of ${wdays} scheduled days recorded</p></div></div><h3>Last 7 days</h3><div class="week">${week}</div><h3>This month</h3><div class="grid stats">${stats(a)}</div><h3>Recent records</h3>${a.slice(-5).reverse().map(card).join('')||'<div class="card mu">Nothing yet this month. Record today or import a CSV file.</div>'}`;
+  h=`<div class="banner card"><div><h2>Good ${now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'}, ${E((U.user_metadata?.first||U.user_metadata?.name||'there').split(' ')[0])}</h2><p class="mu">${today?`Today is marked ${today.st}, ${hr(today.x.w)} hours worked.`:'You have not recorded today yet.'}</p><div class="row"><button class="pri" data-d="${t}">${today?'Edit today':'Record today'}</button><button data-p="Calendar">Open calendar</button><button data-p="Reports">View reports</button><button data-p="Payroll">Payroll estimate</button></div></div><div class="gauge" style="--p:${rate}%"><b>${rate}%</b><small>attendance</small></div></div>${dashExtra(all,a,now)}<div class="duo"><div class="card"><h3>Month progress</h3><div class="meter"><i style="width:${pct}%"></i></div><p class="mu">${a.length} of ${wdays} scheduled days recorded</p></div></div><h3>Last 7 days</h3><div class="week">${week}</div><h3>This month</h3><div class="sgrid">${stats(a)}</div><h3>Recent records</h3>${a.slice(-5).reverse().map(card).join('')||'<div class="card mu">Nothing yet this month. Record today or import a CSV file.</div>'}`;
  }
- if(p==='Calendar'){
-  const off=(new Date(y,mo,1).getDay()-(D.p.mon?1:0)+7)%7,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];if(D.p.mon)wd.push(wd.shift());
-  h+=`<div class="row"><button data-nav="-12" aria-label="Previous year">«</button><button data-nav="-1" aria-label="Previous month">‹</button><strong>${title}</strong><button data-nav="1" aria-label="Next month">›</button><button data-nav="12" aria-label="Next year">»</button></div><div class="cal">${wd.map(d=>`<span>${d}</span>`).join('')}${'<span></span>'.repeat(off)}`;
-  for(let i=1;i<=new Date(y,mo+1,0).getDate();i++){const d=`${key}-${String(i).padStart(2,'0')}`,r=D.r[d],s=r&&status(d,r);h+=`<button data-d="${d}" class="${d===iso(new Date())?'today':''} ${D.cal[d]?'hasnote':''}" style="--c:${ST[s]||''};--n:${D.cal[d]?D.cal[d].c:'#fff'}">${i}<br>${s||''}${D.cal[d]?`<small class="cn">${E(D.cal[d].t)}</small>`:''}</button>`}
-  h+='</div><div class="legend">'+Object.keys(ST).map(k=>`<span><i style="background:${ST[k]}"></i>${LBL[k]||k}</span>`).join('')+'</div>';
-  const Y=+(filt.cy||y),td=new Date(),leap=Y%4===0&&Y%100!==0||Y%400===0,dy=leap?366:365,wk=Math.ceil((new Date(Y,0,1).getDay()+dy)/7),doy=td.getFullYear()===Y?Math.round((new Date(Y,td.getMonth(),td.getDate())-new Date(Y,0,1))/864e5)+1:0;
-  h+=upNotes();h+=`<h3>Year overview</h3><div class="row"><label>Year<select data-f="cy">${opts(Array.from({length:21},(_,i)=>String(td.getFullYear()-10+i)),String(Y))}</select></label></div><div class="grid"><div class="card"><b>${Y}</b>${Y===td.getFullYear()?'Current year':'Selected year'}</div><div class="card"><b>${dy}</b>Total days${leap?' (leap year)':''}</div><div class="card"><b>${wk}</b>Weeks, Sunday to Saturday</div><div class="card"><b>${doy||'—'}</b>${doy?'Today is day '+doy+', '+(dy-doy)+' days left':'Day of year (current year only)'}</div></div><div class="months">${Array.from({length:12},(_,m)=>{const n=new Date(Y,m+1,0).getDate(),f=new Date(Y,m,1).getDay();return`<button data-jm="${Y}-${m}" class="card ${Y===td.getFullYear()&&m===td.getMonth()?'now':''}"><strong>${new Date(Y,m,1).toLocaleString('en',{month:'long'})}</strong><span>${n} days</span><span>${Math.ceil((f+n)/7)} weeks</span></button>`}).join('')}</div>`;
- }
+ if(p==='Calendar')h+=calView(all);
  if(p==='Records'){
   let a=all.filter(v=>(!filt.y||v.d.startsWith(filt.y))&&(!filt.m||v.d.slice(5,7)===filt.m)&&(!filt.s||v.st===filt.s)&&(!filt.q||v.d===filt.q));if(!filt.asc)a.reverse();
   h+=`<div class="card toolbar"><label>Exact date<input type="date" data-f="q" value="${filt.q}"></label><label>Month<select data-f="m">${opts(Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')),filt.m,'All months')}</select></label><label>Year<select data-f="y">${opts([...new Set(all.map(v=>v.d.slice(0,4)))],filt.y,'All years')}</select></label><label>Status<select data-f="s">${opts(Object.keys(ST),filt.s,'All statuses')}</select></label><div class="row" style="margin:0"><button id="sort">${filt.asc?'Oldest':'Newest'} first</button><button data-clear="1">Clear filters</button></div><div class="grow"></div><button class="pri" data-d="${iso(new Date())}">+ Add record</button></div><p class="mu" style="margin:-4px 0 12px">${a.length} of ${all.length} records shown</p>${a.map(card).join('')||'<p class="mu">No matching records.</p>'}`;
  }
  if(p==='Schedule'){const s=D.s;h+=`<form id="sched"><fieldset class="fs"><legend>1 · Shift times</legend><p class="mu">Your normal check in, break and check out.</p><div class="grid">${TF.map((k,i)=>inp(k,TL[i],'time',s[k])).join('')}</div></fieldset><fieldset class="fs"><legend>2 · Rules</legend><div class="grid">${inp('req','Required hours per day','number',s.req)}${inp('grace','Grace period (minutes)','number',s.grace)}</div><div class="row">${chk('paid','Paid break',s.paid)}${chk('night','Overnight shifts',s.night)}</div><p class="hint">Grace period: minutes you can arrive late before it counts as late. Paid break: the break is counted as worked time.</p></fieldset><fieldset class="fs"><legend>3 · Working days</legend><p class="mu">Unchecked days are rest days.</p><div class="row">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((n,i)=>chk('d'+i,n,s.days.includes(i))).join('')}</div></fieldset><button class="pri">Save schedule</button><p class="mu">Saved records keep the schedule they were recorded with.</p></form>`}
  if(p==='Reports'){range=range||[key+'-01',iso(new Date(y,mo+1,0))];h+=reportsView(all)}
- if(p==='Company'){const co=[...(D.co||[])].sort((a,b)=>b.active-a.active||(b.hired||b.start||'').localeCompare(a.hired||a.start||'')),n=co.filter(c=>c.active).length,ds=co.map(tenure).filter(Boolean),tot=ds.reduce((s,o)=>s+o.days,0),best=ds.reduce((m,o)=>Math.max(m,o.days),0),curd=co.filter(c=>c.active).map(tenure).filter(Boolean).reduce((m,o)=>Math.max(m,o.days),0);h+=`<div class="grid sm"><div class="card"><b>${co.length}</b>Companies</div><div class="card" style="--c:#2fd08c"><b>${n}</b>Active</div><div class="card"><b>${co.length-n}</b>Inactive</div><div class="card"><b>${tot?ydm(tot):'—'}</b>Total time employed<small class="mu"><br>${tot.toLocaleString()} days (overlaps counted twice)</small></div><div class="card"><b>${best?ydm(best):'—'}</b>Longest stay</div><div class="card"><b>${curd?ydm(curd):'—'}</b>Current company so far</div></div>${timeline(co)}<div class="row"><button class="pri" data-co="new">+ Add company</button></div>${co.map(coCard).join('')||'<div class="card mu">No company yet. Add where you work now or where you have worked.</div>'}`}
+ if(p==='Company')h+=coView();
  if(p==='Notes')h+=notesView();
  if(p==='Import / Export')h+=`<div class="pay2"><div class="card"><h3>1 · Export to CSV</h3><p class="mu">Download your records as a spreadsheet file.</p><div class="row"><button data-x="">All records</button><button data-x="${key}">${title}</button><button data-x="${y}">Year ${y}</button></div></div><div class="card"><h3>2 · Backup and restore</h3><p class="mu">A JSON backup keeps everything. Restore it later or on another device.</p><div class="row"><button id="backup">Download JSON backup</button></div><label>Restore a JSON backup<input type="file" id="json" accept=".json"></label></div></div><div class="card"><h3>3 · Import from CSV</h3><p class="mu">Bring in old records. In Google Sheets use File › Download › CSV. Then match the columns and preview before importing.</p><label>Choose CSV file<input type="file" id="csv" accept=".csv"></label><div id="prev"></div></div><p class="mu">Google Sheets is not connected. Transfer records by CSV.</p>`;
  if(p==='Payroll')h+=payView(all);
  if(p==='13th Month'){
-  const yy=filt.t||String(new Date().getFullYear()),a=all.filter(v=>v.d.startsWith(yy)),sal=D.p.sal||pcfg().rate*(D.p.dpm||22),daily=sal/(D.p.dpm||22),mr=daily/(D.s.req*60),M=k=>a.reduce((n,v)=>n+(v.x[k]||0),0),paid=a.filter(v=>!REST.includes(v.st)&&!UNPAID.includes(v.st)).length,unpaid=a.filter(v=>UNPAID.includes(v.st)).length,mins=M('late')+M('early')+M('over'),ded=unpaid*daily+mins*mr,$$=n=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const yy=filt.t||String(new Date().getFullYear()),a=all.filter(v=>v.d.startsWith(yy)),sal=D.p.sal||0,daily=sal/(D.p.dpm||22),mr=daily/(D.s.req*60),M=k=>a.reduce((n,v)=>n+(v.x[k]||0),0),paid=a.filter(v=>!REST.includes(v.st)&&!UNPAID.includes(v.st)).length,unpaid=a.filter(v=>UNPAID.includes(v.st)).length,mins=M('late')+M('early')+M('over'),ded=unpaid*daily+mins*mr,$$=n=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
   h+=`<div class="row"><label>Year<select data-f="t">${opts([...new Set([...all.map(v=>v.d.slice(0,4)),yy])].sort(),yy)}</select></label></div>`+(sal?`<div class="banner card"><div><p class="mu">Estimated 13th month pay for ${yy} (from saved records)</p><h2>${$$(Math.max(0,paid*daily-mins*mr)/12)}</h2><p class="mu">If you keep full attendance for the rest of the year: ${$$(Math.max(0,(sal*12-ded)/12))}</p></div></div><div class="grid"><div class="card"><b>${paid}</b>Paid days (including PAID OFF and LEAVE w/Pay)</div><div class="card" style="--c:#ef5b5b"><b>${unpaid}</b>Unpaid days (ABSENT, NWNP)</div><div class="card"><b>${M('late')}</b>Late minutes</div><div class="card"><b>${M('early')}</b>Undertime minutes</div><div class="card"><b>${M('over')}</b>Overbreak minutes</div><div class="card" style="--c:#ef5b5b"><b>${$$(ded)}</b>Total deductions</div></div><p class="mu">Basic salary ${$$(sal)} per month, ${D.p.dpm||22} paid days per month. Overtime and RDOT pay are not part of basic salary, so they are not included. This is an estimate only. Your employer’s payroll sets the actual amount.</p>`:`<div class="card"><h3>Set your monthly basic salary first</h3><p class="mu">The estimate needs your basic salary and paid days per month.</p><button class="pri" data-p="Settings">Open Settings</button></div>`);
  }
- if(p==='Settings')h+=`<form id="prefs"><div class="card"><h3>Time and date</h3><p class="mu">How times and dates appear everywhere in the app.</p><div class="row">${chk('h24','24-hour time',D.p.h24)}${chk('dmy','Day/month/year dates',D.p.dmy)}${chk('mon','Week starts on Monday',D.p.mon)}</div></div><br><div class="card"><h3>Attendance defaults</h3><p class="mu">Status used when a working day has no times.</p><label>Default status<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label></div><br><div class="card"><h3>Pay settings</h3><p class="mu">Salary, cut-off, allowances and deductions now live in the Payroll page.</p><button type="button" class="pri" data-p="Payroll" data-fb="pt:set">Open Payroll › Salary setup</button></div>${myRank()>=ADMIN?`<br><div class="card"><h3>Account management</h3><p class="mu">See registered and online accounts, change account types, ban or delete accounts.</p><button type="button" class="pri" id="openadm">Open panel</button></div>`:''}<br><div class="row"><button class="pri">Save settings</button><button type="button" data-reset="1">Reset to default</button></div></form>`;
- if(p==='My Profile')h+=profileView(all);
+ if(p==='Settings')h+=`<form id="prefs"><div class="card"><h3>Time and date</h3><p class="mu">How times and dates appear everywhere in the app.</p><div class="row">${chk('h24','24-hour time',D.p.h24)}${chk('dmy','Day/month/year dates',D.p.dmy)}${chk('mon','Week starts on Monday',D.p.mon)}</div></div><br><div class="card"><h3>Attendance defaults</h3><p class="mu">Status used when a working day has no times.</p><label>Default status<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label></div><br><div class="card"><h3>Pay settings</h3><p class="mu">Salary, cut-off, allowances and deductions now live in the Payroll page.</p><button type="button" class="pri" data-p="Payroll" data-fb="pt:set">Open Payroll › Salary setup</button></div>${myRank()>=ADMIN?`<br><div class="card"><h3>Account management</h3><p class="mu">See registered and online accounts, change account types, ban or delete accounts.</p><button type="button" class="pri" id="openadm">Open panel</button></div>`:''}<br><div class="row"><button class="pri">Save settings</button><button type="button" data-reset="1">Reset to default</button></div></form>`+secCard();
+ if(p==='My Profile')h+=profView(all);
  $('#view').innerHTML=h;const vw=$('#view');vw.style.animation='none';vw.offsetWidth;vw.style.animation='';
 }
 function tick(){if(U){const q=$('#qptext');if(q){const i=qpInfo();q.textContent=qpText(i.r,i.nx)}}if(U)$('#hello').innerHTML=`Welcome, <strong>${E(U.user_metadata?.name||U.email)}</strong><br><span class="mu">${new Date().toLocaleString('en',{dateStyle:'full',timeStyle:'medium',hour12:!D.p.h24})}</span>`}
 setInterval(tick,1000);
 
 /* ---------- day editor ---------- */
+const hm=m=>m==null?'—':`${Math.floor(m/60)}h ${String(Math.round(m%60)).padStart(2,'0')}m`;
+const t2m=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+/* Night Shift = checked in from 5 PM up to 3:59 AM, Morning Shift = checked in from 4 AM up to 4:59 PM. Uses the scheduled check in until you clock in. */
+const shiftOf=t=>{if(!t)return'';const h=mn(t)/60;return h>=17||h<4?'Night Shift':'Morning Shift'};
+/* The scheduled break follows the break you really took: each actual break out is rounded to the nearest hour
+   (12:42 AM becomes 1:00 AM, 4:27 AM becomes 4:00 AM) and the scheduled break in is one allowed break length later. */
+function snapBreak(r){if(r.bo&&r.bi){const len=(D.s.bo&&D.s.bi&&span(D.s.bo,D.s.bi))||60,a=t2m(Math.round(mn(r.bo)/60)*60);r.sch={...(r.sch||D.s),bo:a,bi:t2m(mn(a)+len)}}return r}
+function dayReport(d,r){
+ const st=status(d,r),x=calc({...r,st}),s=r.sch||D.s,col=ST[st]||'#8b9490',night=x.shift==='Night Shift';
+ const brLen=s.bo&&s.bi?span(s.bo,s.bi):0,schSp=s.i&&s.o?span(s.i,s.o):null,need=s.req*60+(s.paid?0:brLen),both=r.bo&&r.bi;
+ const row=(ic,l,v,sub,c)=>`<div class="rp" ${c?`style="--c:${c}"`:''}><span class="ri">${ico(ic,18)}</span><div><small>${l}</small><b>${v}</b><em>${sub||'&nbsp;'}</em></div></div>`;
+ const chips=[];
+ if(x.tot!=null&&!x.err){
+  if(!x.late&&!x.early&&!(x.over>0)&&!NOWORK.includes(st))chips.push(['On time','#2fd08c']);
+  if(x.late)chips.push(['Late '+hm(x.late),ST.LATE]);if(x.early)chips.push(['Left early '+hm(x.early),ST.UNDERTIME]);if(x.over>0)chips.push(['Overbreak '+hm(x.over),ST.OVERBREAK]);
+  if(x.ot)chips.push(['Overtime '+hm(x.ot),ST.OVERTIME]);if(x.raw!=null&&!NOWORK.includes(st)&&x.raw<s.req*60)chips.push(['Short '+hm(s.req*60-x.raw),'#ef5b5b']);
+ }
+ const notes=[];
+ if(schSp!=null){const ok=schSp===need;notes.push(`<li class="${ok?'ok':'bad'}">${ico(ok?'check':'alert',15)}<span>Scheduled ${ft(s.i)} to ${ft(s.o)} = ${hm(schSp)}. Needed: ${s.req}h work${brLen&&!s.paid?` + ${hm(brLen)} break`:''} = ${hm(need)}. ${ok?'Matches.':'Does not match, so late or undertime may look off. Check the scheduled times.'}</span></li>`)}
+ if(both){const q=snapBreak({bo:r.bo,bi:r.bi,sch:{}}).sch;notes.push(`<li>${ico('coffee',15)}<span>Scheduled break will be saved as ${ft(q.bo)} to ${ft(q.bi)}, based on your actual break ${ft(r.bo)} to ${ft(r.bi)}.</span></li>`)}
+ if(x.extra)notes.push(`<li>${ico('info',15)}<span>${hm(x.extra)} beyond ${s.req}h is not counted. Set the status to OVERTIME to count it.</span></li>`);
+ return`<div class="rep"><div class="rep-h"><span class="tag" style="--c:${col}">${st}</span>${chips.map(([t,c])=>`<span class="chip" style="--c:${c}">${t}</span>`).join('')}</div>${x.err?`<p class="rp-err">${ico('alert',16)} ${E(x.err)}</p>`:''}
+ <div class="rp-grid">${row(night?'moon':'sun','Assigned shift',x.shift||'—',r.i?`Based on check in ${ft(r.i)}`:`From scheduled check in ${ft(s.i)}`,night?'#7c8cff':'#ffbd59')}${row('hourglass','Actual time spent',x.tot!=null?hm(x.tot):'—',r.i&&r.o?`${ft(r.i)} to ${ft(r.o)}`:'Enter check in and check out')}${row('coffee','Total break time',both?hm(x.br):'No break logged',both?`${ft(r.bo)} to ${ft(r.bi)} · allowed ${hm(brLen)}`:`Allowed ${hm(brLen)}`)}${row('briefcase','Total working hours',x.raw!=null?hm(x.raw):'—',x.raw!=null?`${hr(x.raw)} h · time spent minus break`:'Time spent minus break')}</div>
+ ${notes.length?`<ul class="rp-notes">${notes.join('')}</ul>`:''}</div>`;
+}
+function edit(d){
+ const old=D.r[d],r=old||{sch:{...D.s},st:''},s=r.sch||D.s;
+ $('#dlg').innerHTML=`<form id="day" data-d="${d}"><div class="mh"><div><h2>${old?'Edit record':'New record'}</h2><p class="mu" id="dwk">${day(d).toLocaleString('en',{weekday:'long'})}</p></div><button type="button" class="ibtn" id="close" aria-label="Close" title="Close">${ico('x')}</button></div>
+ <div class="two"><label>Date<input type="date" name="date" value="${d}" required></label><label>Status<select name="st">${sopts(r.st)}</select></label></div>
+ <section class="msec"><h4>${ico('clock',16)} Actual time</h4><div class="t4">${TF.map((k,i)=>inp(k,TL[i],'time',r[k]||'')).join('')}</div></section>
+ <section class="msec"><h4>${ico('calendar',16)} Scheduled time</h4><div class="t4">${TF.map((k,i)=>inp('s'+k,TL[i],'time',s[k])).join('')}</div><p class="hint">The scheduled break is updated from your actual break when you save.</p></section>
+ <label>Note<textarea name="note" rows="2">${E(r.note)}</textarea></label>
+ <div id="calc"></div>
+ <div class="row mf"><button class="pri">${ico('save',16)} Save record</button><button type="reset">Undo changes</button><button type="button" id="clear">Reset to default</button></div></form>`;
+ $('#dlg').showModal();preview();
+}
 function read(){const v=Object.fromEntries(new FormData($('#day'))),old=D.r[$('#day').dataset.d],r={st:v.st,note:v.note,sch:{...(old?.sch||D.s)}};TF.forEach(k=>{r[k]=v[k];r.sch[k]=v['s'+k]});return[v.date,r]}
-$('#dlg').oninput=preview;
+function preview(){const[d,r]=read();if(!d)return;const w=$('#dwk');if(w)w.textContent=day(d).toLocaleString('en',{weekday:'long'});$('#calc').innerHTML=dayReport(d,r)}
+$('#dlg').oninput=e=>{const n=e.target.name,f=$('#day');if(f&&(n==='bo'||n==='bi')&&f.bo.value&&f.bi.value){const q=snapBreak({bo:f.bo.value,bi:f.bi.value,sch:{}}).sch;f.sbo.value=q.bo;f.sbi.value=q.bi}preview()};
 $('#dlg').onreset=()=>setTimeout(preview);
-$('#dlg').onclick=e=>{if(e.target.id==='close')$('#dlg').close();if(e.target.id==='clear'){const f=$('#day');TF.forEach(k=>{f[k].value='';f['s'+k].value=D.s[k]});f.st.value='';f.note.value='';f.elements.cnote.value='';preview()}};
-$('#dlg').onsubmit=async e=>{
- e.preventDefault();const[d,r]=read(),f=$('#day'),from=f.dataset.d,x=calc(r),cn=f.elements.cnote.value.trim();
+$('#dlg').onclick=e=>{if(e.target.closest('#close'))$('#dlg').close();if(e.target.id==='clear'){const f=$('#day');TF.forEach(k=>{f[k].value='';f['s'+k].value=D.s[k]});f.st.value='';f.note.value='';preview()}};
+$('#dlg').onsubmit=guard(async e=>{
+ e.preventDefault();const[d,r]=read(),from=$('#day').dataset.d;snapBreak(r);const x=calc(r);
  if(!d)return toast('Choose a date.');if(x.err)return toast(x.err);
  if(d!==from&&D.r[d]&&!await ask('Replace record?','A record already exists for '+fd(d)+'.','Replace'))return;
- snapBreak(r);const empty=!TF.some(k=>r[k])&&!r.st&&!r.note;D.cal=D.cal||{};
- if(d!==from){delete D.r[from];delete D.cal[from]}
- if(empty)delete D.r[d];else D.r[d]=r;
- if(cn)D.cal[d]={t:cn.slice(0,60),c:f.elements.ccol.value};else delete D.cal[d];
- if(await save()){$('#dlg').close();go(page);toast('Saved')}
-};
+ if(d!==from)delete D.r[from];D.r[d]=r;
+ if(await save()){$('#dlg').close();go(page);toast('Record saved')}
+});
 
 /* ---------- import / export ---------- */
 const HEAD=['DATE','CHECK IN','BREAK OUT','BREAK IN','CHECK OUT','STATUS','TOTAL HRS.','YEAR','MONTH',"DAY'S COUNT",'TOTAL HOURS','NOTE','TIME SPENT'];
@@ -569,7 +950,7 @@ function checkImport(){
   const g=i=>l[col[i]]||'',d=pDate(g(0),dmy),t=[1,2,3,4].map(i=>pTime(g(i))),raw=g(5).toUpperCase().replace(/\(.*\)/,'').replace(/\s+/g,' ').trim(),AL={LEAVE:'LEAVE W/PAY','LEAVE W/ PAY':'LEAVE W/PAY','LEAVE WITH PAY':'LEAVE W/PAY','ON LEAVE':'LEAVE W/PAY','HALF DAY':'UNDERTIME'},st=ST[AL[raw]||raw]?(AL[raw]||raw):'';
   if(!d||t.includes(null))return bad.push(n+sheet.start);
   const r={i:t[0],bo:t[1],bi:t[2],o:t[3],st,note:[g(11),raw&&!st?'['+raw+']':''].filter(Boolean).join(' '),sch:{...D.s}};
-  if(calc(r).err)return bad.push(n+sheet.start);
+  snapBreak(r);if(calc(r).err)return bad.push(n+sheet.start);
   if(good[d])rep++;else if(D.r[d])dup++;good[d]=r;
  });
  pending=good;
@@ -582,12 +963,18 @@ $('#app').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;if(b.classList.contains('burger'))return void $('#app').classList.toggle('mini');const x=b.dataset;
  if(x.g){const gl=b.nextElementSibling;NAVC[x.g]=!NAVC[x.g];gl.classList.toggle('shut',NAVC[x.g]);b.setAttribute('aria-expanded',!NAVC[x.g]);pref('at:navc',JSON.stringify(NAVC));return}
  if(x.how){howPop(b,x.how);return}
+ if(x.nt)return noteAct(x.nt,x.id);
+ if(x.sec)return secAct(x.sec);
+ if(x.imgpick){$('#f'+x.imgpick).click();return}
+ if(x.imgdel)return imgRemove(x.imgdel);
+ if(x.cosel){filt.co=x.cosel;return go(page)}
+ if(x.today){cur=new Date();filt.sd=iso(new Date());return go(page)}
+ if(x.sd){filt.sd=x.sd;return go(page)}
+ if(x.copy){navigator.clipboard?.writeText(x.copy).then(()=>toast('Copied'),()=>toast('Could not copy'));return}
+ if(x.pw){if(fb)fb.auth.sendPasswordResetEmail(U.email).then(()=>toast('Password reset email sent'),e=>toast(e.message));return}
  if(x.qp){quickPunch(x.qp);return}
- if(x.nact){noteAct(x);return}
- if(x.copy){navigator.clipboard?.writeText(x.copy);toast('Copied');return}
- if(x.pwr){fb.auth.sendPasswordResetEmail(U.email).then(()=>toast('Reset email sent'),e=>toast(e.message));return}
  if(x.closehow){$('#howpop').hidden=true;return}
- if(b.id==='openadm')return openAdmin();if(x.co)return coForm(x.co==='new'?'':x.co);if(x.codel){if(await ask('Delete company?','This removes it from your company list.','Delete')){D.co=D.co.filter(c=>c.id!==x.codel);if(await save())go(page)}return}if(x.jm){const[a,c]=x.jm.split('-');cur=new Date(+a,+c,1);filt.cy='';return go(page)}
+ if(b.id==='openadm')return openAdmin();if(x.co)return coForm(x.co==='new'?'':x.co);if(x.codel){if(await ask('Delete company?','This removes it from your company list.','Delete')){D.co=D.co.filter(c=>c.id!==x.codel);if(await save())go(page)}return}if(x.jm){const[a,c]=x.jm.split('-');cur=new Date(+a,+c,1);filt.cy='';filt.sd='';scrollTo({top:0,behavior:'smooth'});return go(page)}
  if(x.reset&&await ask('Reset settings?','Preferences return to default. Your records, schedule and salary setup are not changed.','Reset')){D.p={...fresh().p,sal:D.p.sal,dpm:D.p.dpm};if(await save())go(page)}
  if(x.p)go(x.p);
  if(x.d)edit(x.d);
@@ -596,7 +983,7 @@ $('#app').onclick=async e=>{
  if(x.r){range=presets()[x.r];go(page)}
  if(x.fb){const[k,...r]=x.fb.split(':');filt[k]=r.join(':');if(!x.p)go(page)}
  if(x.clear){filt={...filt,m:'',y:'',s:'',q:''};go(page)}
- if(x.pn!==undefined){const c=pcfg(),[s0,e0]=period(c.freq,filt.pp||iso(new Date()));filt.pp=x.pn==='0'?iso(new Date()):+x.pn>0?addDays(e0,1):addDays(s0,-1);go(page)}
+ if(x.pn!==undefined){const P=pAt(filt.pp||iso(new Date()));filt.pp=x.pn==='0'?iso(new Date()):+x.pn>0?addDays(P.to,1):addDays(P.from,-1);go(page)}
  if(x.pa){filt.pp=x.pa;filt.pt='cut';go(page)}
  if(b.id==='sort'){filt.asc=!filt.asc;go(page)}
  if(x.x!==undefined)exportCSV(rows().filter(v=>v.d.startsWith(x.x)));
@@ -608,6 +995,9 @@ $('#app').onclick=async e=>{
 };
 $('#app').onchange=async e=>{
  const t=e.target,x=t.dataset;
+ if(x.img)return imgPick(t);
+ if(x.cmy){const nv=t.closest('.calnav');cur=new Date(+nv.querySelector('[data-cmy=y]').value,+nv.querySelector('[data-cmy=m]').value,1);return go(page)}
+ if(t.closest('#paycfg')&&(t.name==='freq'||/_freq$/.test(t.name)))payShow();
  if(x.hd!==undefined){D.pay=D.pay||{};D.pay.hd={...(D.pay.hd||{}),[x.hd]:Math.max(0,Math.floor(+t.value||0))};if(await save())go(page);return}
  if(x.f){filt[x.f]=t.value;go(page)}
  if(x.g){if(!t.value)return;range[x.g]=t.value;if(range[0]>range[1])range[+x.g?0:1]=t.value;go(page)}
@@ -620,21 +1010,22 @@ $('#app').onchange=async e=>{
   await merge(ok);
  }catch{toast('That is not a valid backup file.')}
 };
-$('#app').onsubmit=async e=>{
+$('#app').onsubmit=guard(async e=>{
  e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
+ if(f.id==='secf')return savePin(f);
  if(f.id==='sched'){if(!(v.req>0&&v.req<=18)||!(v.grace>=0))return toast('Check required hours and grace period.');D.s={...Object.fromEntries(TF.map(k=>[k,v[k]])),req:+v.req,grace:+v.grace,paid:!!v.paid,night:!!v.night,days:[0,1,2,3,4,5,6].filter(i=>v['d'+i])}}
- if(f.id==='paycfg'){const o={freq:FREQ[v.freq]?v.freq:'semi',rate:Math.max(0,+v.rate||0),proj:!!v.proj};for(const k of PK)o[k]={on:!!v[k+'_on'],amt:v[k+'_amt']===''||v[k+'_amt']==null?'':Math.max(0,+v[k+'_amt']||0)};D.pay2=o;D.p.sal=o.rate*(D.p.dpm||22);filt.pt='cut';filt.pp=null}
+ if(f.id==='paycfg'){const m=savePay(v);if(m)return toast(m)}
  if(f.id==='prefs')D.p={...D.p,def:v.def,h24:!!v.h24,dmy:!!v.dmy,mon:!!v.mon};
- if(f.id==='prof'){let m;try{m=meta(v)}catch(x){return toast(x.message)}if(fb){try{await fb.doc(U.id).set({profile:m},{mergeFields:['profile']});await fb.prof(U.id).set(pub(m),{merge:true});await pubBday(m,U.id);U.user_metadata=m}catch(x){return toast(x.message)}}}
+ if(f.id==='prof'){let m;try{m=meta(v)}catch(x){return toast(x.message)}if(fb)try{await Promise.all([fb.doc(U.id).set({profile:m},{mergeFields:['profile']}),fb.prof(U.id).set(pub(m),{merge:true}),pubBday(m,U.id)])}catch(x){return toast(x.message)}U.user_metadata=m}
  if(await save()){go(page);toast('Saved')}
-};
+});
 
 /* ---------- theme, footer, cookies ---------- */
 const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
 const NAVC=JSON.parse(pref('at:navc')||'{}');
 function drawNav(p){
  const who=U.user_metadata?.name||U.email,cg=GROUPS.find(g=>g[1].includes(p));if(cg)delete NAVC[cg[0]];
- $('#nav').innerHTML=`<div class="logo"><b>${icon(NAV.Schedule)}</b><span>Attendance Tracker</span><button class="burger" aria-label="Collapse menu">${icon('<path d="M4 6h16M4 12h16M4 18h16"/>')}</button></div>`+GROUPS.map(([g,l])=>`<button class="grp" data-g="${g}" aria-expanded="${!NAVC[g]}"><span>${g}</span><em>${l.length}</em><i>›</i></button><div class="gl ${NAVC[g]?'shut':''}"><div>${l.map(n=>`<button data-p="${n}" title="${n}" class="${n===p?'on':''}">${icon(NAV[n])}<span>${n}</span></button>`).join('')}</div></div>`).join('')+`<div class="me"><b>${E(who[0].toUpperCase())}</b><span>${E(who)}<br>${badge(U.role||'Member')}</span></div>`}
+ $('#nav').innerHTML=`<div class="logo"><b>${icon(NAV.Schedule)}</b><span>Attendance Tracker</span><button class="burger" aria-label="Collapse menu">${icon('<path d="M4 6h16M4 12h16M4 18h16"/>')}</button></div>`+GROUPS.map(([g,l])=>`<button class="grp" data-g="${g}" aria-expanded="${!NAVC[g]}"><span>${g}</span><em>${l.length}</em><i>›</i></button><div class="gl ${NAVC[g]?'shut':''}"><div>${l.map(n=>`<button data-p="${n}" title="${n}" class="${n===p?'on':''}">${icon(NAV[n])}<span>${n}</span></button>`).join('')}</div></div>`).join('')+`<div class="me">${okImg(U.media?.av)?`<img src="${E(okImg(U.media.av))}" alt="">`:`<b>${E(who[0].toUpperCase())}</b>`}<span>${E(who)}<br>${badge(U.role||'Member')}</span></div>`}
 function howPop(btn,p){const d=DESC[p],pop=$('#howpop');pop.innerHTML=`<strong>${p}</strong><p class="mu" style="margin:6px 0">${d[0]}</p><ol>${d[1].map(x=>`<li>${x}</li>`).join('')}</ol><button class="pri" data-closehow="1">Got it</button>`;pop.hidden=false;const r=btn.getBoundingClientRect();pop.style.left=Math.max(12,Math.min(r.left,innerWidth-pop.offsetWidth-12))+'px';pop.style.top=Math.max(12,Math.min(r.bottom+10,innerHeight-pop.offsetHeight-12))+'px'}
 document.addEventListener('click',e=>{if(e.target.closest('[data-closehow]')||!e.target.closest('#howpop,.qm'))$('#howpop').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#howpop').hidden=true});
@@ -671,7 +1062,7 @@ howto:{t:'How to use',sub:'A quick tour. Use the buttons to open each page.',s:[
 ['payroll','7. Payroll',['Open Salary setup and enter your basic salary, how often you are paid, allowances and deductions.','This cut-off shows your estimated payslip. Monthly summary and Yearly estimate add it all up.'],'Payroll'],
 ['pay','8. 13th month pay',['Enter your monthly basic salary under Payroll › Salary setup.','PAID OFF and LEAVE w/Pay count as paid days. ABSENT and NWNP do not.','Late, undertime and overbreak minutes are deducted.'],'13th Month'],
 ['backup','9. Back up and import',['Download a JSON backup often.','Import old records from a CSV and match the columns first.'],'Import / Export']]},
-history:{t:'Version history',sub:'What changed in each release.',s:[['v002','v0.0.2',['Menu grouped into Daily use, Reports & pay, Setup, Data and Account, with a short guide on every page.','Reports rebuilt: Summary, Problem dates (absent, late, overbreak, undertime and more), Charts and Daily log.','New Payroll page: estimated pay per cut-off, monthly summary and yearly estimate.','Company now has an end date and shows time spent in each company.']],['v001','v0.0.1',['Sign in with email or Google.','Calendar, daily time records, schedules and records list.','Reports, 13th month estimate, CSV and JSON tools.','Dark and light themes.']]]}};
+history:{t:'Version history',sub:'What changed in each release.',s:[['v010','v0.1.0',['New Notes page with pin, lock, open and delete, and a PIN you create in Settings (stored only as a salted hash).','Day report in the calendar: shift, time spent, break and working hours. The scheduled break now follows your actual break, rounded to the hour.','Payroll schedules: every week, quarter, half month, month or specific cut-off dates, with editable payout dates. Each allowance and contribution has its own amount and frequency.','New My Profile with profile picture and cover image, new Calendar and Company layouts, consistent icons.','Faster sign-in and saving: fewer database requests, changes saved field by field, no double submits.']],['v002','v0.0.2',['Menu grouped into Daily use, Reports & pay, Setup, Data and Account, with a short guide on every page.','Reports rebuilt: Summary, Problem dates (absent, late, overbreak, undertime and more), Charts and Daily log.','New Payroll page: estimated pay per cut-off, monthly summary and yearly estimate.','Company now has an end date and shows time spent in each company.']],['v001','v0.0.1',['Sign in with email or Google.','Calendar, daily time records, schedules and records list.','Reports, 13th month estimate, CSV and JSON tools.','Dark and light themes.']]]}};
 function showPage(k){const doc=k==='cookies'?'privacy':k,d=DOCS[doc];$('#page').innerHTML=`<div class="doc"><div class="tabs"><button id="back">← Back</button>${Object.entries(DOCS).map(([i,v])=>`<button data-info="${i}" class="${i===doc?'on':''}">${v.t}</button>`).join('')}</div><h1>${d.t}</h1><p class="mu">${d.sub}</p><div class="docgrid"><aside class="toc card"><small>ON THIS PAGE</small>${d.s.map(([i,t])=>`<a data-go="L${i}">${t}</a>`).join('')}</aside><div>${d.s.map(([i,t,b,go])=>`<section class="card" id="L${i}"><h3>${t}</h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>${go?`<button data-open="${go}">Open ${go}</button>`:''}</section>`).join('')}</div></div></div>`;$('#page').hidden=false;$('#page').scrollTop=0;if(k==='cookies')$('#Lcookies').scrollIntoView()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-info]'),g=e.target.closest('[data-go]'),o=e.target.closest('[data-open]');if(t)showPage(t.dataset.info);if(e.target.id==='back')$('#page').hidden=true;if(g)$('#'+g.dataset.go).scrollIntoView({behavior:'smooth'});if(o){if(!U)return toast('Log in first to open this page.');$('#page').hidden=true;go(o.dataset.open)}});
 
@@ -694,10 +1085,10 @@ $('#adm').onclick=async e=>{const b=e.target.closest('button');if(!b)return;cons
 $('#adm').onchange=async e=>{const id=e.target.dataset.role;if(!id)return;const p=PEOPLE.find(x=>x.id===id),r=e.target.value;if(await ask(RANKS[r]>(RANKS[p.role]||1)?'Promote account?':'Demote account?',`${p.name} will become ${r}.`,'Confirm'))try{await fb.prof(id).update({role:r});p.role=r;toast('Account type updated')}catch(x){toast(x.message)}drawAdmin()};
 $('#adm').oninput=e=>{if(e.target.id==='q')document.querySelectorAll('#plist .person').forEach(r=>r.hidden=!r.dataset.s.includes(e.target.value.toLowerCase()))};
 $('#sub').oninput=e=>{if(e.target.id==='co-act'){const en=$('#co-end');en.disabled=e.target.value==='1';if(en.disabled)en.value=''}if(e.target.id&&e.target.id.startsWith('co-'))coPreview();if(e.target.name==='bt')$('#bdw').hidden=e.target.value!=='temp';if(e.target.id==='bwhy')$('#bcnt').textContent=e.target.value.length};
-$('#sub').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ns)return noteSub(b.dataset.ns);if(b.dataset.x)$('#sub').close();if(b.id==='cosave')return saveCo(b.dataset.id);if(b.id==='doban'){const p=PEOPLE.find(x=>x.id===b.dataset.id),t=$('#sub input[name=bt]:checked').value,u=$('#bd').value,why=$('#bwhy').value.trim();if(t==='temp'&&!u)return toast('Choose the date the ban ends.');if(why.length<5)return toast('Enter the reason for the ban.');$('#sub').close();setBan(p,{perm:t==='perm',...(t==='temp'?{until:u}:{}),reason:why,at:iso(new Date())})}};
+$('#sub').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)$('#sub').close();if(b.id==='cosave')return saveCo(b.dataset.id);if(b.id==='doban'){const p=PEOPLE.find(x=>x.id===b.dataset.id),t=$('#sub input[name=bt]:checked').value,u=$('#bd').value,why=$('#bwhy').value.trim();if(t==='temp'&&!u)return toast('Choose the date the ban ends.');if(why.length<5)return toast('Enter the reason for the ban.');$('#sub').close();setBan(p,{perm:t==='perm',...(t==='temp'?{until:u}:{}),reason:why,at:iso(new Date())})}};
 
 /* ---------- announcement ticker ---------- */
-function ticker(){const dot='<i class="dot">●</i>';let it=`Welcome to <b>Attendance</b>! Your daily attendance, made simple and convenient. ❤️ Proudly created with love by <b>Accxs Creations</b>.${dot}`;for(const n of bdList())it+=`🎂 Birthday Alert! Let’s all greet <b>${E(n)}</b> a very Happy Birthday! 🎉🥳${dot}`;$('#tk').innerHTML=$('#tk2').innerHTML=it.repeat(3);$('#ticker .track').style.setProperty('--d',Math.max(20,Math.round($('#tk').offsetWidth/70))+'s')}
+function ticker(){const dot='<i class="dot">●</i>';let it=`Welcome to <b>Attendance</b>! Your daily attendance, made simple and convenient. <span class="ticker-ic">${ico('heart',14)}</span> Proudly created with love by <b>Accxs Creations</b>.${dot}`;for(const n of bdList())it+=`<span class="ticker-ic">${ico('cake',14)}</span> Birthday Alert! Let’s all greet <b>${E(n)}</b> a very Happy Birthday!${dot}`;$('#tk').innerHTML=$('#tk2').innerHTML=it.repeat(3);$('#ticker .track').style.setProperty('--d',Math.max(20,Math.round($('#tk').offsetWidth/70))+'s')}
 document.fonts?.ready.then(ticker);
 
 /* ---------- companies ---------- */
@@ -711,17 +1102,209 @@ async function saveCo(id){const v=i=>$('#co-'+i).value.trim(),name=v('name');if(
  const c={id:id||crypto.randomUUID().slice(0,8),name,ind:v('ind'),addr:v('addr'),type:v('type'),estat:v('estat'),pos:v('pos'),dept:v('dept'),start:v('start'),hired:v('hired'),end,active:act};D.co=[...(D.co||[]).filter(x=>x.id!==c.id),c];if(await save()){$('#sub').close();go(page);toast('Company saved')}}
 
 
+/* ---------- Notes + PIN ---------- */
+/* The PIN is never stored. Only a salted PBKDF2-SHA256 hash (150,000 rounds) is kept in D.sec.pin.
+   Locking is an in-app gate: it hides the note and asks for the PIN, it does not encrypt the note text in the database. */
+const B64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const UB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function pinHash(pin,salt,it){
+ if(!(window.crypto&&crypto.subtle))throw new Error('This browser or connection cannot protect a PIN. Open the app over https.');
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+ return B64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,256));
+}
+const hasPin=()=>!!(D.sec&&D.sec.pin&&D.sec.pin.h);
+const pinErr=p=>/^\d{4,8}$/.test(p||'')?'':'PIN must be 4 to 8 digits (numbers only).';
+async function makePin(p){const s=crypto.getRandomValues(new Uint8Array(16)),i=150000;return{v:1,i,s:B64(s),h:await pinHash(p,s,i)}}
+let pinFail=0,pinLock=0,pinOk=0;
+/* returns '' when the PIN is right, otherwise a message. Five wrong tries lock the prompt for 30 seconds. */
+async function pinCheck(p){
+ if(Date.now()<pinLock)return`Too many wrong attempts. Try again in ${Math.ceil((pinLock-Date.now())/1000)} seconds.`;
+ const o=D.sec.pin;let ok;try{ok=await pinHash(p,UB64(o.s),o.i)===o.h}catch(e){return e.message}
+ if(ok){pinFail=0;pinOk=Date.now();return''}
+ if(++pinFail>=5){pinFail=0;pinLock=Date.now()+3e4;return'Too many wrong attempts. Try again in 30 seconds.'}
+ return`Wrong PIN. ${5-pinFail} attempt${5-pinFail===1?'':'s'} left.`;
+}
+function pinAsk(title,text){
+ if(pinOk&&Date.now()-pinOk<12e4)return Promise.resolve(true);      // asked for your PIN in the last 2 minutes
+ return new Promise(res=>{
+  const d=$('#pin');
+  d.innerHTML=`<form id="pinf"><div class="mh"><div><h2>${ico('lock',20)} ${E(title)}</h2><p class="mu">${E(text)}</p></div></div><label>PIN<input name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required></label><p class="err" id="pinerr" role="alert"></p><div class="row mf"><button class="pri">Unlock</button><button type="button" id="pincancel">Cancel</button></div></form>`;
+  const f=d.querySelector('form');let done=false;const fin=v=>{if(done)return;done=true;d.onclose=null;if(d.open)d.close();res(v)};
+  f.onsubmit=async e=>{e.preventDefault();if(f.dataset.busy)return;f.dataset.busy='1';const p=f.pin.value,m=pinErr(p)||await pinCheck(p);delete f.dataset.busy;if(m){$('#pinerr').textContent=m;f.pin.value='';f.pin.focus();return}fin(true)};
+  d.querySelector('#pincancel').onclick=()=>fin(false);d.oncancel=()=>fin(false);d.onclose=()=>fin(false);
+  d.showModal();f.pin.focus();
+ });
+}
+const NCOL=[['#6c7bff','#b06cff'],['#14b8a6','#4ade80'],['#f59e0b','#ef4444'],['#38bdf8','#6366f1'],['#ec4899','#f97316'],['#22c55e','#06b6d4']];
+function notesView(){
+ const q=(filt.nq||'').trim().toLowerCase(),all=Object.values(D.notes||{}),list=all.filter(n=>!q||String(n.t).toLowerCase().includes(q)).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.up||0)-(a.up||0));
+ const act=(a,id,ic,t,on)=>`<button class="ni ${on?'on':''}" data-nt="${a}" data-id="${id}" title="${t}" aria-label="${t}">${ico(ic,18)}</button>`;
+ const card=n=>{const[g1,g2]=NCOL[(n.c||0)%NCOL.length];return`<article class="nc ${n.lock?'lk':''}" style="--g1:${g1};--g2:${g2}"><div class="nc-b">${n.pin?`<span class="nb" title="Pinned">${ico('pin',14)}</span>`:''}${n.lock?`<span class="nb" title="Locked">${ico('lock',14)}</span>`:''}</div><h3 class="nc-t">${E(n.t)}</h3><div class="nc-a">${act('open',n.id,'open','Open note')}${act('pin',n.id,'pin',n.pin?'Unpin note':'Pin note',n.pin)}${act('lock',n.id,n.lock?'lock':'unlock',n.lock?'Unlock note':'Lock note',n.lock)}${act('del',n.id,'trash','Delete note')}</div></article>`};
+ const pinned=list.filter(n=>n.pin),rest=list.filter(n=>!n.pin);
+ return`<div class="toolbar2"><label class="srch">${ico('search',16)}<input type="search" data-f="nq" value="${E(filt.nq||'')}" placeholder="Search note titles" aria-label="Search note titles"></label><button class="pri" data-nt="new">${ico('plus',16)} New note</button></div>
+ ${hasPin()?'':`<div class="note-tip">${ico('info',16)}<span>Want to lock notes? Create a PIN in <button class="lnk" data-p="Settings">Settings › Security</button>.</span></div>`}
+ ${pinned.length?`<h3 class="sech">${ico('pin',16)} Pinned</h3><div class="ngrid">${pinned.map(card).join('')}</div>`:''}
+ ${rest.length?`<h3 class="sech">${pinned.length?'Other notes':'All notes'}</h3><div class="ngrid">${rest.map(card).join('')}</div>`:''}
+ ${list.length?'':`<div class="empty">${ico('note',32)}<b>${all.length?'No notes match your search':'No notes yet'}</b><span>${all.length?'Try a different title.':'Write your first note. Only its title is shown on the board.'}</span></div>`}`;
+}
+function noteEdit(id){
+ const n=id?D.notes[id]:{t:'',b:''};
+ $('#nt').innerHTML=`<form id="ntf" data-id="${id||''}"><div class="mh"><div><h2>${id?'Edit note':'New note'}</h2></div><button type="button" class="ibtn" data-ntx="1" aria-label="Close" title="Close">${ico('x')}</button></div><label>Title<input name="t" maxlength="80" required value="${E(n.t)}" placeholder="Note title"></label><label>Note<textarea name="b" rows="10" maxlength="20000" placeholder="Write here">${E(n.b)}</textarea></label><p class="err" id="nterr" role="alert"></p><div class="row mf"><button class="pri">${ico('save',16)} Save note</button></div></form>`;
+ $('#nt').showModal();$('#ntf').t.focus();
+}
+$('#nt').onclick=e=>{if(e.target.closest('[data-ntx]'))$('#nt').close()};
+$('#nt').onsubmit=guard(async e=>{
+ e.preventDefault();const f=e.target,id=f.dataset.id,t=f.t.value.trim(),b=f.b.value;
+ if(!t){$('#nterr').textContent='Give the note a title.';return}
+ const old=id?{...D.notes[id]}:null;let nid='';
+ if(id)Object.assign(D.notes[id],{t,b,up:Date.now()});
+ else{nid='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);D.notes[nid]={id:nid,t,b,pin:false,lock:false,c:Math.floor(Math.random()*NCOL.length),ts:Date.now(),up:Date.now()}}
+ if(await save()){$('#nt').close();go(page);toast('Note saved')}
+ else if(id)D.notes[id]=old;else delete D.notes[nid];
+});
+async function noteAct(a,id){
+ if(a==='new')return noteEdit();
+ const n=D.notes[id];if(!n)return;
+ if(a==='open'){if(n.lock&&!await pinAsk('Locked note','Enter your PIN to open “'+n.t+'”.'))return;return noteEdit(id)}
+ if(a==='pin'){n.pin=!n.pin;if(await save())go(page);else n.pin=!n.pin;return}
+ if(a==='lock'){
+  if(n.lock){if(!await pinAsk('Unlock note','Enter your PIN to unlock “'+n.t+'”.'))return;n.lock=false;if(await save()){go(page);toast('Note unlocked')}else n.lock=true;return}
+  if(!hasPin()){if(await ask('Create a PIN first','Locking a note needs a PIN. You can create one in Settings › Security.','Open Settings','Not now'))go('Settings');return}
+  n.lock=true;pinOk=0;if(await save()){go(page);toast('Note locked')}else n.lock=false;return;
+ }
+ if(a==='del'){
+  if(n.lock&&!await pinAsk('Locked note','Enter your PIN to delete “'+n.t+'”.'))return;
+  if(!await ask('Delete note?','“'+n.t+'” will be permanently deleted.','Delete'))return;
+  const copy=D.notes[id];delete D.notes[id];if(await save()){go(page);toast('Note deleted')}else D.notes[id]=copy;
+ }
+}
+/* Settings › Security */
+function secCard(){
+ const has=hasPin(),lk=Object.values(D.notes||{}).filter(n=>n.lock).length,pf=(n,l)=>`<label>${l}<input name="${n}" type="password" inputmode="numeric" maxlength="8" autocomplete="off" required></label>`;
+ return`<form id="secf" class="card" autocomplete="off" style="margin-top:16px"><h3>${ico('shield',18)} Security · Notes PIN</h3><p class="mu">${has?'Your PIN protects locked notes. Only a salted hash of it is stored, never the PIN itself.':'Create a 4 to 8 digit PIN so you can lock notes. Only a salted hash is stored, never the PIN itself.'}</p><div class="grid3">${has?pf('cur','Current PIN'):''}${pf('p1',has?'New PIN':'PIN')}${pf('p2',has?'Confirm new PIN':'Confirm PIN')}</div><p class="err" id="secerr" role="alert"></p><div class="row"><button class="pri">${has?'Change PIN':'Create PIN'}</button>${has?`<button type="button" class="danger" data-sec="remove">Remove PIN</button>`:''}</div><p class="hint">${lk?lk+' locked note'+(lk>1?'s':'')+'. ':''}There is no PIN recovery. If you forget it, remove the PIN from here after signing in again, which unlocks your notes.</p></form>`;
+}
+async function savePin(f){
+ const v=Object.fromEntries(new FormData(f)),er=$('#secerr'),has=hasPin();er.textContent='';
+ const m=(has&&(pinErr(v.cur)||await pinCheck(v.cur)))||pinErr(v.p1)||(v.p1!==v.p2?'The two PINs do not match.':'')||(has&&v.p1===v.cur?'The new PIN must be different from the current one.':'');
+ if(m){er.textContent=m;return}
+ const old=D.sec;let h;try{h=await makePin(v.p1)}catch(e){er.textContent=e.message;return}
+ D.sec={...(D.sec||{}),pin:h};
+ if(await save()){pinOk=0;go(page);toast(has?'PIN changed':'PIN created')}else D.sec=old;
+}
+async function secAct(a){
+ if(a!=='remove')return;const f=$('#secf'),er=$('#secerr'),cur=f.cur?.value||'';er.textContent='';
+ const m=pinErr(cur)||await pinCheck(cur);if(m){er.textContent=m==='PIN must be 4 to 8 digits (numbers only).'?'Enter your current PIN above to remove it.':m;return}
+ if(!await ask('Remove PIN?','Locked notes will be unlocked and the PIN will be deleted.','Remove PIN'))return;
+ const oldS=D.sec,oldL=Object.values(D.notes).filter(n=>n.lock);oldL.forEach(n=>n.lock=false);const s={...(D.sec||{})};delete s.pin;D.sec=s;
+ if(await save()){pinOk=0;go(page);toast('PIN removed')}else{D.sec=oldS;oldL.forEach(n=>n.lock=true)}
+}
+
+
+/* ---------- Calendar ---------- */
+function calView(all){
+ const y=cur.getFullYear(),mo=cur.getMonth(),key=iso(cur).slice(0,7),td=iso(new Date()),RM={};all.forEach(v=>RM[v.d]=v);
+ const n=new Date(y,mo+1,0).getDate(),off=(new Date(y,mo,1).getDay()-(D.p.mon?1:0)+7)%7,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];if(D.p.mon)wd.push(wd.shift());
+ const sd=filt.sd&&filt.sd.startsWith(key)?filt.sd:(td.startsWith(key)?td:key+'-01'),ty=new Date().getFullYear();
+ const yrs=Array.from({length:21},(_,i)=>ty-10+i);if(!yrs.includes(y))yrs.push(y);yrs.sort();
+ const nav=`<div class="calnav"><div class="cn-b"><button class="ibtn" data-nav="-12" title="Previous year" aria-label="Previous year">${ico('dblL')}</button><button class="ibtn" data-nav="-1" title="Previous month" aria-label="Previous month">${ico('chevL')}</button></div><div class="cn-s"><select data-cmy="m" aria-label="Month">${MONTHS.map((m,i)=>`<option value="${i}" ${i===mo?'selected':''}>${m}</option>`).join('')}</select><select data-cmy="y" aria-label="Year">${yrs.map(v=>`<option ${v===y?'selected':''}>${v}</option>`).join('')}</select></div><div class="cn-b"><button class="ibtn" data-nav="1" title="Next month" aria-label="Next month">${ico('chevR')}</button><button class="ibtn" data-nav="12" title="Next year" aria-label="Next year">${ico('dblR')}</button><button data-today="1">${ico('calendar',15)} Today</button></div></div>`;
+ const ms=all.filter(v=>v.d.startsWith(key)),cnt={};ms.forEach(v=>cnt[v.st]=(cnt[v.st]||0)+1);
+ const hrs=ms.reduce((a,v)=>a+(v.x.w||0),0),
+  sum=`<div class="msum"><span class="mc"><b>${ms.length}</b> recorded</span><span class="mc"><b>${hr(hrs)}</b> hours</span>${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="mc" style="--c:${ST[k]}"><i></i>${LBL[k]||k} <b>${v}</b></span>`).join('')}</div>`;
+ let cells='';
+ for(let i=1;i<=n;i++){const d=`${key}-${String(i).padStart(2,'0')}`,v=RM[d],sc=D.s.days.includes(day(d).getDay()),miss=!v&&sc&&d<td;
+  cells+=`<button class="dc ${d===td?'today':''} ${d===sd?'sel':''} ${sc?'':'off'}" data-sd="${d}" style="--c:${v?ST[v.st]:miss?'#8b9490':'transparent'}" aria-label="${fd(d)} ${v?v.st:miss?'No record':sc?'':'Rest day'}" ${d===sd?'aria-current="date"':''}><span class="dn">${i}</span>${v?`<span class="ds">${E((LBL[v.st]||v.st).split(' (')[0])}</span><span class="dh">${v.x.w!=null?hr(v.x.w)+' h':''}</span>`:miss?'<span class="ds mu">No record</span>':''}</button>`}
+ const legend='<div class="legend">'+Object.keys(ST).map(k=>`<span><i style="background:${ST[k]}"></i>${(LBL[k]||k).split(' (')[0]}</span>`).join('')+'<span><i style="background:#8b9490"></i>No record</span></div>';
+ const rec=RM[sd],r=rec?rec.r:null;
+ const panel=`<aside class="dpanel card"><div class="dp-h"><div><small class="mu">${day(sd).toLocaleString('en',{weekday:'long'})}</small><h3>${fd(sd)}</h3></div>${sd===td?'<span class="tag" style="--c:var(--em)">Today</span>':''}</div>${r?dayReport(sd,r)+(r.note?`<p class="rp-note">${ico('note',15)} ${E(r.note)}</p>`:''):`<div class="empty sm">${ico('calendar',26)}<b>No record for this day</b><span>${D.s.days.includes(day(sd).getDay())?'This is a scheduled work day.':'This is a rest day.'}</span></div>`}<div class="row mf"><button class="pri" data-d="${sd}">${ico(r?'edit':'plus',16)} ${r?'Edit record':'Add record'}</button>${r?`<button data-del="${sd}" class="danger" title="Delete record" aria-label="Delete record">${ico('trash',16)}</button>`:''}</div></aside>`;
+ /* year overview as a table */
+ const Y=+(filt.cy||y),leap=Y%4===0&&Y%100!==0||Y%400===0,dy=leap?366:365,doy=ty===Y?Math.round((new Date(Y,new Date().getMonth(),new Date().getDate())-new Date(Y,0,1))/864e5)+1:0;
+ const yr=Array.from({length:12},(_,m)=>{const k=`${Y}-${String(m+1).padStart(2,'0')}`,a=all.filter(v=>v.d.startsWith(k));return{m,k,a,days:new Date(Y,m+1,0).getDate(),w:a.reduce((s,v)=>s+(v.x.w||0),0),late:a.filter(v=>v.x.late).length,abs:a.filter(v=>UNPAID.includes(v.st)).length}});
+ const yv=`<h3 class="sech">${ico('layers',16)} Year overview</h3><div class="row" style="align-items:center"><label>Year<select data-f="cy">${opts(Array.from({length:21},(_,i)=>String(ty-10+i)),String(Y))}</select></label><p class="mu" style="margin:0">${Y}${leap?' (leap year)':''} · ${dy} days · ${doy?`today is day ${doy}, ${dy-doy} days left`:'Pick a month to open it'}</p></div><div class="card tw"><table class="tbl stack"><thead><tr><th>Month</th><th class="n">Days</th><th class="n">Records</th><th class="n">Hours</th><th class="n">Late</th><th class="n">Absent</th></tr></thead><tbody>${yr.map(o=>`<tr class="${Y===ty&&o.m===new Date().getMonth()?'now':''}"><td data-l="Month"><button class="lnk" data-jm="${Y}-${o.m}">${MONTHS[o.m]}</button></td><td class="n" data-l="Days">${o.days}</td><td class="n" data-l="Records">${o.a.length}</td><td class="n" data-l="Hours">${hr(o.w)}</td><td class="n" data-l="Late">${o.late}</td><td class="n" data-l="Absent">${o.abs}</td></tr>`).join('')}</tbody></table></div>`;
+ return`${nav}${sum}<div class="calwrap"><div class="calmain"><div class="calh">${wd.map(d=>`<span>${d}</span>`).join('')}</div><div class="cal2">${'<span class="dc ph"></span>'.repeat(off)}${cells}</div>${legend}</div>${panel}</div>${yv}`;
+}
+
+/* ---------- Company ---------- */
+function coView(){
+ const co=[...(D.co||[])].sort((a,b)=>b.active-a.active||(b.hired||b.start||'').localeCompare(a.hired||a.start||'')),act=co.filter(c=>c.active),ds=co.map(tenure).filter(Boolean),tot=ds.reduce((s,o)=>s+o.days,0),best=ds.reduce((m,o)=>Math.max(m,o.days),0),curd=act.map(tenure).filter(Boolean).reduce((m,o)=>Math.max(m,o.days),0);
+ const tab=filt.ct||'ov',tabs=[['ov','Overview','layers'],['hist','Employment history','table'],['tl','Career timeline','trend']];
+ const selId=filt.co&&co.some(c=>c.id===filt.co)?filt.co:(act[0]||co[0]||{}).id,sel=co.find(c=>c.id===selId);
+ const kv=(ic,l,v)=>`<div class="kv"><span>${ico(ic,16)}${l}</span><b>${v||'<em class="mu">Not set</em>'}</b></div>`;
+ const strip=`<div class="mstrip"><div><small>Companies</small><b>${co.length}</b></div><div><small>Active</small><b style="color:#2fd08c">${act.length}</b></div><div><small>Inactive</small><b>${co.length-act.length}</b></div><div><small>Total time employed</small><b>${tot?ydm(tot):'—'}</b><em>${tot.toLocaleString()} days · overlaps counted twice</em></div><div><small>Longest stay</small><b>${best?ydm(best):'—'}</b></div><div><small>Current company</small><b>${curd?ydm(curd):'—'}</b></div></div>`;
+ const detail=c=>{const o=tenure(c);return`<div class="panel"><div class="ph"><h3>${ico('building',18)} ${E(c.name)}</h3><span class="tag" style="--c:${c.active?'#2fd08c':'#8b9490'}">${c.active?'ACTIVE':'INACTIVE'}</span></div><div class="kvs">${kv('briefcase','Position',E(c.pos||c.role||''))}${kv('layers','Department',E(c.dept||''))}${kv('id','Employment type',E(c.type||''))}${kv('award','Employment status',E(c.estat||''))}${kv('chart','Industry',E(c.ind||''))}${kv('map','Address',E(c.addr||''))}${kv('calendar','Date hired',c.hired?fd(c.hired):'')}${kv('calendar','Date started',c.start?fd(c.start):'')}${kv('calendar','Date ended',c.active?'Present (still here)':c.end?fd(c.end):'')}${kv('hourglass','Time spent here',o?`<strong>${durTxt(o)}</strong> <span class="mu">· ${o.days.toLocaleString()} days</span>`:'')}</div><div class="row mf"><button data-co="${c.id}">${ico('edit',16)} Edit</button><button class="danger" data-codel="${c.id}">${ico('trash',16)} Delete</button></div></div>`};
+ const table=`<div class="card tw"><table class="tbl stack"><thead><tr><th>Company</th><th>Position</th><th>Type / status</th><th>Hired</th><th>Ended</th><th>Time spent</th><th></th></tr></thead><tbody>${co.map(c=>{const o=tenure(c);return`<tr class="${c.id===selId?'now':''}"><td data-l="Company"><button class="lnk" data-cosel="${c.id}"><span class="dot2" style="--c:${c.active?'#2fd08c':'#8b9490'}"></span>${E(c.name)}</button></td><td data-l="Position">${E([c.pos||c.role,c.dept].filter(Boolean).join(' · ')||'—')}</td><td data-l="Type">${E([c.type,c.estat].filter(Boolean).join(' · ')||'—')}</td><td data-l="Hired">${c.hired?fd(c.hired):c.start?fd(c.start)+' *':'—'}</td><td data-l="Ended">${c.active?'Present':c.end?fd(c.end):'—'}</td><td data-l="Time spent">${o?durTxt(o):'—'}</td><td class="act"><button class="ibtn" data-co="${c.id}" title="Edit company" aria-label="Edit ${E(c.name)}">${ico('edit',16)}</button><button class="ibtn" data-codel="${c.id}" title="Delete company" aria-label="Delete ${E(c.name)}">${ico('trash',16)}</button></td></tr>`}).join('')}</tbody></table></div>${co.some(c=>!c.hired&&c.start)?'<p class="hint">* counted from the date started because no hired date is set.</p>':''}`;
+ let h=`<div class="toolbar2"><div class="chips" style="margin:0">${tabs.map(([k,l,i])=>`<button data-fb="ct:${k}" class="${k===tab?'on':''}">${ico(i,15)} ${l}</button>`).join('')}</div><button class="pri" data-co="new">${ico('plus',16)} Add company</button></div>`;
+ if(!co.length)return h+`<div class="empty">${ico('building',32)}<b>No company yet</b><span>Add where you work now or where you have worked.</span></div>`;
+ h+=strip;
+ if(tab==='ov')h+=`<div class="two-col"><div><h3 class="sech">${ico('briefcase',16)} Current employment</h3>${act.length?act.map(c=>{const o=tenure(c);return`<button class="cur" data-cosel="${c.id}"><span class="cl">${ico('building',20)}</span><span><b>${E(c.name)}</b><small>${E([c.pos||c.role,c.dept].filter(Boolean).join(' · ')||'No position')}</small></span><span class="ct2">${o?durTxt(o):'—'}</span></button>`}).join(''):'<div class="card mu">You are not marked as active in any company.</div>'}<h3 class="sech">${ico('table',16)} All companies</h3><div class="plist">${co.map(c=>`<button class="pi ${c.id===selId?'on':''}" data-cosel="${c.id}"><span class="dot2" style="--c:${c.active?'#2fd08c':'#8b9490'}"></span><b>${E(c.name)}</b><small>${E(c.pos||c.role||'')}</small></button>`).join('')}</div></div><div>${sel?detail(sel):''}</div></div>`;
+ if(tab==='hist')h+=table+(sel?`<div style="margin-top:14px">${detail(sel)}</div>`:'');
+ if(tab==='tl')h+=timeline(co);
+ return h;
+}
+
+/* ---------- Profile ---------- */
+const IMG={av:{w:256,h:256,max:150e3},cv:{w:1200,h:400,max:260e3}};
+const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)?s:'';
+function loadImg(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('That file could not be read as an image.'))};i.src=u})}
+/* validates, crops and shrinks the picture in the browser (avatar 256×256, cover 1200×400 JPEG) before anything is uploaded */
+async function imgPick(t){
+ const k=t.dataset.img,f=t.files[0];t.value='';if(!f)return;
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type))return toast('Use a JPG, PNG or WebP image.');
+ if(f.size>5*1048576)return toast('That image is over 5 MB. Choose a smaller one.');
+ let im;try{im=await loadImg(f)}catch(e){return toast(e.message)}
+ const{w,h,max}=IMG[k],c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),sc=Math.max(w/im.width,h/im.height),dw=im.width*sc,dh=im.height*sc;
+ g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);
+ let q=.9,url;do{url=c.toDataURL('image/jpeg',q);q-=.08}while(url.length>max&&q>.35);
+ if(url.length>max)return toast('That image is too detailed to shrink enough. Try another one.');
+ imgPreview(k,url,f.name);
+}
+async function setMedia(k,url){
+ if(fb){if(url)await fb.doc(U.id).set({media:{[k]:url}},{merge:true});else try{await fb.doc(U.id).update({['media.'+k]:firebase.firestore.FieldValue.delete()})}catch(e){if(e.code!=='not-found')throw e}}
+ U.media={...(U.media||{})};if(url)U.media[k]=url;else delete U.media[k];
+}
+function imgPreview(k,url,name){
+ const d=$('#img');
+ d.innerHTML=`<div class="mh"><div><h2>Preview ${k==='av'?'profile picture':'cover image'}</h2><p class="mu">${E(name)} · ${Math.round(url.length*.75/1024)} KB after optimizing</p></div></div><div class="pv ${k}"><img src="${url}" alt="Preview"></div><div class="row mf"><button class="pri" id="imgok">${ico('save',16)} Use this image</button><button id="imgno">Cancel</button></div>`;
+ d.querySelector('#imgno').onclick=()=>d.close();
+ d.querySelector('#imgok').onclick=async e=>{const b=e.currentTarget;if(b.disabled)return;b.disabled=true;b.textContent='Saving…';
+  try{await setMedia(k,url);d.close();go(page);toast('Image saved')}catch(x){toast('Not saved: '+(x.code==='permission-denied'?'permission denied. Check your Firestore rules.':x.message));b.disabled=false;b.textContent='Use this image'}};
+ d.showModal();
+}
+async function imgRemove(k){if(!await ask('Remove image?','Your '+(k==='av'?'profile picture':'cover image')+' goes back to the default.','Remove'))return;try{await setMedia(k,'');go(page);toast('Image removed')}catch(e){toast('Not removed: '+e.message)}}
+function streak(){let n=0,d=iso(new Date());if(!D.r[d])d=addDays(d,-1);for(let i=0;i<500;i++){const r=D.r[d];if(r){const s=status(d,r);if(UNPAID.includes(s))break;if(!REST.includes(s))n++}else if(D.s.days.includes(day(d).getDay()))break;d=addDays(d,-1)}return n}
+function profView(all){
+ const m=U.user_metadata||{},nm=m.name||U.email,cu=fb?.auth.currentUser,co=[...(D.co||[])].filter(c=>c.active),ds=all.map(v=>v.d),tab=filt.pt2||'ov',av=okImg(U.media?.av),cv=okImg(U.media?.cv);
+ const tabs=[['ov','Overview','home'],['info','Personal info','user'],['acc','Account & security','shield'],['act','Activity','trend']];
+ const kv=(ic,l,v,x='')=>`<div class="kv"><span>${ico(ic,16)}${l}</span><b>${v?E(v):'<em class="mu">Not set</em>'}${x}</b></div>`;
+ const st=streak(),n=all.length,ontime=all.filter(v=>!NOWORK.includes(v.st)),rate=ontime.length?Math.round(ontime.filter(v=>!v.x.late).length/ontime.length*100):0,lvl=Math.floor(n/25)+1,prog=(n%25)/25*100;
+ const badges=[['flame','7-day streak',st>=7],['flame','30-day streak',st>=30],['target','25 records',n>=25],['award','100 records',n>=100],['star','95% on time',ontime.length>=20&&rate>=95],['zap','Overtime worked',all.some(v=>v.x.ot>0)]];
+ const head=`<div class="pcover ${cv?'has':''}" ${cv?`style="background-image:url('${E(cv)}')"`:''}><div class="pc-a"><button class="ibtn glass" data-imgpick="cv" title="Change cover image" aria-label="Change cover image">${ico('camera',17)}</button>${cv?`<button class="ibtn glass" data-imgdel="cv" title="Remove cover image" aria-label="Remove cover image">${ico('trash',17)}</button>`:''}</div></div>
+ <div class="phd"><div class="pav">${av?`<img src="${E(av)}" alt="Profile picture">`:`<span>${E(nm[0].toUpperCase())}</span>`}<button class="ibtn glass cam" data-imgpick="av" title="Change profile picture" aria-label="Change profile picture">${ico('camera',15)}</button></div><div class="pid"><h2>${E(nm)}</h2><p class="mu">${E(U.email)}</p><div class="pchips">${badge(U.role||'Member')}${co.map(c=>`<span class="chip2">${ico('building',13)} ${E(c.name)}${c.pos||c.role?' · '+E(c.pos||c.role):''}</span>`).join('')}</div></div>${av?`<button class="lnk sm" data-imgdel="av">Remove picture</button>`:''}</div>
+ <input type="file" id="fav" data-img="av" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="fcv" data-img="cv" accept="image/jpeg,image/png,image/webp" hidden>
+ <div class="chips ptabs">${tabs.map(([k,l,i])=>`<button data-fb="pt2:${k}" class="${k===tab?'on':''}">${ico(i,15)} ${l}</button>`).join('')}</div>`;
+ let b='';
+ if(tab==='ov')b=`<div class="two-col"><div class="panel"><div class="ph"><h3>${ico('award',18)} Progress</h3><span class="tag" style="--c:var(--em)">Level ${lvl}</span></div><div class="meter"><i style="width:${prog}%"></i></div><p class="mu" style="margin:6px 0 14px">${25-(n%25)} more records to level ${lvl+1}</p><div class="pstats"><div><b>${st}</b><small>day streak</small></div><div><b>${n}</b><small>records</small></div><div><b>${rate}%</b><small>on time</small></div></div><div class="badges">${badges.map(([i,l,on])=>`<span class="bd ${on?'on':''}" title="${on?'Earned':'Not earned yet'}">${ico(i,15)} ${l}</span>`).join('')}</div></div><div class="panel"><div class="ph"><h3>${ico('id',18)} Account summary</h3></div><div class="kvs">${kv('calendar','Member since',U.created_at?fd(iso(new Date(U.created_at))):'')}${kv('clock','Last sign-in',cu?.metadata.lastSignInTime?fd(iso(new Date(cu.metadata.lastSignInTime))):'')}${kv('file','First record',ds[0]&&fd(ds[0]))}${kv('file','Latest record',ds.at(-1)&&fd(ds.at(-1)))}${kv('clock','Default shift',ft(D.s.i)+' to '+ft(D.s.o))}${kv('settings','Time format',D.p.h24?'24-hour':'12-hour')}</div></div></div>${co.length?`<div class="panel"><div class="ph"><h3>${ico('building',18)} Current company</h3><button class="lnk" data-p="Company">Open Company</button></div><div class="kvs">${co.map(c=>kv('briefcase',E(c.name),[c.pos||c.role,c.dept].filter(Boolean).join(' · ')||'No position')).join('')}</div></div>`:''}`;
+ if(tab==='info')b=`<form id="prof" class="panel"><div class="ph"><h3>${ico('user',18)} Personal information</h3></div>${person(m)}<div class="row mf"><button class="pri">${ico('save',16)} Save profile</button></div></form>`;
+ if(tab==='acc')b=`<div class="panel"><div class="ph"><h3>${ico('mail',18)} Sign-in</h3></div><div class="kvs">${kv('mail','Email',U.email,`<button class="ibtn" data-copy="${E(U.email)}" title="Copy email" aria-label="Copy email">${ico('copy',15)}</button>`)}${kv('key','Sign-in method',cu?.providerData[0]?.providerId==='google.com'?'Google':'Email and password')}${kv('id','Account type',U.role||'Member')}</div>${cu?.providerData[0]?.providerId==='google.com'?'':`<div class="row mf"><button data-pw="1">${ico('key',16)} Email me a password reset link</button></div>`}</div><div class="panel"><div class="ph"><h3>${ico('shield',18)} Notes PIN</h3></div><p class="mu">${hasPin()?'A PIN is set. Locked notes need it to open.':'No PIN yet. Create one to lock notes.'}</p><div class="row mf"><button data-p="Settings">${ico('settings',16)} Manage PIN in Settings</button></div></div><div class="panel"><div class="ph"><h3>${ico('logout',18)} Session</h3></div><div class="row mf"><button data-p="Logout">${ico('logout',16)} Log out</button></div></div>`;
+ if(tab==='act'){
+  const wk=Array.from({length:98},(_,i)=>{const d=addDays(iso(new Date()),i-97),r=D.r[d],s=r&&status(d,r);return`<i style="--c:${s?ST[s]:'transparent'}" title="${fd(d)}${s?': '+s:''}"></i>`}).join(''),cnt={};all.forEach(v=>cnt[v.st]=(cnt[v.st]||0)+1);
+  b=`<div class="panel"><div class="ph"><h3>${ico('trend',18)} Last 14 weeks</h3></div><div class="heat">${wk}</div><p class="hint">One cell per day, oldest first, colored by status.</p></div><div class="panel"><div class="ph"><h3>${ico('chart',18)} Status breakdown</h3></div>${bars(cnt,1)}</div>`;
+ }
+ return head+`<div class="pbody">${b}</div>`;
+}
+
+
 /* ---------- quick punch, shift bar, rings, trends, timeline ---------- */
 const QL={i:'Clock in',bo:'Start break',bi:'End break',o:'Clock out'};
 const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 function qpInfo(){const t=iso(new Date()),r=D.r[t]||{};return{t,r,nx:r.o?undefined:TF.find(k=>!r[k])}}
 function qpText(r,nx){if(!r.i)return'You have not clocked in today.';if(!nx)return'Shift complete. Total time '+mins(span(r.i,r.o))+'.';const from=nx==='bi'?r.bo:r.i;return(nx==='bi'?'On break since ':'On duty since ')+ft(from)+' · '+mins(span(from,hhmm(new Date())))+(nx==='bi'?'':' so far')}
 function qpCard(){const{r,nx}=qpInfo();return`<div class="card qp"><div><h3 style="margin:0">Quick punch</h3><p id="qptext" class="mu">${qpText(r,nx)}</p></div><div class="row" style="margin:0">${nx?`<button class="pri qpb" data-qp="next">${QL[nx]}</button>`:'<span class="tag" style="--c:#2fd08c">✓ Done for today</span>'}${r.i&&!r.bo&&!r.o?'<button data-qp="skip">Clock out (no break)</button>':''}${TF.some(k=>r[k])?'<button data-qp="undo">Undo last</button>':''}</div></div>`}
-async function quickPunch(a){
+let QPB=0;async function quickPunch(a){if(QPB)return;QPB=1;try{await qpRun(a)}finally{QPB=0}}
+async function qpRun(a){
  const{t,nx}=qpInfo(),old=D.r[t],rec={i:'',bo:'',bi:'',o:'',st:'',note:'',sch:{...D.s},...(old||{})},at=hhmm(new Date());let msg;
  if(a==='undo'){const k=[...TF].reverse().find(k=>rec[k]);if(!k)return;msg='Removed '+QL[k]+' '+ft(rec[k]);rec[k]=''}
  else{const k=a==='skip'?'o':nx;if(!k)return;rec[k]=at;msg=QL[k]+' at '+ft(at)}
- snapBreak(rec);const x=calc({...rec,st:status(t,rec)});if(x.err&&x.err!=='Enter both break times.')return toast(x.err);
+ if(a==='undo'&&(!rec.bo||!rec.bi))rec.sch={...rec.sch,bo:D.s.bo,bi:D.s.bi};if(rec.bo&&rec.bi)snapBreak(rec);const x=calc({...rec,st:status(t,rec)});if(x.err&&x.err!=='Enter both break times.')return toast(x.err);
  if(!TF.some(k=>rec[k])&&!rec.st&&!rec.note)delete D.r[t];else D.r[t]=rec;
  if(await save()){toast(msg);go(page)}else{if(old)D.r[t]=old;else delete D.r[t]}
 }
@@ -754,130 +1337,6 @@ function timeline(co){
  const end=it.reduce((m,x)=>x.b>m?x.b:m,td),min=day(it[0].a),T=Math.max(1,day(end)-min),pc=d=>(day(d)-min)/T*100,Y0=min.getFullYear(),Y1=day(end).getFullYear(),step=Math.ceil((Y1-Y0+1)/10);
  let ys='';for(let y=Y0;y<=Y1;y+=step)ys+=`<span class="yt" style="left:${Math.max(0,pc(y+'-01-01'))}%">${y}</span>`;
  return`<div class="card" style="margin-bottom:14px"><h3 style="margin:0 0 4px">Career timeline</h3><p class="mu" style="margin:0 0 12px">${it.length} ${it.length>1?'companies':'company'} · career span ${durTxt(dur(it[0].a,end))}</p><div class="tlw"><div class="tlr"><div></div><div class="tlt ax">${ys}</div></div>${it.map(({c,a,b})=>{const l=pc(a),w=Math.max(1.2,pc(b)-l),o=dur(a,b);return`<div class="tlr"><div class="tll"><strong>${E(c.name)}</strong><small class="mu">${E([c.pos||c.role,c.dept].filter(Boolean).join(' · ')||'—')}</small></div><div class="tlt"><i class="tlb ${c.active?'on':''}" style="left:${l}%;width:${w}%" title="${E(c.name)}: ${durTxt(o)}"><em>${w>16?durTxt(o).split(',').slice(0,2).join(','):''}</em></i></div></div>`}).join('')}</div></div>`}
-
-/* ---------- day details, calendar notes ---------- */
-const CCOL=[['Amber','#ffbd59'],['Coral','#ff7d66'],['Green','#2fd08c'],['Blue','#4c9bf5'],['Violet','#b9a2ff'],['Pink','#ff9ccf']];
-const fmtT=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-function snapBreak(r){if(r.bo&&r.bi){const m=Math.round(mn(r.bo)/60)*60%1440;r.sch=r.sch||{...D.s};r.sch.bo=fmtT(m);r.sch.bi=fmtT((m+60)%1440)}}
-function shiftName(r){const s=r.sch||D.s,i=r.i||s.i,o=r.o||s.o;if(!i)return'—';const tot=o?span(i,o)||1440:1,n=Array.from({length:tot},(_,k)=>(mn(i)+k)%1440).filter(t=>t>=1080||t<360).length;return n*2>tot?'Night Shift':'Morning Shift'}
-function edit(d){
- const old=D.r[d],r=old||{sch:{...D.s},st:''},s=r.sch||D.s,cn=(D.cal||{})[d]||{};
- $('#dlg').innerHTML=`<form id="day" data-d="${d}"><div class="row"><label>Date<input type="date" name="date" value="${d}" required></label><span class="mu">${day(d).toLocaleString('en',{weekday:'long'})}</span></div><div id="calc" class="dayrep"></div><p class="sec">Actual time</p><div class="grid">${TF.map((k,i)=>inp(k,TL[i],'time',r[k]||'')).join('')}</div><label>Status<select name="st">${sopts(r.st)}</select></label><p class="sec">Calendar note</p><div class="row" style="margin:0"><label style="flex:1">Highlight this day with a note<input name="cnote" maxlength="60" value="${E(cn.t||'')}" placeholder="e.g. Doctor’s appointment"></label><label>Color<select name="ccol">${CCOL.map(([n,c])=>`<option value="${c}" ${c===(cn.c||CCOL[0][1])?'selected':''}>${n}</option>`).join('')}</select></label></div><details class="sd"><summary>Scheduled times (the break updates itself after you save)</summary><div class="grid">${TF.map((k,i)=>inp('s'+k,TL[i],'time',s[k])).join('')}</div></details><label>Attendance note<textarea name="note">${E(r.note)}</textarea></label><div class="row" style="margin-top:14px"><button class="pri">Save record</button><button type="reset">Undo changes</button><button type="button" id="clear">Reset to default</button><button type="button" id="close">Close</button></div></form>`;
- $('#dlg').showModal();preview();
-}
-function preview(){const[d,r]=read();if(!d)return;const st=status(d,r),x=calc({...r,st}),ok=x.tot!=null&&!x.err,box=(l,v,s)=>`<div><small>${l}</small><b>${v}</b><em>${s}</em></div>`;
- $('#calc').innerHTML=x.err?`<p class="derr">${E(x.err)}</p>`:box('Actual time spent',ok?mins(x.tot):'—','Check in to check out')+box('Total break time',ok?mins(x.br):'—',r.bo&&r.bi?ft(r.bo)+' – '+ft(r.bi):'No break logged')+box('Total working hours',ok&&x.w!=null?mins(x.w):'—',x.extra?'+'+mins(x.extra)+' extra, not counted':'of '+D.s.req+' required hours')+box('Assigned shift',shiftName(r),'Set from the times logged')+`<p class="dstat"><span class="tag" style="--c:${ST[st]}">${st}</span> late ${x.late} min · undertime ${x.early} min · overbreak ${x.over} min · overtime ${hr(x.ot)} h</p>`}
-function upNotes(){const td=iso(new Date()),l=Object.entries(D.cal||{}).filter(([d])=>d>=td).sort().slice(0,8);return'<h3>Calendar notes</h3>'+(l.length?`<div class="notes">${l.map(([d,n])=>`<button class="card cnl" data-d="${d}" style="--nc:${n.c}"><strong>${E(n.t)}</strong><small class="mu">${fd(d)} · ${dow(d)}</small></button>`).join('')}</div>`:'<div class="card mu">No upcoming notes. Open any date and add a calendar note to highlight it.</div>')}
-
-/* ---------- payroll (daily rate model) ---------- */
-const PK=['nd','ot','rice','abonus','inc','tenure','rh','sh','lp','sss','ph','pi','tax','oth','late','under','over'];
-const pcfg=()=>{const o={freq:'semi',rate:625,proj:true};PK.forEach(k=>o[k]={on:false,amt:''});o.nd={on:true,amt:10};o.late.on=o.under.on=o.over.on=true;return{...o,...(D.pay2||{})}};
-const EARN=[['basic','Basic pay'],['nd','Night differential'],['ot','Overtime'],['rice','Rice allowance'],['abonus','Attendance bonus'],['inc','Incentives'],['tenure','Tenure bonus'],['rh','Regular holiday'],['sh','Special holiday'],['lp','Leave with pay']];
-const DEDU=[['sss','SSS'],['ph','PhilHealth'],['pi','Pag-IBIG'],['tax','Withholding tax'],['oth','Other deductions'],['late','Late'],['under','Undertime'],['over','Overbreak']];
-const COUNTED=['PRESENT','PAID OFF','LEAVE W/PAY','LATE','OVERBREAK','UNDERTIME','OVERTIME','RDOT'];
-function payCalc(from,to,RM,c){
- const rate=+c.rate||0,hourly=rate/(D.s.req||8),mm=hourly/60,td=iso(new Date()),t={days:0,proj:0,late:0,under:0,over:0,ot:0,nd:0,rh:0,sh:0,sched:0};
- for(let d=from;d<=to;d=addDays(d,1)){
-  const sc=D.s.days.includes(day(d).getDay()),v=RM[d];if(sc)t.sched++;
-  if(!v){if(sc&&c.proj&&d>=td)t.proj++;continue}
-  const x=v.x;if(!COUNTED.includes(v.st))continue;
-  t.days++;t.late+=x.late||0;t.under+=x.early||0;t.over+=x.over||0;t.ot+=x.ot||0;
-  if(x.w!=null){t.nd+=nightMin(v.r,v.r.sch||D.s);const n=v.r.note||'';if(/holiday/i.test(n))/special/i.test(n)?t.sh++:t.rh++}
- }
- const on=k=>c[k]&&c[k].on,amt=k=>+(c[k]&&c[k].amt)||0,e={},en={},d={},dn={},nd=t.days+t.proj,otr=amt('ot')||hourly*1.25;
- e.basic=nd*rate;en.basic=`${nd} day(s) × ${money(rate)}`;
- e.nd=on('nd')?t.nd/60*hourly*amt('nd')/100:0;en.nd=on('nd')?`${(t.nd/60).toFixed(2)} night hours (10 PM to 6 AM) × ${money(hourly)} × ${amt('nd')}%`:'Turned off';
- e.ot=on('ot')?t.ot/60*otr:0;en.ot=on('ot')?`${hr(t.ot)} h overtime × ${money(otr)} per hour${amt('ot')?'':' (125% of hourly rate)'}`:'Turned off';
- for(const k of['rice','abonus','inc','tenure','lp']){e[k]=on(k)?amt(k):0;en[k]=on(k)?'Fixed amount per cut-off':'Turned off'}
- e.rh=on('rh')?t.rh*amt('rh'):0;en.rh=on('rh')?`${t.rh} day(s) × ${money(amt('rh'))}. Write “regular holiday” in the day’s note.`:'Turned off';
- e.sh=on('sh')?t.sh*amt('sh'):0;en.sh=on('sh')?`${t.sh} day(s) × ${money(amt('sh'))}. Write “special holiday” in the day’s note.`:'Turned off';
- for(const k of['sss','ph','pi','tax','oth']){d[k]=on(k)?amt(k):0;dn[k]=on(k)?'Exact amount per cut-off':'Turned off'}
- for(const[k,m]of[['late',t.late],['under',t.under],['over',t.over]]){d[k]=on(k)&&m>0?(amt(k)||m*mm):0;dn[k]=on(k)?(m?(amt(k)?`Exact ${money(amt(k))} (${m} min)`:`${m} min × ${money(mm)} per minute`):'None this cut-off'):'Turned off'}
- const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),gross=sum(e),ded=sum(d);
- return{from,to,days:t.days,proj:t.proj,e,en,d,dn,gross,ded,net:gross-ded,t,hourly,daily:rate,b13:e.basic};
-}
-function payCut(c,RM){
- const[f,t]=period(c.freq,filt.pp||iso(new Date())),R=payCalc(f,t,RM,c),T=R.t,lbl=c.freq==='monthly'?MONTHS[day(f).getMonth()]+' '+day(f).getFullYear():fd(f)+(f===t?'':' to '+fd(t)),pct=R.gross?Math.round(R.net/R.gross*100):0,
-  pl=(l,a,n,neg)=>`<div class="pl ${a?'':'zero'}"><span>${l}</span><b>${neg&&a?'− ':''}${money(a)}</b><small>${E(n||'')}</small></div>`;
- return`<div class="slip card"><div class="slh"><div><small>Estimated take-home pay · ${FREQ[c.freq]}</small><div class="net">${money(R.net)}</div><p><strong>${lbl}</strong> · pay day ${fd(t)}</p><div class="row" style="margin:10px 0 0"><button data-pn="-1">‹ Previous</button><button data-pn="0">Current</button><button data-pn="1">Next ›</button><button id="print">Print</button></div></div><div class="rr big" style="--p:${pct}%;--c:#2fd08c"><span>${pct}%<small>kept</small></span></div></div><div class="chips2"><span>Gross <b>${money(R.gross)}</b></span><span>Deductions <b>${money(R.ded)}</b></span><span>Days <b>${R.days}${R.proj?' + '+R.proj+' projected':''}</b></span><span>Rate <b>${money(R.daily)} / day</b></span></div></div>
- <div class="pay2"><div class="card"><h3>Earnings</h3><div class="pl"><span>No. of days</span><b>${R.days+R.proj}</b><small>${R.days} recorded${R.proj?' + '+R.proj+' projected':''}. Each day below counts as 1 day: PRESENT, LATE, OVERBREAK, UNDERTIME, OVERTIME, RDOT, PAID OFF, LEAVE w/Pay. ABSENT, NWNP and REST DAY are not counted.</small></div>${EARN.map(([k,l])=>pl(l,R.e[k],R.en[k])).join('')}<div class="pl tot"><span>Gross pay</span><b>${money(R.gross)}</b></div></div><div class="card"><h3>Deductions</h3>${DEDU.map(([k,l])=>pl(l,R.d[k],R.dn[k],1)).join('')}<div class="pl tot"><span>Total deductions</span><b>− ${money(R.ded)}</b></div><div class="pl tot"><span>Net pay</span><b>${money(R.net)}</b></div></div></div>
- <p class="mu">An estimate from your recorded days. Your employer’s payroll sets the real amount. Change rates and amounts in <a data-fb="pt:set" style="cursor:pointer">Payroll setup</a>.</p>`}
-function payForm(c){
- const row=(k,l,hint,ph)=>`<div class="cfg"><label class="swl"><input type="checkbox" class="sw" name="${k}_on" ${c[k].on?'checked':''}><span>${l}</span></label><input name="${k}_amt" type="number" min="0" step="any" value="${c[k].amt??''}" placeholder="${ph||'Amount ₱'}"><small>${hint}</small></div>`;
- return`<form id="paycfg"><fieldset class="fs"><legend>1 · Pay rate and cut-off</legend><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${inp('rate','Daily rate (₱ for 8 worked hours)','number',c.rate)}<label>How often you are paid<select name="freq">${Object.entries(FREQ).map(([a,b])=>`<option value="${a}" ${a==c.freq?'selected':''}>${b}</option>`).join('')}</select></label></div>${chk('proj','Count future scheduled days as worked (projection)',c.proj)}<p class="hint">Only recorded days are paid. Each PRESENT-type day, PAID OFF and LEAVE w/Pay counts as 1 day at your daily rate.</p></fieldset>
- <fieldset class="fs"><legend>2 · Earnings</legend><p class="hint">Tick a line to include it, then type the amount.</p>${row('nd','Night differential','10 PM to 6 AM hours × hourly rate × this percent.','Percent %')}${row('ot','Overtime','Amount per overtime hour. Leave empty to use 125% of the hourly rate. Only days marked OVERTIME count.','₱ per hour')}${row('rice','Rice allowance','Fixed amount added every cut-off.')}${row('abonus','Attendance bonus','Fixed amount added every cut-off.')}${row('inc','Incentives','Fixed amount added every cut-off.')}${row('tenure','Tenure bonus','Fixed amount added every cut-off.')}${row('rh','Regular holiday','Amount per day worked. Write “regular holiday” in that day’s note.','₱ per day')}${row('sh','Special holiday','Amount per day worked. Write “special holiday” in that day’s note.','₱ per day')}${row('lp','Leave with pay','Extra fixed amount added every cut-off.')}</fieldset>
- <fieldset class="fs"><legend>3 · Deductions</legend><p class="hint">Tick a line to deduct it, then type the exact amount.</p>${row('sss','SSS','Exact amount deducted every cut-off.')}${row('ph','PhilHealth','Exact amount deducted every cut-off.')}${row('pi','Pag-IBIG','Exact amount deducted every cut-off.')}${row('tax','Withholding tax','Exact amount deducted every cut-off.')}${row('oth','Other deductions','Exact amount deducted every cut-off.')}${row('late','Late','Leave empty to deduct per minute. Or type an exact amount that is deducted when you were late.')}${row('under','Undertime','Leave empty to deduct per minute. Or type an exact amount.')}${row('over','Overbreak','Leave empty to deduct per minute. Or type an exact amount.')}</fieldset><button class="pri">Save payroll setup</button></form>`}
-
-/* ---------- notes ---------- */
-const NCOL=['','#ffd34d','#ff9a8a','#9be15d','#7cc3da','#b9a2ff','#ff9ccf','#9aa4b8'];
-let nUnl=false,nRange=null,nCur=null,nPend=null;
-const hpin=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(U.id+':'+p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
-function clean(h){const d=new DOMParser().parseFromString('<body>'+h,'text/html');d.querySelectorAll('script,iframe,object,embed,link,meta,style,form').forEach(n=>n.remove());d.body.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))n.removeAttribute(a.name)}));return d.body.innerHTML}
-const ntxt=h=>{const d=document.createElement('div');d.innerHTML=clean(h);return d.textContent.replace(/\s+/g,' ').trim()};
-function noteCard(n){const lk=n.lock&&!nUnl;return`<div class="card note ${n.pin?'pinned':''}" style="--nc:${n.col||'var(--line)'}" data-s="${E((n.title+' '+(lk?'':ntxt(n.html))).toLowerCase())}"><div class="nh"><strong>${n.pin?'📌 ':''}${n.lock?'🔒 ':''}${E(n.title||'Untitled')}</strong><small class="mu">${new Date(n.ts).toLocaleDateString()}</small></div><p class="mu np">${lk?'This note is locked. Enter your PIN to read it.':E(ntxt(n.html).slice(0,140)||'Empty note')}</p><div class="na"><button data-nact="open" data-id="${n.id}">Open</button><button data-nact="pin" data-id="${n.id}">${n.pin?'Unpin':'Pin'}</button><button data-nact="lock" data-id="${n.id}">${n.lock?'Unlock':'Lock'}</button><button data-nact="del" data-id="${n.id}">Delete</button><span class="sws">${NCOL.map(c=>`<button class="swc" data-nact="col" data-id="${n.id}" data-c="${c}" style="background:${c||'var(--card)'}" aria-label="Note color"></button>`).join('')}</span></div></div>`}
-function notesView(){
- const f=filt.nf||'all',N=[...(D.notes||[])].filter(n=>f==='all'||(f==='pin'&&n.pin)||(f==='lock'&&n.lock)).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);
- return`<div class="card toolbar"><label class="grow">Search notes<input id="nsearch" placeholder="Search by title or text"></label><div class="seg">${[['all','All'],['pin','Pinned'],['lock','Locked']].map(([k,l])=>`<button data-fb="nf:${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div><div class="row" style="margin:0"><button class="pri" data-nact="new">+ New note</button>${D.npin?(nUnl?'<button data-nact="relock">🔒 Lock now</button>':'')+'<button data-nact="chpin">Change PIN</button>':'<button data-nact="setpin">Set PIN</button>'}</div></div><div class="notes">${N.map(noteCard).join('')||'<div class="card mu">No notes yet. Press New note to write your first one.</div>'}</div>`}
-const sub2=h=>{$('#sub').innerHTML=h;$('#sub').showModal()};
-function pinAsk(cb){nPend=cb;sub2('<h2>Enter your PIN</h2><p class="mu">Your 6-digit PIN opens all locked notes.</p><input id="pinv" class="pin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••"><div class="row" style="margin-top:16px;justify-content:space-between"><button class="lnk" data-ns="forgot">Forgot PIN?</button><span class="row" style="margin:0"><button data-x="1">Cancel</button><button class="pri" data-ns="check">Unlock</button></span></div>')}
-function pinSet(cb){nPend=cb;sub2('<h2>Create your PIN</h2><p class="mu">Choose 6 digits. One PIN opens all your locked notes.</p><label>New PIN<input id="pin1" class="pin" inputmode="numeric" maxlength="6" autocomplete="off"></label><label>Confirm PIN<input id="pin2" class="pin" inputmode="numeric" maxlength="6" autocomplete="off"></label><div class="row" style="margin-top:16px;justify-content:flex-end"><button data-x="1">Cancel</button><button class="pri" data-ns="savepin">Save PIN</button></div>')}
-async function noteSub(a){
- try{
-  if(a==='check'){if(await hpin($('#pinv').value)!==D.npin)return toast('Wrong PIN.');nUnl=true;$('#sub').close();await nPend?.();go(page)}
-  if(a==='forgot'){const g=fb.auth.currentUser?.providerData[0]?.providerId==='google.com';sub2(`<h2>Reset your PIN</h2><p class="mu">Confirm it is you first.</p>${g?'<button class="pri" data-ns="regoogle">Verify with Google</button>':'<label>Account password<input id="rp" type="password" autocomplete="current-password"></label><div class="row" style="margin-top:16px"><button data-x="1">Cancel</button><button class="pri" data-ns="repw">Verify</button></div>'}`)}
-  if(a==='repw'){await fb.auth.currentUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(U.email,$('#rp').value));pinSet(nPend)}
-  if(a==='regoogle'){await fb.auth.currentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());pinSet(nPend)}
-  if(a==='savepin'){const p=$('#pin1').value;if(!/^\d{6}$/.test(p))return toast('The PIN must be exactly 6 digits.');if(p!==$('#pin2').value)return toast('The PINs do not match.');D.npin=await hpin(p);nUnl=true;if(!await save())return;$('#sub').close();await nPend?.();go(page);toast('PIN saved')}
-  if(a==='instable'){const r=Math.min(20,Math.max(1,+$('#tr').value||3)),c=Math.min(8,Math.max(1,+$('#tc').value||3));$('#sub').close();nfmt('insertHTML','<table class="nt"><tbody>'+('<tr>'+'<td>&nbsp;</td>'.repeat(c)+'</tr>').repeat(r)+'</tbody></table><p></p>')}
-  if(a==='inschart'){const rows=$('#cd').value.split('\n').map(l=>l.split(',')).filter(l=>l.length>1&&isFinite(l[1])).slice(0,12);if(!rows.length)return toast('Type lines like: Sales, 40');const mx=Math.max(...rows.map(r=>+r[1]),1),h=rows.length*28+8;$('#sub').close();nfmt('insertHTML',`<svg width="360" height="${h}" role="img">${rows.map((r,i)=>`<text x="0" y="${i*28+18}" font-size="12" fill="currentColor">${E(r[0].trim().slice(0,12))}</text><rect x="90" y="${i*28+4}" width="${Math.max(2,+r[1]/mx*220)}" height="18" rx="4" fill="#4a97b5"/><text x="${96+Math.max(2,+r[1]/mx*220)}" y="${i*28+18}" font-size="12" fill="currentColor">${E(r[1].trim())}</text>`).join('')}</svg><p></p>`)}
- }catch(e){toast(e.message)}
-}
-async function noteAct(x){
- const n=(D.notes||[]).find(q=>q.id===x.id),a=x.nact,gate=f=>n.lock&&!nUnl?pinAsk(f):f();
- if(a==='new')return openNote({id:'',title:'',html:'',col:'',pin:false,lock:false});
- if(a==='setpin')return pinSet(null);
- if(a==='chpin')return pinAsk(()=>pinSet(null));
- if(a==='relock'){nUnl=false;return go(page)}
- if(!n)return;
- if(a==='open')return gate(()=>openNote(n));
- if(a==='pin'){n.pin=!n.pin;await save();return go(page)}
- if(a==='col'){n.col=x.c;await save();return go(page)}
- if(a==='lock'){const t=async()=>{n.lock=!n.lock;await save();go(page)};return n.lock?gate(t):(D.npin?t():pinSet(t))}
- if(a==='del')return gate(async()=>{if(await ask('Delete note?','“'+(n.title||'Untitled')+'” will be removed for good.','Delete')){D.notes=D.notes.filter(q=>q!==n);await save();go(page)}})
-}
-const NTOOL=`<select data-nf="fontName"><option value="">Font</option>${['Figtree','Georgia','Courier New','Verdana','Trebuchet MS','Comic Sans MS','Times New Roman'].map(f=>`<option>${f}</option>`).join('')}</select><select data-nf="fontSize"><option value="">Size</option>${[[1,10],[2,13],[3,16],[4,18],[5,24],[6,32],[7,48]].map(([v,p])=>`<option value="${v}">${p} px</option>`).join('')}</select><label class="tc" title="Text color">A<input type="color" data-nf="foreColor" value="#ffbd59"></label><label class="tc" title="Highlight">▮<input type="color" data-nf="hiliteColor" value="#ffd34d"></label>${[['bold','<b>B</b>'],['italic','<i>I</i>'],['underline','<u>U</u>'],['strikeThrough','<s>S</s>'],['justifyLeft','Left'],['justifyCenter','Center'],['justifyRight','Right'],['justifyFull','Justify'],['insertUnorderedList','• List'],['insertOrderedList','1. List'],['removeFormat','Clear']].map(([c,l])=>`<button type="button" data-nc="${c}">${l}</button>`).join('')}<button type="button" data-nx="table">▦ Table</button><button type="button" data-nx="chart">📊 Chart</button>`;
-function openNote(n){nCur={...n};const d=$('#note');d.style.setProperty('--nc',n.col||'var(--line)');d.innerHTML=`<div class="nbar"><input id="nt" value="${E(n.title)}" placeholder="Title" maxlength="80"><button data-nx="close" aria-label="Close">✕</button></div><div class="ntool">${NTOOL}</div><div id="nb" class="nbody" contenteditable="true" spellcheck="true">${clean(n.html)}</div><div class="row nfoot"><span class="sws">${NCOL.map(c=>`<button class="swc" data-nx="col" data-c="${c}" style="background:${c||'var(--card)'}" aria-label="Note color"></button>`).join('')}</span><button data-nx="pin" class="${n.pin?'on':''}">📌 Pin</button><button data-nx="lockt" class="${n.lock?'on':''}">🔒 Lock</button>${n.id?'<button data-nx="del">Delete</button>':''}<span style="flex:1"></span><button data-nx="close">Close</button><button class="pri" data-nx="save">Save note</button></div>`;d.showModal();$('#nb').focus()}
-function nfmt(c,v){const b=$('#nb');b.focus();if(nRange){const s=getSelection();s.removeAllRanges();s.addRange(nRange)}document.execCommand('styleWithCSS',false,true);document.execCommand(c,false,v||null)}
-document.addEventListener('selectionchange',()=>{const s=getSelection(),b=$('#nb');if(b&&s.rangeCount&&b.contains(s.anchorNode))nRange=s.getRangeAt(0).cloneRange()});
-async function saveNote(){const t=$('#nt').value.trim(),h=clean($('#nb').innerHTML);if(!t&&!ntxt(h))return toast('Write something first.');const n={...nCur,title:t||'Untitled',html:h,ts:Date.now(),id:nCur.id||crypto.randomUUID().slice(0,10)};D.notes=[...(D.notes||[]).filter(q=>q.id!==n.id),n];if(await save()){$('#note').close();go(page);toast('Note saved')}}
-$('#note').onmousedown=e=>{if(e.target.closest('[data-nc],[data-nx=table],[data-nx=chart]'))e.preventDefault()};
-$('#note').onchange=e=>{const f=e.target.dataset.nf;if(f&&e.target.value){nfmt(f,e.target.value);if(e.target.tagName==='SELECT')e.target.selectedIndex=0}};
-$('#note').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
- if(x.nc)nfmt(x.nc);
- if(x.nx==='close')$('#note').close();
- if(x.nx==='save')saveNote();
- if(x.nx==='pin'){nCur.pin=!nCur.pin;b.classList.toggle('on',nCur.pin)}
- if(x.nx==='lockt'){if(!D.npin&&!nCur.lock)return toast('Set a PIN first: close this note and press Set PIN.');nCur.lock=!nCur.lock;b.classList.toggle('on',nCur.lock)}
- if(x.nx==='col'){nCur.col=x.c;$('#note').style.setProperty('--nc',x.c||'var(--line)')}
- if(x.nx==='del'&&await ask('Delete note?','This removes the note for good.','Delete')){D.notes=D.notes.filter(q=>q.id!==nCur.id);if(await save()){$('#note').close();go(page)}}
- if(x.nx==='table')sub2('<h2>Insert table</h2><div class="grid" style="grid-template-columns:1fr 1fr"><label>Rows<input id="tr" type="number" min="1" max="20" value="3"></label><label>Columns<input id="tc" type="number" min="1" max="8" value="3"></label></div><div class="row" style="margin-top:16px;justify-content:flex-end"><button data-x="1">Cancel</button><button class="pri" data-ns="instable">Insert</button></div>');
- if(x.nx==='chart')sub2('<h2>Insert bar chart</h2><label>One line per bar: label, number<textarea id="cd" rows="6">Jan, 40\nFeb, 65\nMar, 52</textarea></label><div class="row" style="margin-top:16px;justify-content:flex-end"><button data-x="1">Cancel</button><button class="pri" data-ns="inschart">Insert</button></div>');
-};
-$('#app').addEventListener('input',e=>{if(e.target.id==='nsearch')document.querySelectorAll('.note').forEach(n=>n.hidden=!n.dataset.s.includes(e.target.value.toLowerCase()))});
-
-/* ---------- profile ---------- */
-function profileView(all){
- const m=U.user_metadata||{},cu=fb.auth.currentUser,nm=m.name||U.email,tab=filt.prt||'ov',g=cu?.providerData[0]?.providerId==='google.com',co=(D.co||[]).filter(c=>c.active),td=new Date(),ds=all.map(v=>v.d);
- const mr=all.filter(v=>v.d.startsWith(iso(td).slice(0,7))&&!REST.includes(v.st)),rate=mr.length?Math.round(mr.filter(v=>!UNPAID.includes(v.st)).length/mr.length*100):0;
- const b=m.birth?day(m.birth):null,age=b?Math.floor((td-b)/31557600000):null;let nb=null;if(b){const t0=new Date(td.getFullYear(),td.getMonth(),td.getDate());let x=new Date(td.getFullYear(),b.getMonth(),b.getDate());if(x<t0)x.setFullYear(x.getFullYear()+1);nb=Math.round((x-t0)/864e5)}
- const pi=(ic,l,v,ex='')=>`<div class="pitem"><span class="pi">${ic}</span><div><small>${l}</small><strong>${E(v||'Not set')}</strong></div>${ex}</div>`;
- let h=`<div class="pcover card"><div class="pbg"></div><div class="pmain"><div class="avatar big">${E(nm[0].toUpperCase())}</div><div style="flex:1;min-width:200px"><h2>${E(nm)}</h2><div>${badge(U.role||'Member')}</div><p class="mu">${co.length?'🏢 '+co.map(c=>E(c.name)+((c.pos||c.dept)?' · '+E([c.pos,c.dept].filter(Boolean).join(' / ')):'')).join(' | '):'No current company yet'}</p></div><div class="rr" style="--p:${rate}%;--c:var(--em)" title="Attendance this month"><span>${rate}%</span></div></div></div><div class="chips" style="margin:14px 0">${[['ov','Overview'],['de','Details'],['ac','Activity'],['se','Security']].map(([k,l])=>`<button data-fb="prt:${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div>`;
- if(tab==='ov')h+=`<div class="pgrid">${pi('✉️','Email',U.email,`<button data-copy="${E(U.email)}">Copy</button>`)}${pi('🎂','Birthdate',b?fd(m.birth)+' · age '+age:'',nb===null?'':`<span class="tag" style="--c:var(--em)">${nb===0?'Today! 🎉':nb+' days to go'}</span>`)}${pi('⚧','Gender',m.gender)}${pi('📅','Member since',fd(iso(new Date(U.created_at))))}${pi('🔑','Sign-in method',g?'Google':'Email and password')}${pi('🕒','Last sign-in',cu?.metadata.lastSignInTime?fd(iso(new Date(cu.metadata.lastSignInTime))):'')}${pi('🗂️','Records saved',all.length+' days')}${pi('📝','Notes',(D.notes||[]).length+' notes')}</div><h3 style="margin-top:20px">Current company</h3>${co.length?co.map(c=>`<div class="pitem" style="margin-bottom:8px"><span class="pi">🏢</span><div><strong>${E(c.name)}</strong><small>${E([c.pos,c.dept].filter(Boolean).join(' · ')||'No position')}</small></div><button data-p="Company">Open</button></div>`).join(''):'<div class="card mu">No active company. Add one in Company.</div>'}<div class="row" style="margin-top:16px"><button class="pri" data-fb="prt:de">Edit details</button><button data-p="Payroll">Payroll</button><button data-p="Notes">Notes</button></div>`;
- if(tab==='de')h+=`<form id="prof" class="card"><h3>Edit details</h3>${person(m)}<br><button class="pri">Save profile</button></form>`;
- if(tab==='ac'){const days=Array.from({length:182},(_,i)=>{const d=new Date(td);d.setDate(d.getDate()-181+i);return iso(d)}),pad=day(days[0]).getDay(),RMm={},cnt={};all.forEach(v=>RMm[v.d]=v);days.forEach(d=>{const v=RMm[d];if(v)cnt[v.st]=(cnt[v.st]||0)+1});
-  h+=`<div class="card"><h3 style="margin:0 0 10px">Last 26 weeks</h3><div class="hmw"><div class="hm">${'<i class="e"></i>'.repeat(pad)}${days.map(d=>{const v=RMm[d];return`<i title="${fd(d)} ${dow(d)}: ${v?v.st:'No record'}" ${v?`style="background:${ST[v.st]}"`:''}></i>`}).join('')}</div></div><div class="legend">${Object.entries(cnt).map(([k,n])=>`<span><i style="background:${ST[k]}"></i>${LBL[k]||k} ${n}</span>`).join('')||'<span>No records in the last 26 weeks.</span>'}</div><p class="mu">First record ${ds[0]?fd(ds[0]):'—'} · latest ${ds.length?fd(ds.at(-1)):'—'}</p></div>`}
- if(tab==='se')h+=`<div class="pay2"><div class="card"><h3>Sign-in</h3><p class="mu">You sign in with ${g?'Google':'email and password'}.</p>${g?'':'<button data-pwr="1">Send password reset email</button>'}</div><div class="card"><h3>Notes PIN</h3><p class="mu">${D.npin?'A 6-digit PIN protects your locked notes.':'No PIN set yet.'}</p><button data-p="Notes">Manage in Notes</button></div><div class="card"><h3>Account type</h3><p>${badge(U.role||'Member')}</p><p class="mu">Account types are set by an administrator.</p></div></div>`;
- return h}
 
 /* ---------- start ---------- */
 authView('login');ticker();
