@@ -382,6 +382,48 @@ details.mrow summary:has([data-mt]){grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}
 @media(max-width:860px){.setwrap{grid-template-columns:1fr}.snav{position:static;display:flex;overflow-x:auto;gap:6px;scrollbar-width:thin}.snav button{flex:none}.snav .sl small{display:none}}
 @media(max-width:480px){.themes{grid-template-columns:1fr}}
 
+/* v0.1.5 titles, admin, help, bulk calendar */
+.tchip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap;max-width:100%;position:relative;overflow:hidden}
+.tchip .tn{overflow:hidden;text-overflow:ellipsis}.tchip .te{font-size:14px;line-height:1}
+.tchip.fx-shimmer::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:tshim 2.8s infinite}
+.tchip.fx-pulse{animation:tpulse 2.2s ease-in-out infinite}
+@keyframes tshim{to{transform:translateX(100%)}}@keyframes tpulse{50%{transform:scale(1.05);filter:brightness(1.2)}}
+@media(prefers-reduced-motion:reduce){.tchip.fx-shimmer::after,.tchip.fx-pulse{animation:none}}
+.ptitles{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.pbio2{font-weight:400;white-space:pre-line;overflow-wrap:anywhere;text-align:left}
+.kv2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:24px}
+.ttprev{display:grid;gap:6px;padding:14px;border:1px dashed var(--line);border-radius:14px;margin-bottom:12px;background:color-mix(in srgb,var(--card) 70%,transparent)}#tprev{min-height:34px;display:flex;align-items:center}
+#ttf .two{display:grid;grid-template-columns:2fr 1fr;gap:12px}#ttf label{display:grid;gap:6px;font-size:13px;color:var(--mu)}#ttf input[type=color]{width:100%;height:38px;padding:2px;border-radius:10px;cursor:pointer}#ttf input[type=range]{width:100%}
+.emo{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.emo button{padding:4px 9px;min-width:36px}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid var(--line);flex-wrap:wrap}.trow:first-of-type{border-top:0}.trow.ed{background:color-mix(in srgb,var(--em) 8%,transparent);border-radius:10px}
+.trow .tm{display:grid;gap:4px;min-width:0;flex:1}.trow .tm .tchip{justify-self:start}
+.atool{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.atool input{flex:1;min-width:200px}.atool select{min-width:170px}
+.acct{display:grid;grid-template-columns:minmax(200px,1.2fr) minmax(260px,2fr) auto;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;transition:border-color .2s,background .2s}
+.acct:hover{border-color:color-mix(in srgb,var(--em) 45%,var(--line));background:color-mix(in srgb,var(--em) 4%,transparent)}
+.acct .ah{display:flex;gap:10px;align-items:center;min-width:0}.acct .an{display:grid;gap:2px;min-width:0}.acct .an small{overflow:hidden;text-overflow:ellipsis}
+.acct .dot{width:10px;height:10px;border-radius:50%;background:#8b9490;flex:none}.acct .dot.on{background:#2fd08c;box-shadow:0 0 0 3px color-mix(in srgb,#2fd08c 30%,transparent)}
+.acct .ac{display:flex;gap:12px;flex-wrap:wrap}.acct .al{display:grid;gap:4px;font-size:12px;color:var(--mu);min-width:150px;flex:1}.acct .aa{display:flex;gap:6px;flex-wrap:wrap}
+.msel{position:relative}.msel summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:38px;color:var(--tx)}.msel summary::-webkit-details-marker{display:none}.msel summary i{margin-left:auto;transition:transform .2s;display:inline-flex}.msel[open] summary i{transform:rotate(90deg)}
+.mpop{position:absolute;z-index:20;left:0;top:calc(100% + 6px);min-width:260px;max-width:min(92vw,340px);max-height:300px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.35);padding:8px;display:grid;gap:4px;animation:sfade .15s ease}
+.mopt{display:flex;align-items:center;gap:10px;padding:6px;border-radius:10px;cursor:pointer}.mopt:hover{background:color-mix(in srgb,var(--em) 8%,transparent)}.mopt input{width:18px;height:18px;flex:none}
+.rbar{display:grid;grid-template-columns:130px 1fr 32px;gap:10px;align-items:center;margin:8px 0}.rbar i{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.rbar u{display:block;height:100%;background:var(--em);border-radius:99px;transition:width .4s}.rbar b{text-align:right}
+.rtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+.ladder{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.rung{display:grid;justify-items:center;gap:2px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--tx);transition:.2s}.rung small{color:var(--mu);font-size:11px}.rung.on{border-color:var(--em);background:color-mix(in srgb,var(--em) 12%,transparent)}.rung.mine small{color:var(--em);font-weight:700}.rarr{color:var(--mu);font-style:normal}
+.roles{display:grid;gap:10px;margin-top:14px}.hrole{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}.hrole.mine{border-color:color-mix(in srgb,var(--em) 55%,var(--line))}
+.hrole summary{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none}.hrole summary::-webkit-details-marker{display:none}
+.hrole .hi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--em) 14%,transparent);color:var(--em)}.hrole .ht{display:grid;gap:3px;min-width:0}.hrole .rk{font-size:12px;color:var(--mu)}
+.hrole .chev{display:inline-flex;transition:transform .2s}.hrole[open] .chev{transform:rotate(90deg)}
+.hbody{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:4px 18px 18px}.hbody ul{margin:6px 0 0;padding-left:18px;display:grid;gap:5px;font-size:14px}.hbody h4{margin:0;display:flex;gap:6px;align-items:center}.hbody h4.ok{color:#2fd08c}.hbody h4.no{color:#ef5b5b}.hbody .hh{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}.hbody .hh p{margin:6px 0 0}
+.bbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.dc.abs:not(.sel){opacity:.6}
+.dc.bsel{border-color:var(--em);background:color-mix(in srgb,var(--em) 18%,transparent);box-shadow:0 0 0 2px var(--em)}.dc.bsel::before{content:'\2713';position:absolute;top:4px;right:6px;font-weight:800;color:var(--em);font-size:13px}.dc.bsel.off,.dc.bsel.abs{opacity:1}
+.bulk .bl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;max-height:140px;overflow:auto}.chip2{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--tx);font-size:12px}
+@media(max-width:900px){.acct{grid-template-columns:1fr}.rbar{grid-template-columns:100px 1fr 28px}}
+@media(max-width:620px){.hbody{grid-template-columns:1fr}.hrole summary{grid-template-columns:auto 1fr auto}.hrole .rk{display:none}#ttf .two{grid-template-columns:1fr}.mpop{position:static;margin-top:6px;max-width:none}}
+#ttf [hidden]{display:none!important}
+
+.hbody .hh .pn{display:inline;padding:0;background:none;border:0;font-weight:700;font-size:inherit;color:var(--tx);width:auto;min-width:0}
+
 </style>
 </head>
 <body>
@@ -399,7 +441,7 @@ details.mrow summary:has([data-mt]){grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}
  <nav id="nav"></nav>
  <main><header class="row"><button class="burger top" aria-label="Open menu">☰</button><div id="hello"></div></header><div id="view"></div></main>
 </div>
-<footer><div class="f1"><strong>Attendance Tracker</strong><span>© 2025–2026 <a class="brand" href="https://bryangablao.github.io/Accxs-Creations/" target="_blank" rel="noopener">Accxs Creations</a>. All rights reserved.</span><span>Version v0.1.4</span></div><div class="f2"><span><svg viewBox="0 0 36 18" width="32" height="16" role="img" aria-label="Philippine flag"><path fill="#0038a8" d="M0 0h36v9H0z"/><path fill="#ce1126" d="M0 9h36v9H0z"/><path fill="#fff" d="M0 0l15.6 9L0 18z"/><path stroke="#fcd116" d="M2.2 9h6.6M5.5 5.7v6.6M3.2 6.7l4.6 4.6M7.8 6.7l-4.6 4.6"/><g fill="#fcd116"><circle cx="5.5" cy="9" r="2"/><circle cx="1.4" cy="2.6" r=".8"/><circle cx="1.4" cy="15.4" r=".8"/><circle cx="12.8" cy="9" r=".8"/></g></svg> <b>Philippine Standard Time</b></span><span id="pst"></span></div><div class="f3"><a data-info="howto">How to use</a><a data-info="terms">Terms of Service</a><a data-info="privacy">Privacy Policy</a><a data-info="cookies">Cookie notice</a><a data-info="history">Version history</a></div></footer>
+<footer><div class="f1"><strong>Attendance Tracker</strong><span>© 2025–2026 <a class="brand" href="https://bryangablao.github.io/Accxs-Creations/" target="_blank" rel="noopener">Accxs Creations</a>. All rights reserved.</span><span>Version v0.1.5</span></div><div class="f2"><span><svg viewBox="0 0 36 18" width="32" height="16" role="img" aria-label="Philippine flag"><path fill="#0038a8" d="M0 0h36v9H0z"/><path fill="#ce1126" d="M0 9h36v9H0z"/><path fill="#fff" d="M0 0l15.6 9L0 18z"/><path stroke="#fcd116" d="M2.2 9h6.6M5.5 5.7v6.6M3.2 6.7l4.6 4.6M7.8 6.7l-4.6 4.6"/><g fill="#fcd116"><circle cx="5.5" cy="9" r="2"/><circle cx="1.4" cy="2.6" r=".8"/><circle cx="1.4" cy="15.4" r=".8"/><circle cx="12.8" cy="9" r=".8"/></g></svg> <b>Philippine Standard Time</b></span><span id="pst"></span></div><div class="f3"><a data-info="howto">How to use</a><a data-info="terms">Terms of Service</a><a data-info="privacy">Privacy Policy</a><a data-info="cookies">Cookie notice</a><a data-info="history">Version history</a></div></footer>
 <section id="page" hidden></section>
 <button id="theme"></button>
 <div id="cookie" class="card" hidden role="dialog" aria-label="Cookie notice"><div class="ck"><span><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h4>Your privacy matters</h4><p class="mu">This app stores only what it needs to work. There are no ads and no tracking cookies.</p><ul><li><b>Sign-in session:</b> keeps you logged in</li><li><b>Theme:</b> remembers dark or light mode</li><li><b>This notice:</b> remembers your choice</li></ul></div></div><div class="row"><button class="pri" id="ok">Accept</button><button data-info="privacy">Read privacy policy</button></div></div>
@@ -581,7 +623,7 @@ async function enter(u){
   x=a.data()||{};pr=b.data()||{};data=x.data;
   u={id:u.uid,email:u.email,created_at:u.metadata.creationTime,user_metadata:x.profile||{name:u.displayName},media:x.media||{}};
   if(live(pr.ban)){await fb.auth.signOut();return banned(pr.ban)}                // ban check still happens before the app opens
-  u.role=RANKS[pr.role]?pr.role:'Member';u.title=typeof pr.title==='string'?pr.title.slice(0,40):'';
+  u.role=RANKS[pr.role]?pr.role:'Member';u.titles=Array.isArray(pr.titles)?pr.titles.filter(x=>typeof x==='string').slice(0,10):[];
  }catch(e){return toast('Could not load records: '+e.message)}}
  U=u;SNAP=snapOf(data||{});D=Object.assign(fresh(),data);D.pay=D.pay||{};D.notes=D.notes||{};D.prec=D.prec||{};
  for(const r of Object.values(D.r))r.st={'ON LEAVE':'LEAVE W/PAY','HALF DAY':'UNDERTIME',HOLIDAY:'',LEAVE:'LEAVE W/PAY'}[r.st]??r.st;
@@ -653,7 +695,7 @@ const addDays=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
 const dow=s=>day(s).toLocaleString('en',{weekday:'short'});
 const mins=m=>m>=60?`${Math.floor(m/60)}h ${Math.round(m%60)}m`:`${Math.round(m)}m`;
 const MONTHS=Array.from({length:12},(_,i)=>new Date(2000,i,1).toLocaleString('en',{month:'long'}));
-const GROUPS=[['Daily use',['Dashboard','Calendar','Records','Notes']],['Reports & pay',['Reports','Payroll']],['Setup',['Schedule','Company','Settings','Admin Panel']],['Data',['Import / Export']],['Account',['My Profile','Logout']]];
+const GROUPS=[['Daily use',['Dashboard','Calendar','Records','Notes']],['Reports & pay',['Reports','Payroll']],['Setup',['Company','Settings','Admin Panel']],['Data',['Import / Export']],['Account',['My Profile','Help Center','Logout']]];
 const DESC={
  Calendar:['See the whole month at a glance. Every day is color-coded by its status. Click a day to add or fix it.',['Use ‹ and › to change the month (« » change the year).','Click any date to enter check in, break and check out.','Scroll down for the Year overview and click a month to jump to it.']],
  Records:['A searchable list of every day you saved. Use the filters to find a date or status, then edit or delete it.',['Pick a date, month, year or status to narrow the list.','Press Edit to fix a day, or Delete to remove it.','Press Add record to enter a new day.']],
@@ -671,8 +713,9 @@ DESC.Calendar=['A month view with every day color-coded by status. Pick a day to
 DESC.Company=['Your employers, past and present, with dates and time spent in each.',['Overview: your current job and the details of the selected company.','Employment history: every company in one table.','Career timeline: a bar for every company over the years.']];
 DESC['My Profile']=['Your picture, cover image, title, bio and account information. Personal details are read-only here.',['Use the camera buttons to change your picture or cover. You see a preview first.','Your title is assigned by the Owner or Co-Owner.','To change your name, birthdate, gender, bio, password or PIN, open Settings.']];
 DESC.Payroll=['Estimates the salary you will receive for each cut-off, each month and the whole year, using your attendance records.',['Salary Setup: pick your payroll schedule (week, quarter, half month, month or specific dates), payout dates, and the amount and frequency of every allowance and deduction.','Estimated Payroll: coverage period, expected payday and the full breakdown.','Payroll Overview: type in the Basic Pay, Commission and Deductions you received on each payday. Pick a year, open a month and the totals update as you type.','13th Month: your 13th month pay from the Basic Pay you recorded in Payroll Overview, divided by 12.']];
-DESC['Admin Panel']=['Manage accounts and the scrolling news bar. Only the Owner and Co-Owner can open this page.',['Account Management: see registered and online accounts, assign titles, change account types, ban or delete accounts.','Marquee News & Updates: add, edit, turn on or off and delete the announcements that scroll at the top for everyone.','The welcome message always stays first. Turned-off announcements are hidden but kept.']];
-DESC.Settings=['Everything you can change about the app and your account, in one place.',['General: light or dark look, time and date format, default status.','Personal Information: edit your details with Edit, Save changes and Cancel.','Profile: write your bio and see your title.','Account & Security: change password, get a reset link, manage your Notes PIN.','Privacy: hide your birthday or online status.']];
+DESC['Admin Panel']=['Manage accounts, titles and the scrolling news bar. Only the Owner and Co-Owner can open this page.',['Dashboard: totals, account types, new titles and the last content changes.','Account Management: search accounts, change account types, assign titles, ban or delete.','Titles: create titles with an emoji, colors, gradients and effects, then assign them to accounts.','Marquee News & Updates: add, edit, turn on or off and delete the announcements that scroll at the top.']];
+DESC.Settings=['Everything you can change about the app and your account, in one place.',['General: light or dark look, time and date format, default status.','Schedule: your shift times, working days and rest days.','Personal Information: edit your details with Edit, Save changes and Cancel.','Profile: write your bio and see your titles.','Account & Security: change password, get a reset link, manage your Notes PIN.','Privacy: hide your birthday or online status.']];
+DESC['Help Center']=['What each account type is, where it sits in the hierarchy and what it can and cannot do.',['Tap a type in the hierarchy to open its card.','Your own account type is highlighted.','This page only explains. It never changes anyone\u2019s permissions.']];
 
 const phead=p=>`<div class="phead"><h2>${p}</h2>${DESC[p]?`<button class="qm" data-how="${p}" title="How does this page work?" aria-label="How does this page work?">?</button>`:''}</div>`;
 
@@ -714,7 +757,7 @@ function reportsView(all){
  const a=all.filter(v=>v.d>=range[0]&&v.d<=range[1]),rt=filt.rt||'sum',ps=presets(),on=n=>ps[n][0]===range[0]&&ps[n][1]===range[1],iss=issues(a,range),
   nIss=['absent','norec','late','over','under','bad'].reduce((n,k)=>n+iss[k].length,0),
   sm=k=>a.reduce((n,v)=>n+(v.x[k]||0),0),c=f=>a.filter(f).length,sd={};a.forEach(v=>sd[v.st]=(sd[v.st]||0)+1);
- const tabs=[['sum','Summary'],['iss','Problem dates'],['auto','Auto status review'],['cha','Charts'],['log','Daily log']];
+ const tabs=[['sum','Summary'],['iss','Problem dates'],['cha','Charts'],['log','Daily log']];
  let h=`<div class="card toolbar"><div class="grow"><small class="mu">Date range</small><div class="seg">${Object.keys(ps).map(n=>`<button data-r="${n}" class="${on(n)?'on':''}">${n}</button>`).join('')}</div></div><label>From<input type="date" data-g="0" value="${range[0]}"></label><label>To<input type="date" data-g="1" value="${range[1]}"></label><div class="row" style="margin:0"><button id="rcsv">Export CSV</button><button id="print">Print / PDF</button></div></div><p class="mu" style="margin:-4px 0 12px">Showing <strong>${fd(range[0])}</strong> to <strong>${fd(range[1])}</strong> · ${a.length} saved record${a.length===1?'':'s'}</p><div class="chips" style="margin:0 0 16px">${tabs.map(([k,l])=>`<button data-fb="rt:${k}" class="${k===rt?'on':''}">${l}${k==='iss'&&nIss?` <small>(${nIss})</small>`:''}</button>`).join('')}</div>`;
  if(rt==='sum'){
   const due=a.filter(v=>!REST.includes(v.st)),rate=due.length?Math.round(due.filter(v=>!UNPAID.includes(v.st)).length/due.length*100):0,w=c(v=>v.x.w!=null);
@@ -731,7 +774,6 @@ function reportsView(all){
   const wk=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(n=>({n,v:0})),mh={};iss.absent.concat(iss.late).forEach(i=>wk[day(i.d).getDay()].v++);a.forEach(v=>mh[v.d.slice(0,7)]=(mh[v.d.slice(0,7)]||0)+(v.x.w||0)/60);
   h+=`<div class="pay2"><div class="card"><h3>Hours per day</h3><p class="mu">Bar color is the day's status. The dashed line is your required ${D.s.req} hours.</p>${a.length<=62?cols(a.map(v=>[fd(v.d)+' · '+v.st,(v.x.w||0)/60,ST[v.st],v.d.slice(8)]),{line:D.s.req,ll:'Required',u:' h'}):'<p class="mu">This range has too many days for a daily chart. Choose a range of about two months, or see the monthly chart.</p>'}</div><div class="card"><h3>Hours per month</h3>${cols(Object.entries(mh).map(([m,v])=>[m,v,'var(--em)',MONTHS[+m.slice(5)-1].slice(0,3)]),{u:' h'})}</div><div class="card"><h3>Status breakdown</h3>${donut(sd,ST)}</div><div class="card"><h3>Absences and lates by weekday</h3><p class="mu">Shows which weekdays you miss or arrive late most.</p>${cols(wk.map(x=>[x.n,x.v,'#f29b38',x.n]),{u:' days'})}</div><div class="card"><h3>Time lost (minutes)</h3>${bars({Late:sm('late'),Undertime:sm('early'),Overbreak:sm('over')})}</div><div class="card"><h3>Day-by-day strip</h3>${strip(range)}</div></div>`;
  }
- if(rt==='auto')h+=autoView(a);
  if(rt==='log'){
   h+=`<div class="card tw"><table class="tbl"><thead><tr><th>Date</th><th>Day</th><th>Status</th><th>In</th><th>Break out</th><th>Break in</th><th>Out</th><th class="n">Hours</th><th class="n">Total (h)</th><th class="n">Late (min)</th><th class="n">Under (min)</th><th class="n">Over (min)</th><th class="n">OT (h)</th><th>Note</th><th></th></tr></thead><tbody>${a.map(v=>`<tr><td>${fd(v.d)}</td><td>${dow(v.d)}</td><td><span class="tag" style="--c:${ST[v.st]}">${v.st}</span></td><td>${ft(v.r.i)}</td><td>${ft(v.r.bo)}</td><td>${ft(v.r.bi)}</td><td>${ft(v.r.o)}</td><td class="n">${hr(v.x.w)}</td><td class="n">${hr(v.x.tot)}</td><td class="n">${v.x.late||''}</td><td class="n">${v.x.early||''}</td><td class="n">${v.x.over||''}</td><td class="n">${v.x.ot?hr(v.x.ot):''}</td><td>${E(v.r.note)}</td><td><button data-d="${v.d}">Edit</button></td></tr>`).join('')||'<tr><td colspan="15" class="mu">No records in this range.</td></tr>'}</tbody><tfoot><tr><td colspan="7">Totals</td><td class="n">${hr(sm('w'))}</td><td class="n">${hr(sm('tot'))}</td><td class="n">${sm('late')}</td><td class="n">${sm('early')}</td><td class="n">${sm('over')}</td><td class="n">${hr(sm('ot'))}</td><td colspan="2"></td></tr></tfoot></table></div>`;
  }
@@ -1034,8 +1076,10 @@ const tenure=c=>{const a=c.hired||c.start,b=c.active?iso(new Date()):c.end;retur
 
 function ask(title,text,yes='Confirm',no='Cancel'){return new Promise(done=>{const d=$('#ask');d.innerHTML=`<h2>${E(title)}</h2><p class="mu">${E(text)}</p><form method="dialog" class="row"><button value="no">${no}</button><button value="yes" class="pri">${yes}</button></form>`;d.returnValue='';d.onclose=()=>done(d.returnValue==='yes');d.showModal()})}
 const PAGES=GROUPS.flatMap(g=>g[1]);
-const NAV={'Admin Panel':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',Notes:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',Company:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>','13th Month':'<path d="M12 3v18M16 7h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8"/>',Dashboard:'<path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/>',Calendar:'<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>',Records:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',Schedule:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',Reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',Payroll:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/>','Import / Export':'<path d="M8 4v14l-4-4M16 20V6l4 4"/>',Settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','My Profile':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',Logout:'<path d="M10 4H4v16h6M16 8l4 4-4 4M20 12H9"/>'};
+const NAV={'Help Center':'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>','Admin Panel':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',Notes:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',Company:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>','13th Month':'<path d="M12 3v18M16 7h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8"/>',Dashboard:'<path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/>',Calendar:'<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>',Records:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',Schedule:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',Reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',Payroll:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/>','Import / Export':'<path d="M8 4v14l-4-4M16 20V6l4 4"/>',Settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','My Profile':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',Logout:'<path d="M10 4H4v16h6M16 8l4 4-4 4M20 12H9"/>'};
 function go(p){
+ if(p==='Schedule'){filt.st='sch';p='Settings'}
+ if(p==='Help'){p='Help Center'}
  if(p==='13th Month'){filt.pt='m13';p='Payroll'}
  if(p==='Admin Panel'&&!canAdmin()){toast('The Admin Panel is only for the Owner and Co-Owner.');p='Dashboard'}
  if(p==='Logout')return void ask('Log out?','Your saved records stay in your account. You can sign in again anytime.','Log out','Stay').then(async ok=>{if(ok){await prFlush();leave();fb.auth.signOut()}});
@@ -1057,16 +1101,16 @@ function go(p){
   let a=all.filter(v=>(!filt.y||v.d.startsWith(filt.y))&&(!filt.m||v.d.slice(5,7)===filt.m)&&(!filt.s||v.st===filt.s)&&(!filt.q||v.d===filt.q));if(!filt.asc)a.reverse();
   h+=`<div class="card toolbar"><label>Exact date<input type="date" data-f="q" value="${filt.q}"></label><label>Month<select data-f="m">${opts(Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')),filt.m,'All months')}</select></label><label>Year<select data-f="y">${opts([...new Set(all.map(v=>v.d.slice(0,4)))],filt.y,'All years')}</select></label><label>Status<select data-f="s">${opts(Object.keys(ST),filt.s,'All statuses')}</select></label><div class="row" style="margin:0"><button id="sort">${filt.asc?'Oldest':'Newest'} first</button><button data-clear="1">Clear filters</button></div><div class="grow"></div><button class="pri" data-d="${iso(new Date())}">+ Add record</button></div><p class="mu" style="margin:-4px 0 12px">${a.length} of ${all.length} records shown</p>${a.map(card).join('')||'<p class="mu">No matching records.</p>'}`;
  }
- if(p==='Schedule'){const s=D.s;h+=`<form id="sched"><fieldset class="fs"><legend>1 · Shift times</legend><p class="mu">Your normal check in, break and check out.</p><div class="grid">${TF.map((k,i)=>inp(k,TL[i],'time',s[k])).join('')}</div></fieldset><fieldset class="fs"><legend>2 · Rules</legend><div class="grid">${inp('req','Required hours per day','number',s.req)}${inp('grace','Grace period (minutes)','number',s.grace)}</div><div class="row">${chk('paid','Paid break',s.paid)}${chk('night','Overnight shifts',s.night)}</div><p class="hint">Grace period: minutes you can arrive late before it counts as late. Paid break: the break is counted as worked time.</p></fieldset><fieldset class="fs"><legend>3 · Working days</legend><p class="mu">Unchecked days are rest days.</p><div class="row">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((n,i)=>chk('d'+i,n,s.days.includes(i))).join('')}</div></fieldset><button class="pri">Save schedule</button><p class="mu">Saved records keep the schedule they were recorded with.</p></form>`}
  if(p==='Reports'){range=range||[key+'-01',iso(new Date(y,mo+1,0))];h+=reportsView(all)}
  if(p==='Company')h+=coView();
  if(p==='Notes')h+=notesView();
  if(p==='Import / Export')h+=`<div class="pay2"><div class="card"><h3>1 · Export to CSV</h3><p class="mu">Download your records as a spreadsheet file.</p><div class="row"><button data-x="">All records</button><button data-x="${key}">${title}</button><button data-x="${y}">Year ${y}</button></div></div><div class="card"><h3>2 · Backup and restore</h3><p class="mu">A JSON backup keeps everything. Restore it later or on another device.</p><div class="row"><button id="backup">Download JSON backup</button></div><label>Restore a JSON backup<input type="file" id="json" accept=".json"></label></div></div><div class="card"><h3>3 · Import from CSV</h3><p class="mu">Bring in old records. In Google Sheets use File › Download › CSV. Then match the columns and preview before importing.</p><label>Choose CSV file<input type="file" id="csv" accept=".csv"></label><div id="prev"></div></div><p class="mu">Google Sheets is not connected. Transfer records by CSV.</p>`;
  if(p==='Payroll')h+=payView(all);
  if(p==='Admin Panel')h+=adminView();
+ if(p==='Help Center')h+=helpView();
  if(p==='Settings')h+=settingsView();
  if(p==='My Profile')h+=profView(all);
- $('#view').innerHTML=h;if(p==='Admin Panel'&&filt.at!=='mq')loadPeople();const vw=$('#view');vw.style.animation='none';vw.offsetWidth;vw.style.animation='';
+ $('#view').innerHTML=h;if(p==='Admin Panel'&&(!filt.at||filt.at==='dash'||filt.at==='acc'))loadPeople();if(p==='Admin Panel'&&filt.at==='ti')ttSync();const vw=$('#view');vw.style.animation='none';vw.offsetWidth;vw.style.animation='';
 }
 function tick(){if(U){const q=$('#qptext');if(q){const i=qpInfo();q.textContent=qpText(i.r,i.nx)}}if(U)$('#hello').innerHTML=`Welcome, <strong>${E(U.user_metadata?.name||U.email)}</strong><br><span class="mu">${new Date().toLocaleString('en',{dateStyle:'full',timeStyle:'medium',hour12:!D.p.h24})}</span>`}
 setInterval(tick,1000);
@@ -1123,10 +1167,6 @@ $('#dlg').onsubmit=guard(async e=>{
  if(d!==from)delete D.r[from];D.r[d]=r;
  if(await save()){$('#dlg').close();go(page);toast('Record saved')}
 });
-
-
-/* Reports › Auto status review: filter by date, day, name or status */
-$('#app').addEventListener('input',e=>{if(e.target.id==='aq'){const q=e.target.value.toLowerCase().trim();let n=0;document.querySelectorAll('#alist tr[data-s]').forEach(r=>{const h=!r.dataset.s.includes(q);r.hidden=h;if(!h)n++});const c=$('#acnt');if(c)c.textContent=n}});
 /* ---------- import / export ---------- */
 const HEAD=['DATE','CHECK IN','BREAK OUT','BREAK IN','CHECK OUT','STATUS','TOTAL HRS.','YEAR','MONTH',"DAY'S COUNT",'TOTAL HOURS','NOTE','TIME SPENT'];
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -1162,6 +1202,16 @@ $('#app').onclick=async e=>{
  if(e.target.closest('#adm2')&&b)return admClick(e);
  if(x.mq)return mqAct(x.mq,x.id);
  if(x.pedit)return pEdit(true);
+ if(x.tt)return ttAct(x.tt,x.id);
+ if(x.emo!==undefined){const f=$('#ttf');if(f){f.e.value=x.emo;ttSync()}return}
+ if(x.bm!==undefined){filt.bm=x.bm==='1';if(!filt.bm)filt.bs=[];return go(page)}
+ if(x.bsel){filt.bs=filt.bs||[];const i=filt.bs.indexOf(x.bsel);i<0?filt.bs.push(x.bsel):filt.bs.splice(i,1);return go(page)}
+ if(x.ba){const key=iso(cur).slice(0,7),n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate(),all=Array.from({length:n},(_,i)=>`${key}-${String(i+1).padStart(2,'0')}`);
+  if(x.ba==='all')filt.bs=[...new Set([...(filt.bs||[]),...all])];
+  if(x.ba==='work')filt.bs=[...new Set([...(filt.bs||[]),...all.filter(d=>D.s.days.includes(day(d).getDay()))])];
+  if(x.ba==='clear')filt.bs=[];
+  if(x.ba==='apply')return bulkApply();
+  return go(page)}
  if(x.pcancel!==undefined)return go(page);
  if(x.fpw)return sendReset();
  if(x.th){theme(x.th==='light');return go(page)}
@@ -1201,6 +1251,8 @@ $('#app').onclick=async e=>{
 $('#app').onchange=async e=>{
  const t=e.target,x=t.dataset;
  if(x.mqon)return mqToggle(x.mqon,t.checked);
+ if(t.id==='admrole')return admFilter();
+ if(t.id==='bst'){filt.bst=t.value;return}
  if(x.role)return admChange(e);
  if(x.pr)return prFix(t);
  if(x.img)return imgPick(t);
@@ -1226,6 +1278,7 @@ $('#app').onsubmit=guard(async e=>{
  if(f.id==='pwf')return savePw(f);
  if(f.id==='bioform')return saveBio(f);
  if(f.id==='privf')return savePriv(f);
+ if(f.id==='ttf')return ttSave(f);
  if(f.id==='sched'){if(!(v.req>0&&v.req<=18)||!(v.grace>=0))return toast('Check required hours and grace period.');D.s={...Object.fromEntries(TF.map(k=>[k,v[k]])),req:+v.req,grace:+v.grace,paid:!!v.paid,night:!!v.night,days:[0,1,2,3,4,5,6].filter(i=>v['d'+i])}}
  if(f.id==='paycfg'){const m=savePay(v);if(m)return toast(m)}
  if(f.id==='prefs')D.p={...D.p,def:v.def,h24:!!v.h24,dmy:!!v.dmy,mon:!!v.mon};
@@ -1267,7 +1320,7 @@ privacy:{t:'Privacy Policy',sub:'Last updated December 12, 2026. This explains w
 ['rights','Your rights',['Under the Philippine Data Privacy Act of 2012 you may ask what data we hold about you.','You may ask to correct or delete it, and to object to its processing.','You can edit your profile and export your records in the app.','You may also contact the National Privacy Commission with a complaint.','For privacy requests or account deletion, contact Accxs Creations through its website.']]]},
 howto:{t:'How to use',sub:'A quick tour. Use the buttons to open each page.',s:[
 ['start','1. Get started',['Register with your name, email, birthdate and gender, or use Sign in with Google.','Use the sun or moon icon to switch between dark and light mode.','The ☰ button in the side panel collapses it.']],
-['sched','2. Set your schedule',['Open Schedule and enter your usual check in, break and check out times.','Set required hours, grace minutes and your working days.','Changing the schedule does not change old records.'],'Schedule'],
+['sched','2. Set your schedule',['Open Settings › Schedule and enter your usual check in, break and check out times.','Set required hours, grace minutes and your working days.','Changing the schedule does not change old records.'],'Settings'],
 ['record','3. Record a day',['Open Calendar and click a date, or press Record today on the dashboard.','Or use Quick punch on the Dashboard. One button records the current time for Clock in, Start break, End break and Clock out.','Enter check in, break out, break in and check out.','Hours, late, undertime, overbreak and overtime are calculated for you.','Reset to default clears the day’s entries.'],'Calendar'],
 ['status','4. Understand statuses',['Automatic picks PRESENT, LATE, OVERBREAK, UNDERTIME or RDOT from your times. Extra minutes after your required hours are shown as total time but not counted.','Choose OVERTIME yourself when overtime was approved. Only then are the extra hours counted and paid.','Pick a status yourself for PAID OFF, LEAVE w/Pay, ABSENT, NWNP or REST DAY.','Holidays are not a status. Write the holiday in the note.']],
 ['records','5. Review records',['Records lists every day with filters for month, year and status.','Edit or delete any day. Deleting asks for confirmation.'],'Records'],
@@ -1275,7 +1328,7 @@ howto:{t:'How to use',sub:'A quick tour. Use the buttons to open each page.',s:[
 ['payroll','7. Payroll',['Open Salary setup and enter your basic salary, how often you are paid, allowances and deductions.','This cut-off shows your estimated payslip. Monthly summary and Yearly estimate add it all up.'],'Payroll'],
 ['pay','8. 13th month pay (Payroll › 13th Month)',['Enter your monthly basic salary under Payroll › Salary setup.','PAID OFF and LEAVE w/Pay count as paid days. ABSENT and NWNP do not.','Late, undertime and overbreak minutes are deducted.'],'13th Month'],
 ['backup','9. Back up and import',['Download a JSON backup often.','Import old records from a CSV and match the columns first.'],'Import / Export']]},
-history:{t:'Version history',sub:'What changed in each release.',s:[['v014','v0.1.4',['Settings is now organized into General, Personal Information, Profile, Account & Security and Privacy.','Personal details and your new Bio are edited only in Settings. The Profile page shows them read-only.','Account & Security: change password with a strength check, a Forgot password email link, session information and your Notes PIN in one place.','Titles are assigned by the Owner or Co-Owner in the Admin Panel and shown on the Profile page.','Privacy options: hide your birthday from the news bar and hide your online status.']],['v013','v0.1.3',['The status window now shows the status the system picked (for example Absent) and whatever you choose there is saved as the final status.','The calendar, status window and reports all use one rule: a saved status always wins, and the automatic status is used only when nothing is saved.','New Reports tab, Auto status review, lists days that still use an automatic status first, with search by date, day, name or status.']],['v012','v0.1.2',['Payroll Overview is now a manual monthly record: pick a year, open a month and type the Basic Pay, Commission and Deductions for Payday 1 and Payday 2. Totals and net salary update as you type and save automatically.','13th Month now uses the Basic Pay you recorded in Payroll Overview (basic pay ÷ 12). It is a tab inside Payroll and no longer a separate sidebar item.','Account management is now the Admin Panel, a full page for the Owner and Co-Owner only.','New Marquee News & Updates in the Admin Panel: add, edit, turn on or off and delete the announcements that scroll in the top bar for everyone.']],['v011','v0.1.1',['Payroll tabs are now Estimated Payroll, Payroll Overview, 13th Month and Salary Setup.','Payroll Overview merges the monthly and yearly pages: each month shows its paydays with full breakdowns and editable payday dates.','New 13th Month dashboard with monthly breakdown, calculator, yearly comparison and printable report.','Sidebar menu items are now left-aligned.']],['v010','v0.1.0',['New Notes page with pin, lock, open and delete, and a PIN you create in Settings (stored only as a salted hash).','Day report in the calendar: shift, time spent, break and working hours. The scheduled break now follows your actual break, rounded to the hour.','Payroll schedules: every week, quarter, half month, month or specific cut-off dates, with editable payout dates. Each allowance and contribution has its own amount and frequency.','New My Profile with profile picture and cover image, new Calendar and Company layouts, consistent icons.','Faster sign-in and saving: fewer database requests, changes saved field by field, no double submits.']],['v002','v0.0.2',['Menu grouped into Daily use, Reports & pay, Setup, Data and Account, with a short guide on every page.','Reports rebuilt: Summary, Problem dates (absent, late, overbreak, undertime and more), Charts and Daily log.','New Payroll page: estimated pay per cut-off, monthly summary and yearly estimate.','Company now has an end date and shows time spent in each company.']],['v001','v0.0.1',['Sign in with email or Google.','Calendar, daily time records, schedules and records list.','Reports, 13th month estimate, CSV and JSON tools.','Dark and light themes.']]]}};
+history:{t:'Version history',sub:'What changed in each release.',s:[['v015','v0.1.5',['Schedule moved from Setup into Settings. Your saved schedule is unchanged.','Calendar: Select multiple dates, then give them all one status without entering any times. Rest days and Absent days are dimmed. Working days are never dimmed.','New Help Center explaining the seven account types and what each one can do.','Profile now has Overview (with your personal information, titles and bio) and Activity.','Admin Panel redesigned with Dashboard, Account Management, Titles and Marquee News. Titles can be created with emoji, colors, gradients, neon and more, and several can be assigned to each account.','Removed Auto status review from Reports.']],['v014','v0.1.4',['Settings is now organized into General, Personal Information, Profile, Account & Security and Privacy.','Personal details and your new Bio are edited only in Settings. The Profile page shows them read-only.','Account & Security: change password with a strength check, a Forgot password email link, session information and your Notes PIN in one place.','Titles are assigned by the Owner or Co-Owner in the Admin Panel and shown on the Profile page.','Privacy options: hide your birthday from the news bar and hide your online status.']],['v013','v0.1.3',['The status window now shows the status the system picked (for example Absent) and whatever you choose there is saved as the final status.','The calendar, status window and reports all use one rule: a saved status always wins, and the automatic status is used only when nothing is saved.','New Reports tab, Auto status review, lists days that still use an automatic status first, with search by date, day, name or status.']],['v012','v0.1.2',['Payroll Overview is now a manual monthly record: pick a year, open a month and type the Basic Pay, Commission and Deductions for Payday 1 and Payday 2. Totals and net salary update as you type and save automatically.','13th Month now uses the Basic Pay you recorded in Payroll Overview (basic pay ÷ 12). It is a tab inside Payroll and no longer a separate sidebar item.','Account management is now the Admin Panel, a full page for the Owner and Co-Owner only.','New Marquee News & Updates in the Admin Panel: add, edit, turn on or off and delete the announcements that scroll in the top bar for everyone.']],['v011','v0.1.1',['Payroll tabs are now Estimated Payroll, Payroll Overview, 13th Month and Salary Setup.','Payroll Overview merges the monthly and yearly pages: each month shows its paydays with full breakdowns and editable payday dates.','New 13th Month dashboard with monthly breakdown, calculator, yearly comparison and printable report.','Sidebar menu items are now left-aligned.']],['v010','v0.1.0',['New Notes page with pin, lock, open and delete, and a PIN you create in Settings (stored only as a salted hash).','Day report in the calendar: shift, time spent, break and working hours. The scheduled break now follows your actual break, rounded to the hour.','Payroll schedules: every week, quarter, half month, month or specific cut-off dates, with editable payout dates. Each allowance and contribution has its own amount and frequency.','New My Profile with profile picture and cover image, new Calendar and Company layouts, consistent icons.','Faster sign-in and saving: fewer database requests, changes saved field by field, no double submits.']],['v002','v0.0.2',['Menu grouped into Daily use, Reports & pay, Setup, Data and Account, with a short guide on every page.','Reports rebuilt: Summary, Problem dates (absent, late, overbreak, undertime and more), Charts and Daily log.','New Payroll page: estimated pay per cut-off, monthly summary and yearly estimate.','Company now has an end date and shows time spent in each company.']],['v001','v0.0.1',['Sign in with email or Google.','Calendar, daily time records, schedules and records list.','Reports, 13th month estimate, CSV and JSON tools.','Dark and light themes.']]]}};
 function showPage(k){const doc=k==='cookies'?'privacy':k,d=DOCS[doc];$('#page').innerHTML=`<div class="doc"><div class="tabs"><button id="back">← Back</button>${Object.entries(DOCS).map(([i,v])=>`<button data-info="${i}" class="${i===doc?'on':''}">${v.t}</button>`).join('')}</div><h1>${d.t}</h1><p class="mu">${d.sub}</p><div class="docgrid"><aside class="toc card"><small>ON THIS PAGE</small>${d.s.map(([i,t])=>`<a data-go="L${i}">${t}</a>`).join('')}</aside><div>${d.s.map(([i,t,b,go])=>`<section class="card" id="L${i}"><h3>${t}</h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>${go?`<button data-open="${go}">Open ${go}</button>`:''}</section>`).join('')}</div></div></div>`;$('#page').hidden=false;$('#page').scrollTop=0;if(k==='cookies')$('#Lcookies').scrollIntoView()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-info]'),g=e.target.closest('[data-go]'),o=e.target.closest('[data-open]');if(t)showPage(t.dataset.info);if(e.target.id==='back')$('#page').hidden=true;if(g)$('#'+g.dataset.go).scrollIntoView({behavior:'smooth'});if(o){if(!U)return toast('Log in first to open this page.');$('#page').hidden=true;go(o.dataset.open)}});
 
@@ -1286,26 +1339,29 @@ document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');
 let PEOPLE=[];
 const ADMINPANEL=6;                                   // Co-Owner (6) and Owner (7). The old Account management allowed Administrator (5).
 const canAdmin=()=>!!U&&myRank()>=ADMINPANEL;
-async function openAdmin(){if(!canAdmin())return toast('The Admin Panel is only for the Owner and Co-Owner.');filt.at='acc';go('Admin Panel')}
+async function openAdmin(){if(!canAdmin())return toast('The Admin Panel is only for the Owner and Co-Owner.');filt.at='dash';go('Admin Panel')}
 async function loadPeople(force){
  if(!canAdmin())return;
  if(PEOPLE.length&&!force)return drawAdmin();
  try{PEOPLE=(await fb.col().get()).docs.map(x=>({id:x.id,...x.data()}));drawAdmin()}catch(e){const el=$('#adm2');if(el)el.innerHTML=`<p class="err">Could not load accounts: ${E(e.message)}</p>`}
 }
+const ADM_TABS=[['dash','Dashboard','layers','Overview of your community'],['acc','Account Management','users','Accounts, roles and titles'],['ti','Titles','award','Create and style titles'],['mq','Marquee News & Updates','bell','Scrolling announcements']];
 function adminView(){
  if(!canAdmin())return`<div class="empty">${ico('shield',32)}<b>Access restricted</b><span>The Admin Panel is only for the Owner and Co-Owner.</span></div>`;
- const tab=filt.at||'acc';
- return`<div class="chips" style="margin:0 0 16px"><button data-fb="at:acc" class="${tab==='acc'?'on':''}">${ico('users',15)} Account Management</button><button data-fb="at:mq" class="${tab==='mq'?'on':''}">${ico('bell',15)} Marquee News &amp; Updates</button></div>`+(tab==='acc'?`<div id="adm2"><p class="mu">Loading accounts…</p></div>`:mqView());
+ const tab=ADM_TABS.some(x=>x[0]===filt.at)?filt.at:'dash';
+ const nav=`<div class="snav" role="navigation" aria-label="Admin sections">${ADM_TABS.map(([k,l,i,d])=>`<button data-fb="at:${k}" class="${k===tab?'on':''}" ${k===tab?'aria-current="page"':''}><span class="si">${ico(i,18)}</span><span class="sl"><b>${l}</b><small>${d}</small></span></button>`).join('')}</div>`;
+ const body=tab==='mq'?mqView():tab==='ti'?titlesView():`<div id="adm2"><p class="mu">Loading accounts…</p></div>`;
+ return`<div class="setwrap">${nav}<div class="setbody" id="setbody">${body}</div></div>`;
 }
 /* ---------- Marquee News & Updates: one shared document, config/marquee, read by everyone, written by Owner and Co-Owner ---------- */
-let MQ=[],mqUnsub=null;
+let MQ=[],mqUnsub=null,mqMeta={up:0,by:''};
 const mqRef=()=>firebase.firestore().collection('config').doc('marquee');
 const mqClean=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(0,50).map(x=>({id:String(x.id||'').replace(/\W/g,'').slice(0,24)||Math.random().toString(36).slice(2,10),t:x.t.trim().slice(0,200),on:x.on!==false}));
 function mqWatch(){
- if(!fb||mqUnsub)return;
- mqUnsub=mqRef().onSnapshot(s=>{MQ=s.exists?mqClean((s.data()||{}).items):[];ticker();if(page==='Admin Panel'&&filt.at==='mq'&&!document.activeElement?.closest?.('#mqadd,.mqi'))go(page)},e=>{console.warn('Announcements unavailable:',e.code);MQ=[];ticker()});
+ if(!fb)return;ttWatch();if(mqUnsub)return;
+ mqUnsub=mqRef().onSnapshot(s=>{MQ=s.exists?mqClean((s.data()||{}).items):[];mqMeta=s.exists?{up:+(s.data()||{}).up||0,by:(s.data()||{}).by||''}:{up:0,by:''};ticker();if(page==='Admin Panel'&&filt.at==='mq'&&!document.activeElement?.closest?.('#mqadd,.mqi'))go(page)},e=>{console.warn('Announcements unavailable:',e.code);MQ=[];ticker()});
 }
-function mqStop(){mqUnsub?.();mqUnsub=null;MQ=[]}
+function mqStop(){mqUnsub?.();mqUnsub=null;MQ=[];ttStop()}
 async function mqWrite(next){
  if(!canAdmin()){toast('Only the Owner and Co-Owner can change announcements.');return false}
  if(!fb){toast('Not connected to the database.');return false}
@@ -1336,15 +1392,30 @@ $('#app').addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#a
 
 function drawAdmin(){
  const el=$('#adm2');if(!el||!canAdmin())return;
- const on=PEOPLE.filter(online).length,q=($('#admq')||{}).value||'',list=[...PEOPLE].sort((a,b)=>online(b)-online(a)||(a.name||'').localeCompare(b.name||''));
- el.innerHTML=`<div class="sgrid"><div class="sc"><span>Registered accounts</span><b>${PEOPLE.length}</b></div><div class="sc" style="--c:#2fd08c"><span>Online now</span><b>${on}</b></div></div><input id="admq" placeholder="Search by name or email" value="${E(q)}" style="width:100%;margin:6px 0 12px"><div id="plist">${list.map(p=>{const r=RANKS[p.role]?p.role:'Member',can=p.id!==U.id&&RANKS[r]<myRank(),ok=can?'':'disabled';return`<div class="card person" data-s="${E((p.name+' '+p.email).toLowerCase())}"><span class="dot ${online(p)?'on':''}"></span><div style="flex:1;min-width:150px"><strong>${E(p.name||p.email)}</strong> ${badge(r)}${p.title?` <span class="chip2">${E(p.title)}</span>`:''}<br><small class="mu">${online(p)?'Online':'Offline'}${live(p.ban)?' · Banned':''}</small></div><span class="ttl"><input data-tin="${p.id}" value="${E(p.title||'')}" maxlength="40" placeholder="Title (none)" aria-label="Title for ${E(p.name||p.email)}"><button data-a="title" data-id="${p.id}" title="Save title">${ico('save',15)}</button></span><select data-role="${p.id}" ${ok} aria-label="Account type">${[...new Set([r,...ROLES.filter(x=>RANKS[x]<myRank())])].map(x=>`<option ${x===r?'selected':''}>${x}</option>`).join('')}</select><button data-a="prof" data-id="${p.id}">Profile</button><button data-a="ban" data-id="${p.id}" ${ok}>${live(p.ban)?'Unban':'Ban'}</button><button data-a="del" data-id="${p.id}" ${ok}>Delete Account</button></div>`}).join('')}</div>`;
- admInput({target:$('#admq')});
+ if((filt.at||'dash')==='dash')return drawDash(el);
+ const on=PEOPLE.filter(online).length,q=($('#admq')||{}).value||'',fr=($('#admrole')||{}).value||'',list=[...PEOPLE].sort((a,b)=>online(b)-online(a)||(a.name||'').localeCompare(b.name||'')),roles=[...new Set(PEOPLE.map(p=>RANKS[p.role]?p.role:'Member'))].sort((a,b)=>RANKS[b]-RANKS[a]);
+ el.innerHTML=`<div class="panel"><div class="ph"><h3>${ico('users',18)} Account Management</h3><span class="mu">${PEOPLE.length} account${PEOPLE.length===1?'':'s'} · ${on} online</span></div>
+ <div class="atool"><input id="admq" placeholder="Search by name or email" value="${E(q)}" aria-label="Search accounts"><select id="admrole" aria-label="Filter by account type"><option value="">All account types</option>${roles.map(r=>`<option ${r===fr?'selected':''}>${r}</option>`).join('')}</select></div>
+ <div id="plist">${list.map(p=>{const r=RANKS[p.role]?p.role:'Member',can=p.id!==U.id&&RANKS[r]<myRank(),ok=can?'':'disabled';return`<div class="acct person" data-s="${E((p.name+' '+p.email).toLowerCase())}" data-r="${r}">
+  <div class="ah"><span class="dot ${online(p)?'on':''}" title="${online(p)?'Online':'Offline'}"></span><div class="an"><strong>${E(p.name||p.email)}</strong> ${badge(r)}<small class="mu">${E(p.email||'')} · ${online(p)?'Online':'Offline'}${live(p.ban)?' · Banned':''}</small></div></div>
+  <div class="ac"><label class="al">Account type<select data-role="${p.id}" ${ok} aria-label="Account type">${[...new Set([r,...ROLES.filter(x=>RANKS[x]<myRank())])].map(x=>`<option ${x===r?'selected':''}>${x}</option>`).join('')}</select></label>${titlePicker(p)}</div>
+  <div class="aa"><button data-a="prof" data-id="${p.id}">${ico('user',14)} Profile</button><button data-a="ban" data-id="${p.id}" ${ok}>${ico('ban',14)} ${live(p.ban)?'Unban':'Ban'}</button><button class="danger" data-a="del" data-id="${p.id}" ${ok}>${ico('trash',14)} Delete</button></div></div>`}).join('')||'<div class="empty sm"><b>No accounts found</b></div>'}</div></div>`;
+ admFilter();
 }
-function admInput(e){if(e.target&&e.target.id==='admq')document.querySelectorAll('#plist .person').forEach(r=>r.hidden=!r.dataset.s.includes(e.target.value.toLowerCase()))}
+function admFilter(){const q=(($('#admq')||{}).value||'').toLowerCase().trim(),fr=($('#admrole')||{}).value||'';document.querySelectorAll('#plist .person').forEach(r=>r.hidden=!(r.dataset.s.includes(q)&&(!fr||r.dataset.r===fr)))}
+function drawDash(el){
+ const by={};PEOPLE.forEach(p=>{const r=RANKS[p.role]?p.role:'Member';by[r]=(by[r]||0)+1});const mx=Math.max(1,...Object.values(by)),act=MQ.filter(x=>x.on).length,nm=id=>{const p=PEOPLE.find(x=>x.id===id);return p?(p.name||p.email):''};
+ const rec=[...TT].filter(t=>t.c).sort((x,y)=>y.c-x.c).slice(0,5);
+ el.innerHTML=`<div class="sgrid"><div class="sc"><span>Total users</span><b>${PEOPLE.length}</b></div><div class="sc" style="--c:#2fd08c"><span>Online now</span><b>${PEOPLE.filter(online).length}</b></div><div class="sc" style="--c:#ef5b5b"><span>Banned</span><b>${PEOPLE.filter(p=>live(p.ban)).length}</b></div><div class="sc" style="--c:#c264e8"><span>Titles created</span><b>${TT.length}</b></div><div class="sc" style="--c:#4c9bf5"><span>Active announcements</span><b>${act}</b></div></div>
+ <div class="two-col"><div class="panel"><div class="ph"><h3>${ico('users',18)} Account types</h3></div>${ROLES.filter(r=>by[r]).map(r=>`<div class="rbar"><span>${badge(r)}</span><i><u style="width:${by[r]/mx*100}%"></u></i><b>${by[r]}</b></div>`).join('')||'<p class="mu">No accounts.</p>'}</div>
+ <div class="panel"><div class="ph"><h3>${ico('award',18)} Recently created titles</h3><button class="lnk" data-fb="at:ti">Manage</button></div>${rec.length?rec.map(t=>`<div class="rtitle">${titleChip(t)}<small class="mu">${fd(iso(new Date(t.c)))}</small></div>`).join(''):'<p class="mu">No titles created yet.</p>'}</div></div>
+ <div class="panel"><div class="ph"><h3>${ico('refresh',18)} Content updates</h3></div><div class="kvs"><div class="kv"><span>${ico('bell',16)}Announcements last changed</span><b>${mqMeta.up?E(sdate(mqMeta.up))+(nm(mqMeta.by)?' by '+E(nm(mqMeta.by)):''):'<em class="mu">Never</em>'}</b></div><div class="kv"><span>${ico('award',16)}Titles last changed</span><b>${ttMeta.up?E(sdate(ttMeta.up))+(nm(ttMeta.by)?' by '+E(nm(ttMeta.by)):''):'<em class="mu">Never</em>'}</b></div></div><p class="hint">Only changes saved to the shared settings are listed. Account actions are not logged.</p></div>`;
+}
+function admInput(e){if(e.target&&e.target.id==='admq')admFilter()}
 async function admClick(e){
  const b=e.target.closest('button');if(!b||!canAdmin())return;const p=PEOPLE.find(x=>x.id===b.dataset.id);if(!p)return;
  if(b.dataset.a==='prof')showProf(p);
- if(b.dataset.a==='title')return setTitle(p,b);
+ if(b.dataset.a==='titles')return saveUserTitles(p,b);
  if(b.dataset.a==='ban'){if(RANKS[p.role]>=myRank()||p.id===U.id)return;if(live(p.ban)){if(await ask('Unban account?',p.name+' will be able to sign in again.','Unban'))setBan(p,null)}else sub(`<h2>Suspend account</h2><p class="mu">${E(p.name)} · ${E(p.email)}</p><div class="opts"><label class="opt"><input type="radio" name="bt" value="perm" checked><span><strong>Permanent</strong><small class="mu">Blocked until an administrator lifts the ban.</small></span></label><label class="opt"><input type="radio" name="bt" value="temp"><span><strong>Temporary</strong><small class="mu">Blocked through the date you choose.</small></span></label></div><label id="bdw" hidden>Ban ends on<input type="date" id="bd" min="${iso(new Date())}"></label><label>Reason shown to the user<textarea id="bwhy" maxlength="300" rows="4" placeholder="Explain why this account is being banned."></textarea><small class="mu"><span id="bcnt">0</span>/300</small></label><div class="row" style="margin-top:16px;justify-content:flex-end"><button data-x="1">Cancel</button><button class="pri" id="doban" data-id="${p.id}">Ban account</button></div>`)}
  if(b.dataset.a==='del'){if(RANKS[p.role]>=myRank()||p.id===U.id)return;if(await ask('Delete account?',`This deletes ${p.name}’s records and profile. To stop them signing in again, also remove the user in Firebase Authentication.`,'Delete')){if(!canAdmin())return;try{await fb.doc(p.id).delete();await fb.prof(p.id).delete();try{await fb.bday().doc(p.id).delete()}catch{}PEOPLE=PEOPLE.filter(x=>x!==p);drawAdmin();toast('Account deleted')}catch(x){toast(x.message)}}}
 }
@@ -1355,25 +1426,155 @@ async function admChange(e){
  drawAdmin();
 }
 
-/* ---------- Reports › Auto status review (temporary) ---------- */
-const nameOf=()=>(U.user_metadata&&U.user_metadata.name)||U.email;
-function autoView(a){
- const nm=nameOf(),sf=filt.as||'',rows2=[...a].filter(v=>!sf||v.st===sf).sort((x,y)=>(!!x.r.st-!!y.r.st)||(y.d<x.d?-1:1)),nA=a.filter(v=>!v.r.st).length;
- return`<div class="card"><h3>Auto status review</h3><p class="mu">Days that still use an automatic status are listed first. Press Edit, pick the right status and save. Once saved, that status is final and the calendar shows it.</p>
- <div class="toolbar2" style="margin:10px 0"><input id="aq" placeholder="Search by name, date, day or status" style="flex:1;min-width:200px"><label class="inl">Status<select data-f="as">${opts(Object.keys(ST),sf,'All statuses')}</select></label></div>
- <p class="mu"><b>${nA}</b> automatic day${nA===1?'':'s'} in this range. Showing <b id="acnt">${rows2.length}</b> of ${a.length}.</p>
- <div class="tw"><table class="tbl" id="alist"><thead><tr><th>Date</th><th>Day</th><th>Name</th><th>Status</th><th>Type</th><th></th></tr></thead><tbody>${rows2.map(v=>{const au=!v.r.st;return`<tr data-s="${E([v.d,fd(v.d),dow(v.d),nm,v.st,au?'automatic':'saved'].join(' ').toLowerCase())}"><td>${fd(v.d)}</td><td>${dow(v.d)}</td><td>${E(nm)}</td><td><span class="tag" style="--c:${ST[v.st]}">${v.st}</span></td><td>${au?'<span class="chip" style="--c:#e8b84a">Automatic</span>':'<span class="chip" style="--c:#2fd08c">Saved</span>'}</td><td><button data-d="${v.d}">Edit</button></td></tr>`}).join('')||'<tr><td colspan="6" class="mu">No records in this range.</td></tr>'}</tbody></table></div></div>`;
+/* ---------- Titles: shared list in config/titles, assigned per account in profiles/{uid}.titles (ids) ---------- */
+const TT_MAX=40,TT_PER_USER=10;
+let TT=[],ttMeta={up:0,by:''},ttUnsub=null;
+const ttRef=()=>firebase.firestore().collection('config').doc('titles');
+const HEXR=/^#[0-9a-f]{6}$/i,hx=(v,d)=>HEXR.test(v)?v:d,nz=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d};
+const TT_TYPES=[['solid','Solid color'],['gradient','Gradient'],['neon','Neon'],['muted','Muted'],['metal','Metallic'],['mono','Monochromatic'],['pastel','Pastel']];
+const TT_METAL={gold:['#fff3b0','#d4a017','#fff0b3','#a8740f'],silver:['#ffffff','#9aa0a6','#eef0f2','#6f757c'],chrome:['#f2f8ff','#7d8fa8','#ffffff','#4b5b73']};
+const TT_EMOJI=['⭐','🏅','🏆','👑','🎖️','💼','🛡️','🔥','💎','🚀','🌟','✅','📋','🧑‍💼','🎯','💚'];
+function ttStyle(s){s=s||{};return{tt:TT_TYPES.some(x=>x[0]===s.tt)?s.tt:'solid',c1:hx(s.c1,'#ffffff'),c2:hx(s.c2,'#c264e8'),dir:nz(s.dir,0,360,90),glow:nz(s.glow,2,24,10),metal:TT_METAL[s.metal]?s.metal:'gold',bg:['none','solid','gradient'].includes(s.bg)?s.bg:'solid',b1:hx(s.b1,'#2b3a55'),b2:hx(s.b2,'#6b3fa0'),bdir:nz(s.bdir,0,360,90),op:nz(s.op,10,100,100),fx:['none','shimmer','pulse'].includes(s.fx)?s.fx:'none'}}
+const EMOJI_OK=e=>!e||(e.length<=12&&/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(e)&&!/[\p{L}<>&"']/u.test(e.replace(/\p{Extended_Pictographic}/gu,'')));
+function ttClean(a){const seen=new Set();return(Array.isArray(a)?a:[]).slice(0,TT_MAX).map(x=>x&&typeof x==='object'?{id:String(x.id||'').replace(/\W/g,'').slice(0,24),n:String(x.n||'').replace(/\s+/g,' ').trim().slice(0,40),d:String(x.d||'').trim().slice(0,120),e:EMOJI_OK(String(x.e||''))?String(x.e||'').slice(0,12):'',s:ttStyle(x.s),c:+x.c||0}:null).filter(t=>t&&t.id&&t.n&&!seen.has(t.id)&&seen.add(t.id))}
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function ttColors(s){const t=s.tt;return t==='gradient'?[s.c1,s.c2]:t==='metal'?[TT_METAL[s.metal][1]]:t==='pastel'?[s.c1]:[s.c1]}
+function ttContrast(s){if(s.bg==='none')return null;const bgs=s.bg==='gradient'?[s.b1,s.b2]:[s.b1];let w=99;for(const c of ttColors(s))for(const b of bgs)w=Math.min(w,ratio(s.tt==='pastel'?'#ffffff':c,b));return s.tt==='muted'?w*.7:w}
+function titleCss(s){
+ s=ttStyle(s);const mix=(c,p)=>`color-mix(in srgb,${c} ${p}%,transparent)`;let tx='';
+ if(s.tt==='solid')tx=`color:${s.c1}`;
+ else if(s.tt==='gradient')tx=`background:linear-gradient(${s.dir}deg,${s.c1},${s.c2});-webkit-background-clip:text;background-clip:text;color:transparent`;
+ else if(s.tt==='neon')tx=`color:${s.c1};text-shadow:0 0 ${Math.max(1,s.glow*.3)}px ${s.c1},0 0 ${s.glow}px ${s.c1},0 0 ${s.glow*2}px ${s.c1}`;
+ else if(s.tt==='muted')tx=`color:${s.c1};opacity:.62`;
+ else if(s.tt==='metal'){const m=TT_METAL[s.metal];tx=`background:linear-gradient(${s.dir}deg,${m[0]},${m[1]},${m[2]},${m[3]});-webkit-background-clip:text;background-clip:text;color:transparent`}
+ else if(s.tt==='mono')tx=`background:linear-gradient(${s.dir}deg,color-mix(in srgb,${s.c1} 45%,#fff),${s.c1},color-mix(in srgb,${s.c1} 55%,#000));-webkit-background-clip:text;background-clip:text;color:transparent`;
+ else tx=`color:color-mix(in srgb,${s.c1} 40%,#fff)`;
+ const bg=s.bg==='none'?'background:transparent;border-color:var(--line)':s.bg==='solid'?`background:${mix(s.b1,s.op)};border-color:${mix(s.b1,Math.min(100,s.op+20))}`:`background:linear-gradient(${s.bdir}deg,${mix(s.b1,s.op)},${mix(s.b2,s.op)});border-color:${mix(s.b1,Math.min(100,s.op+20))}`;
+ return{tx,bg,fx:s.fx==='none'?'':'fx-'+s.fx};
 }
-
-/* Titles: only the Owner and Co-Owner may set them. The database rules repeat this check on the server. */
-async function setTitle(p,b){
- if(!canAdmin())return toast('Only the Owner and Co-Owner can change titles.');
- const inp=document.querySelector(`[data-tin="${p.id}"]`),t=(inp?inp.value:'').replace(/\s+/g,' ').trim();
- if(t.length>TITLE_MAX)return toast('A title can be up to '+TITLE_MAX+' characters.');
- if(t&&!/^[\p{L}\p{N} .,&'()\/-]+$/u.test(t))return toast('Use letters, numbers and basic punctuation only.');
- if((p.title||'')===t)return toast('No change to save.');
- try{await fb.prof(p.id).update({title:t||firebase.firestore.FieldValue.delete()});if(t)p.title=t;else delete p.title;if(p.id===U.id)U.title=t;drawAdmin();toast(t?'Title saved':'Title removed')}
+function titleChip(t){const c=titleCss(t.s);return`<span class="tchip ${c.fx}" style="${c.bg}" title="${E(t.d||t.n)}">${t.e?`<span class="te">${E(t.e)}</span>`:''}<span class="tn" style="${c.tx}">${E(t.n)}</span></span>`}
+const userTitles=ids=>(Array.isArray(ids)?[...new Set(ids)]:[]).map(id=>TT.find(t=>t.id===id)).filter(Boolean);
+/* live copy of the shared list */
+function ttWatch(){
+ if(!fb||ttUnsub)return;
+ ttUnsub=ttRef().onSnapshot(s=>{const d=s.exists?s.data()||{}:{};TT=ttClean(d.items);ttMeta={up:+d.up||0,by:d.by||''};
+  const ae=document.activeElement;if((page==='My Profile'||page==='Admin Panel'||page==='Settings')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&ae.closest('#view')))go(page)},e=>{console.warn('Titles unavailable:',e.code);TT=[]});
+}
+function ttStop(){ttUnsub?.();ttUnsub=null;TT=[];ttMeta={up:0,by:''}}
+async function ttWrite(next){
+ if(!canAdmin()){toast('Only the Owner and Co-Owner can manage titles.');return false}
+ if(!fb){toast('Not connected to the database.');return false}
+ try{await ttRef().set({items:next,by:U.id,up:Date.now()});TT=next;ttMeta={up:Date.now(),by:U.id};return true}
+ catch(e){toast(e.code==='permission-denied'?'Not saved. Your Firestore rules do not allow titles yet. See the setup notes.':'Not saved: '+e.message);return false}
+}
+/* ----- the Titles tab ----- */
+const ttForm=t=>{const s=ttStyle(t&&t.s);return`<form id="ttf" class="panel" autocomplete="off" data-id="${t?E(t.id):''}"><div class="ph"><h3>${ico(t?'edit':'plus',18)} ${t?'Edit title':'Create a title'}</h3>${t?'<button type="button" class="lnk" data-tt="cancel">Cancel editing</button>':''}</div>
+ <div class="ttprev"><span class="mu">Live preview</span><div id="tprev"></div><p class="hint" id="tcon"></p></div>
+ <div class="two"><label>Title name<input name="n" maxlength="40" required placeholder="Attendance Officer" value="${E(t?t.n:'')}"></label><label>Emoji<input name="e" maxlength="12" placeholder="Pick or type one" value="${E(t?t.e:'')}"></label></div>
+ <div class="emo">${TT_EMOJI.map(e=>`<button type="button" data-emo="${e}" aria-label="Use ${e}">${e}</button>`).join('')}<button type="button" data-emo="" title="No emoji">None</button></div>
+ <label>Short information<textarea name="d" rows="2" maxlength="120" placeholder="What this title means">${E(t?t.d:'')}</textarea></label>
+ <fieldset class="fs"><legend>Text</legend><div class="grid">
+  <label>Text style<select name="tt">${TT_TYPES.map(([k,l])=>`<option value="${k}" ${k===s.tt?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label data-w="solid gradient neon muted mono pastel">Color<input type="color" name="c1" value="${s.c1}"></label>
+  <label data-w="gradient">Second color<input type="color" name="c2" value="${s.c2}"></label>
+  <label data-w="gradient metal mono"><span>Direction (<span id="dirv">${s.dir}</span>°)</span><input type="range" name="dir" min="0" max="360" value="${s.dir}"></label>
+  <label data-w="neon">Glow intensity<input type="range" name="glow" min="2" max="24" value="${s.glow}"></label>
+  <label data-w="metal">Metal<select name="metal">${Object.keys(TT_METAL).map(k=>`<option ${k===s.metal?'selected':''}>${k}</option>`).join('')}</select></label></div></fieldset>
+ <fieldset class="fs"><legend>Background</legend><div class="grid">
+  <label>Background<select name="bg">${[['none','None'],['solid','Solid'],['gradient','Gradient']].map(([k,l])=>`<option value="${k}" ${k===s.bg?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label data-w2="solid gradient">Color<input type="color" name="b1" value="${s.b1}"></label>
+  <label data-w2="gradient">Second color<input type="color" name="b2" value="${s.b2}"></label>
+  <label data-w2="gradient"><span>Direction (<span id="bdirv">${s.bdir}</span>°)</span><input type="range" name="bdir" min="0" max="360" value="${s.bdir}"></label>
+  <label data-w2="solid gradient"><span>Opacity (<span id="opv">${s.op}</span>%)</span><input type="range" name="op" min="10" max="100" value="${s.op}"></label>
+  <label>Visual effect<select name="fx">${[['none','None'],['shimmer','Shimmer'],['pulse','Soft pulse']].map(([k,l])=>`<option value="${k}" ${k===s.fx?'selected':''}>${l}</option>`).join('')}</select></label></div></fieldset>
+ <div class="row mf"><button class="pri">${ico('save',16)} ${t?'Save changes':'Create title'}</button>${t?'':'<button type="reset">Reset form</button>'}</div></form>`};
+function titlesView(){
+ const ed=filt.te&&TT.find(t=>t.id===filt.te);
+ return ttForm(ed)+`<div class="panel"><div class="ph"><h3>${ico('award',18)} Existing titles</h3><span class="mu">${TT.length} of ${TT_MAX}</span></div>${TT.length?TT.map(t=>`<div class="trow ${ed&&ed.id===t.id?'ed':''}"><div class="tm">${titleChip(t)}<small class="mu">${E(t.d||'No description')}</small></div><div class="mqb"><button data-tt="edit" data-id="${t.id}">${ico('edit',15)} Edit</button><button class="danger" data-tt="del" data-id="${t.id}">${ico('trash',15)} Delete</button></div></div>`).join(''):`<div class="empty sm">${ico('award',26)}<b>No titles yet</b><span>Create the first title with the form above. Titles you create can then be assigned to accounts.</span></div>`}</div>`;
+}
+function ttRead(f){
+ const g=n=>f.elements[n]?f.elements[n].value:'';
+ return{n:g('n').replace(/\s+/g,' ').trim(),d:g('d').trim(),e:g('e').trim(),s:ttStyle({tt:g('tt'),c1:g('c1'),c2:g('c2'),dir:g('dir'),glow:g('glow'),metal:g('metal'),bg:g('bg'),b1:g('b1'),b2:g('b2'),bdir:g('bdir'),op:g('op'),fx:g('fx')})};
+}
+function ttSync(){
+ const f=$('#ttf');if(!f)return;const t=ttRead(f),s=t.s;
+ f.querySelectorAll('[data-w]').forEach(l=>l.hidden=!l.dataset.w.split(' ').includes(s.tt));f.querySelectorAll('[data-w2]').forEach(l=>l.hidden=!l.dataset.w2.split(' ').includes(s.bg));
+ $('#dirv').textContent=s.dir;$('#bdirv').textContent=s.bdir;$('#opv').textContent=s.op;
+ $('#tprev').innerHTML=titleChip({...t,n:t.n||'Title name',e:EMOJI_OK(t.e)?t.e:''});
+ const c=ttContrast(s),w=$('#tcon');w.textContent=!EMOJI_OK(t.e)?'Use an emoji only, no letters.':c!=null&&c<3?'Low contrast between the text and the background. It may be hard to read.':'';w.className='hint '+(w.textContent?'errmsg':'');
+}
+async function ttSave(f){
+ if(!canAdmin())return toast('Only the Owner and Co-Owner can manage titles.');
+ const t=ttRead(f),id=f.dataset.id;
+ if(!t.n)return toast('Enter a title name.');if(!/^[\p{L}\p{N} .,&'()\/-]+$/u.test(t.n))return toast('Use letters, numbers and basic punctuation in the name.');
+ if(!EMOJI_OK(t.e))return toast('The emoji field can only hold an emoji.');
+ if(TT.some(x=>x.id!==id&&x.n.toLowerCase()===t.n.toLowerCase()))return toast('A title with this name already exists.');
+ let next;if(id){const o=TT.find(x=>x.id===id);if(!o)return toast('That title no longer exists.');next=TT.map(x=>x.id===id?{...x,...t}:x)}
+ else{if(TT.length>=TT_MAX)return toast('You can keep up to '+TT_MAX+' titles. Delete one first.');next=[...TT,{...t,id:Math.random().toString(36).slice(2,10),c:Date.now()}]}
+ if(await ttWrite(next)){filt.te='';go(page);toast(id?'Title updated':'Title created')}
+}
+async function ttAct(a,id){
+ if(a==='edit'){filt.te=id;go(page);scrollTo?.(0,0);$('#view').scrollTop=0;return}
+ if(a==='cancel'){filt.te='';return go(page)}
+ const t=TT.find(x=>x.id===id);if(a==='del'&&t){
+  const n=PEOPLE.filter(p=>(p.titles||[]).includes(id)).length;
+  if(!await ask('Delete title?',`“${t.n}” will be removed${n?` from ${n} account${n===1?'':'s'}`:''}. This cannot be undone.`,'Delete'))return;
+  if(await ttWrite(TT.filter(x=>x.id!==id))){
+   for(const p of PEOPLE.filter(p=>(p.titles||[]).includes(id))){try{const ids=p.titles.filter(x=>x!==id);await fb.prof(p.id).update({titles:ids.length?ids:firebase.firestore.FieldValue.delete()});p.titles=ids;if(p.id===U.id)U.titles=ids}catch(e){console.warn('Could not clean titles on',p.id)}}
+   if(filt.te===id)filt.te='';go(page);toast('Title deleted')}
+ }
+}
+/* ----- assigning titles (Account Management) ----- */
+function titlePicker(p){
+ const own=userTitles(p.titles);
+ return`<div class="al"><span>Titles</span><details class="msel"><summary>${own.length?own.map(titleChip).join(''):'<em class="mu">No titles</em>'}<i>${ico('chevR',14)}</i></summary><div class="mpop">${TT.length?TT.map(t=>`<label class="mopt"><input type="checkbox" data-ttc="${p.id}" value="${t.id}" ${(p.titles||[]).includes(t.id)?'checked':''}>${titleChip(t)}</label>`).join('')+`<button class="pri" data-a="titles" data-id="${p.id}">${ico('save',14)} Save titles</button>`:`<p class="mu" style="margin:6px">No titles exist yet. Create them in the Titles tab.</p>`}</div></details></div>`;
+}
+async function saveUserTitles(p,b){
+ if(!canAdmin())return toast('Only the Owner and Co-Owner can assign titles.');
+ const ids=[...document.querySelectorAll(`input[data-ttc="${p.id}"]:checked`)].map(i=>i.value).filter((v,i,a)=>a.indexOf(v)===i&&TT.some(t=>t.id===v));
+ if(ids.length>TT_PER_USER)return toast('An account can have up to '+TT_PER_USER+' titles.');
+ try{await fb.prof(p.id).update({titles:ids.length?ids:firebase.firestore.FieldValue.delete()});if(ids.length)p.titles=ids;else delete p.titles;if(p.id===U.id)U.titles=ids;drawAdmin();toast(ids.length?'Titles saved':'Titles removed')}
  catch(e){toast(e.code==='permission-denied'?'Not saved. The database rules do not allow this yet. See the setup notes.':'Not saved: '+e.message)}
+}
+$('#app').addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#ttf'))ttSync()});
+$('#app').addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#ttf'))ttSync()});
+
+/* ---------- Help Center: account types. Facts below are derived from RANKS, ROLES and ADMINPANEL, the same values the app enforces. ---------- */
+const ROLE_ICON={Owner:'award','Co-Owner':'star',Administrator:'shield',Moderator:'eye',Manager:'briefcase',VIP:'heart',Member:'user'};
+/* one short sentence per account type. Edit here when a role gets new powers. */
+const ROLE_NOTE={
+ Owner:'The top of the hierarchy. No other account can change, ban or delete an Owner.',
+ 'Co-Owner':'Second in command. Has the same Admin Panel tools as the Owner, but only over accounts ranked below Co-Owner.',
+ Administrator:'A senior label. In this version it does not unlock the Admin Panel or any extra tools.',
+ Moderator:'A trusted label above Manager. In this version Moderators use the app like a Member and cannot open the Admin Panel, manage accounts or assign titles.',
+ Manager:'A team label above VIP. In this version it does not unlock extra tools.',
+ VIP:'A recognition label above Member. In this version it does not unlock extra tools.',
+ Member:'The standard account. Full use of your own attendance tools.'};
+const COMMON_CAN=['Use Dashboard, Calendar, Records, Notes, Reports, Payroll and Company for their own attendance','Edit their own personal information, bio, picture and cover in Settings','Change their own schedule, password and Notes PIN','Hide their own birthday and online status in Privacy settings'];
+function roleFacts(r){
+ const rk=RANKS[r],admin=rk>=ADMINPANEL,below=ROLES.filter(x=>RANKS[x]<rk),above=ROLES.filter(x=>RANKS[x]>rk);
+ const can=[...COMMON_CAN],no=[];
+ if(admin){
+  can.push('Open the Admin Panel (dashboard, accounts, titles, announcements)');
+  if(below.length)can.push('Change the account type of accounts ranked below them, up to '+below[0]);
+  if(below.length)can.push('Ban, unban and delete accounts ranked below them');
+  can.push('Create, edit and delete titles, and assign them to any account');
+  can.push('Add, edit, turn off and delete the scrolling announcements');
+  no.push('Change, ban or delete their own account from the Admin Panel');
+  if(above.length)no.push('Change, ban or delete '+above.join(' or ')+' accounts');
+  const cap=ROLES.filter(x=>RANKS[x]>=rk);if(cap.length)no.push('Promote an account to '+cap.join(' or '));
+ }else{
+  no.push('Open the Admin Panel','Change account types, ban or delete accounts','Create titles or assign titles, even to themselves','Add or edit the scrolling announcements');
+ }
+ no.push('Read or edit other people’s attendance, payroll, notes or PIN');
+ return{rk,can,no,above,below,admin};
+}
+function helpView(){
+ const me=U.role||'Member',order=[...ROLES].sort((a,b)=>RANKS[b]-RANKS[a]),open=filt.hr||me;
+ return`<div class="panel"><div class="ph"><h3>${ico('layers',18)} Account hierarchy</h3><span class="mu">Highest at the top</span></div><div class="ladder">${order.map((r,i)=>`<button class="rung ${r===me?'mine':''} ${r===open?'on':''}" data-fb="hr:${r}" aria-label="${r}, rank ${RANKS[r]} of ${order.length}">${ico(ROLE_ICON[r]||'user',16)}<b>${r}</b><small>${r===me?'You':'Rank '+RANKS[r]}</small></button>${i<order.length-1?'<i class="rarr">›</i>':''}`).join('')}</div><p class="hint">A higher account type can manage lower ones. Equal and higher types cannot be managed. This page only explains. The real checks happen in the app and the database each time an action is tried.</p></div>
+ <div class="roles">${order.map(r=>{const f=roleFacts(r);return`<details class="hrole ${r===me?'mine':''}" ${r===open?'open':''} data-k="hr-${r}"><summary><span class="hi">${ico(ROLE_ICON[r]||'user',22)}</span><span class="ht"><b>${badge(r)}${r===me?' <em class="mu">· your account</em>':''}</b><small class="mu">${E(ROLE_NOTE[r]||'')}</small></span><span class="rk">Rank ${f.rk} of ${order.length}</span><i class="chev">${ico('chevR',15)}</i></summary>
+ <div class="hbody"><div><h4 class="ok">${ico('check',15)} Can</h4><ul>${f.can.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div><div><h4 class="no">${ico('ban',15)} Cannot</h4><ul>${f.no.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div><div class="hh"><h4>${ico('layers',15)} Position</h4><p>${f.above.length?'Above this type: '+f.above.map(x=>`<strong class="pn">${x}</strong>`).join(', ')+'.':'Nothing is above this type.'} ${f.below.length?'Below it: '+f.below.map(x=>`<strong class="pn">${x}</strong>`).join(', ')+'.':'Nothing is below this type.'}</p></div></div></details>`}).join('')}</div>`;
 }
 
 const sub=h=>{$('#sub').innerHTML=h;$('#sub').showModal()};
@@ -1505,9 +1706,9 @@ function calView(all){
  const ms=all.filter(v=>v.d.startsWith(key)),cnt={};ms.forEach(v=>cnt[v.st]=(cnt[v.st]||0)+1);
  const hrs=ms.reduce((a,v)=>a+(v.x.w||0),0),
   sum=`<div class="msum"><span class="mc"><b>${ms.length}</b> recorded</span><span class="mc"><b>${hr(hrs)}</b> hours</span>${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="mc" style="--c:${ST[k]}"><i></i>${LBL[k]||k} <b>${v}</b></span>`).join('')}</div>`;
- let cells='';
+ const bm=!!filt.bm,bs=filt.bs||[];let cells='';
  for(let i=1;i<=n;i++){const d=`${key}-${String(i).padStart(2,'0')}`,v=RM[d],sc=D.s.days.includes(day(d).getDay()),miss=!v&&sc&&d<td;
-  cells+=`<button class="dc ${d===td?'today':''} ${d===sd?'sel':''} ${sc?'':'off'}" data-sd="${d}" style="--c:${v?ST[v.st]:miss?'#8b9490':'transparent'}" aria-label="${fd(d)} ${v?v.st:miss?'No record':sc?'':'Rest day'}" ${d===sd?'aria-current="date"':''}><span class="dn">${i}</span>${v?`<span class="ds">${E((LBL[v.st]||v.st).split(' (')[0])}</span><span class="dh">${v.x.w!=null?hr(v.x.w)+' h':''}</span>`:miss?'<span class="ds mu">No record</span>':''}</button>`}
+  cells+=`<button class="dc ${d===td?'today':''} ${d===sd&&!bm?'sel':''} ${sc?'':'off'} ${v&&v.st==='ABSENT'?'abs':''} ${bm&&bs.includes(d)?'bsel':''}" ${bm?`data-bsel="${d}" aria-pressed="${bs.includes(d)}"`:`data-sd="${d}"`} style="--c:${v?ST[v.st]:miss?'#8b9490':'transparent'}" aria-label="${fd(d)} ${v?v.st:miss?'No record':sc?'':'Rest day'}" ${d===sd&&!bm?'aria-current="date"':''}><span class="dn">${i}</span>${v?`<span class="ds">${E((LBL[v.st]||v.st).split(' (')[0])}</span><span class="dh">${v.x.w!=null?hr(v.x.w)+' h':''}</span>`:miss?'<span class="ds mu">No record</span>':''}</button>`}
  const legend='<div class="legend">'+Object.keys(ST).map(k=>`<span><i style="background:${ST[k]}"></i>${(LBL[k]||k).split(' (')[0]}</span>`).join('')+'<span><i style="background:#8b9490"></i>No record</span></div>';
  const rec=RM[sd],r=rec?rec.r:null;
  const panel=`<aside class="dpanel card"><div class="dp-h"><div><small class="mu">${day(sd).toLocaleString('en',{weekday:'long'})}</small><h3>${fd(sd)}</h3></div>${sd===td?'<span class="tag" style="--c:var(--em)">Today</span>':''}</div>${r?dayReport(sd,r)+(r.note?`<p class="rp-note">${ico('note',15)} ${E(r.note)}</p>`:''):`<div class="empty sm">${ico('calendar',26)}<b>No record for this day</b><span>${D.s.days.includes(day(sd).getDay())?'This is a scheduled work day.':'This is a rest day.'}</span></div>`}<div class="row mf"><button class="pri" data-d="${sd}">${ico(r?'edit':'plus',16)} ${r?'Edit record':'Add record'}</button>${r?`<button data-del="${sd}" class="danger" title="Delete record" aria-label="Delete record">${ico('trash',16)}</button>`:''}</div></aside>`;
@@ -1515,7 +1716,8 @@ function calView(all){
  const Y=+(filt.cy||y),leap=Y%4===0&&Y%100!==0||Y%400===0,dy=leap?366:365,doy=ty===Y?Math.round((new Date(Y,new Date().getMonth(),new Date().getDate())-new Date(Y,0,1))/864e5)+1:0;
  const yr=Array.from({length:12},(_,m)=>{const k=`${Y}-${String(m+1).padStart(2,'0')}`,a=all.filter(v=>v.d.startsWith(k));return{m,k,a,days:new Date(Y,m+1,0).getDate(),w:a.reduce((s,v)=>s+(v.x.w||0),0),late:a.filter(v=>v.x.late).length,abs:a.filter(v=>UNPAID.includes(v.st)).length}});
  const yv=`<h3 class="sech">${ico('layers',16)} Year overview</h3><div class="row" style="align-items:center"><label>Year<select data-f="cy">${opts(Array.from({length:21},(_,i)=>String(ty-10+i)),String(Y))}</select></label><p class="mu" style="margin:0">${Y}${leap?' (leap year)':''} · ${dy} days · ${doy?`today is day ${doy}, ${dy-doy} days left`:'Pick a month to open it'}</p></div><div class="card tw"><table class="tbl stack"><thead><tr><th>Month</th><th class="n">Days</th><th class="n">Records</th><th class="n">Hours</th><th class="n">Late</th><th class="n">Absent</th></tr></thead><tbody>${yr.map(o=>`<tr class="${Y===ty&&o.m===new Date().getMonth()?'now':''}"><td data-l="Month"><button class="lnk" data-jm="${Y}-${o.m}">${MONTHS[o.m]}</button></td><td class="n" data-l="Days">${o.days}</td><td class="n" data-l="Records">${o.a.length}</td><td class="n" data-l="Hours">${hr(o.w)}</td><td class="n" data-l="Late">${o.late}</td><td class="n" data-l="Absent">${o.abs}</td></tr>`).join('')}</tbody></table></div>`;
- return`${nav}${sum}<div class="calwrap"><div class="calmain"><div class="calh">${wd.map(d=>`<span>${d}</span>`).join('')}</div><div class="cal2">${'<span class="dc ph"></span>'.repeat(off)}${cells}</div>${legend}</div>${panel}</div>${yv}`;
+ const bulk=bm?bulkPanel(key,n,bs):'',bbar=`<div class="bbar">${bm?`<span class="tag" style="--c:var(--em)">${ico('check',13)} Select mode: tap dates</span>`:''}<button data-bm="${bm?0:1}" class="${bm?'':'pri'}">${ico(bm?'x':'check',15)} ${bm?'Exit selection':'Select multiple dates'}</button></div>`;
+ return`${nav}${bbar}${sum}<div class="calwrap"><div class="calmain"><div class="calh">${wd.map(d=>`<span>${d}</span>`).join('')}</div><div class="cal2">${'<span class="dc ph"></span>'.repeat(off)}${cells}</div>${legend}</div>${bm?bulk:panel}</div>${yv}`;
 }
 
 /* ---------- Company ---------- */
@@ -1567,19 +1769,17 @@ function imgPreview(k,url,name){
 async function imgRemove(k){if(!await ask('Remove image?','Your '+(k==='av'?'profile picture':'cover image')+' goes back to the default.','Remove'))return;try{await setMedia(k,'');go(page);toast('Image removed')}catch(e){toast('Not removed: '+e.message)}}
 function streak(){let n=0,d=iso(new Date());if(!D.r[d])d=addDays(d,-1);for(let i=0;i<500;i++){const r=D.r[d];if(r){const s=status(d,r);if(UNPAID.includes(s))break;if(!REST.includes(s))n++}else if(D.s.days.includes(day(d).getDay()))break;d=addDays(d,-1)}return n}
 function profView(all){
- const m=U.user_metadata||{},nm=m.name||U.email,cu=fb?.auth.currentUser,co=[...(D.co||[])].filter(c=>c.active),ds=all.map(v=>v.d),tab=filt.pt2||'ov',av=okImg(U.media?.av),cv=okImg(U.media?.cv);
- const tabs=[['ov','Overview','home'],['info','Personal info','user'],['acc','Account & security','shield'],['act','Activity','trend']];
+ const m=U.user_metadata||{},nm=m.name||U.email,cu=fb?.auth.currentUser,co=[...(D.co||[])].filter(c=>c.active),ds=all.map(v=>v.d),tab=filt.pt2==='act'?'act':'ov',av=okImg(U.media?.av),cv=okImg(U.media?.cv);
+ const tabs=[['ov','Overview','home'],['act','Activity','trend']];
  const kv=(ic,l,v,x='')=>`<div class="kv"><span>${ico(ic,16)}${l}</span><b>${v?E(v):'<em class="mu">Not set</em>'}${x}</b></div>`;
  const st=streak(),n=all.length,ontime=all.filter(v=>!NOWORK.includes(v.st)),rate=ontime.length?Math.round(ontime.filter(v=>!v.x.late).length/ontime.length*100):0,lvl=Math.floor(n/25)+1,prog=(n%25)/25*100;
  const badges=[['flame','7-day streak',st>=7],['flame','30-day streak',st>=30],['target','25 records',n>=25],['award','100 records',n>=100],['star','95% on time',ontime.length>=20&&rate>=95],['zap','Overtime worked',all.some(v=>v.x.ot>0)]];
  const head=`<div class="pcover ${cv?'has':''}" ${cv?`style="background-image:url('${E(cv)}')"`:''}><div class="pc-a"><button class="ibtn glass" data-imgpick="cv" title="Change cover image" aria-label="Change cover image">${ico('camera',17)}</button>${cv?`<button class="ibtn glass" data-imgdel="cv" title="Remove cover image" aria-label="Remove cover image">${ico('trash',17)}</button>`:''}</div></div>
- <div class="phd"><div class="pav">${av?`<img src="${E(av)}" alt="Profile picture">`:`<span>${E(nm[0].toUpperCase())}</span>`}<button class="ibtn glass cam" data-imgpick="av" title="Change profile picture" aria-label="Change profile picture">${ico('camera',15)}</button></div><div class="pid"><h2>${E(nm)}</h2><p class="mu">${E(U.email)}</p>${U.title?`<p class="ptitle">${ico('award',14)} ${E(U.title)}</p>`:''}<div class="pchips">${badge(U.role||'Member')}${co.map(c=>`<span class="chip2">${ico('building',13)} ${E(c.name)}${c.pos||c.role?' · '+E(c.pos||c.role):''}</span>`).join('')}</div></div>${m.bio?`<p class="pbio">${E(m.bio)}</p>`:''}${av?`<button class="lnk sm" data-imgdel="av">Remove picture</button>`:''}</div>
+ <div class="phd"><div class="pav">${av?`<img src="${E(av)}" alt="Profile picture">`:`<span>${E(nm[0].toUpperCase())}</span>`}<button class="ibtn glass cam" data-imgpick="av" title="Change profile picture" aria-label="Change profile picture">${ico('camera',15)}</button></div><div class="pid"><h2>${E(nm)}</h2><p class="mu">${E(U.email)}</p>${userTitles(U.titles).length?`<div class="ptitles">${userTitles(U.titles).map(titleChip).join('')}</div>`:''}<div class="pchips">${badge(U.role||'Member')}${co.map(c=>`<span class="chip2">${ico('building',13)} ${E(c.name)}${c.pos||c.role?' · '+E(c.pos||c.role):''}</span>`).join('')}</div></div>${m.bio?`<p class="pbio">${E(m.bio)}</p>`:''}${av?`<button class="lnk sm" data-imgdel="av">Remove picture</button>`:''}</div>
  <input type="file" id="fav" data-img="av" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="fcv" data-img="cv" accept="image/jpeg,image/png,image/webp" hidden>
  <div class="chips ptabs">${tabs.map(([k,l,i])=>`<button data-fb="pt2:${k}" class="${k===tab?'on':''}">${ico(i,15)} ${l}</button>`).join('')}</div>`;
  let b='';
- if(tab==='ov')b=`<div class="two-col"><div class="panel"><div class="ph"><h3>${ico('award',18)} Progress</h3><span class="tag" style="--c:var(--em)">Level ${lvl}</span></div><div class="meter"><i style="width:${prog}%"></i></div><p class="mu" style="margin:6px 0 14px">${25-(n%25)} more records to level ${lvl+1}</p><div class="pstats"><div><b>${st}</b><small>day streak</small></div><div><b>${n}</b><small>records</small></div><div><b>${rate}%</b><small>on time</small></div></div><div class="badges">${badges.map(([i,l,on])=>`<span class="bd ${on?'on':''}" title="${on?'Earned':'Not earned yet'}">${ico(i,15)} ${l}</span>`).join('')}</div></div><div class="panel"><div class="ph"><h3>${ico('id',18)} Account summary</h3></div><div class="kvs">${kv('calendar','Member since',U.created_at?fd(iso(new Date(U.created_at))):'')}${kv('clock','Last sign-in',cu?.metadata.lastSignInTime?fd(iso(new Date(cu.metadata.lastSignInTime))):'')}${kv('file','First record',ds[0]&&fd(ds[0]))}${kv('file','Latest record',ds.at(-1)&&fd(ds.at(-1)))}${kv('clock','Default shift',ft(D.s.i)+' to '+ft(D.s.o))}${kv('settings','Time format',D.p.h24?'24-hour':'12-hour')}</div></div></div>${co.length?`<div class="panel"><div class="ph"><h3>${ico('building',18)} Current company</h3><button class="lnk" data-p="Company">Open Company</button></div><div class="kvs">${co.map(c=>kv('briefcase',E(c.name),[c.pos||c.role,c.dept].filter(Boolean).join(' · ')||'No position')).join('')}</div></div>`:''}`;
- if(tab==='info')b=`<div class="panel"><div class="ph"><h3>${ico('user',18)} Personal information</h3></div><div class="kvs">${kv('user','Full name',nm)}${kv('user','First name',m.first)}${kv('user','Middle name',m.middle)}${kv('user','Last name',m.last)}${kv('user','Suffix',m.suffix)}${kv('cake','Birthdate',m.birth?fd(m.birth):'')}${kv('id','Gender',m.gender)}${kv('award','Title',U.title)}${kv('mail','Email',U.email)}</div><p class="hint">Read-only. To change your details, go to Settings.</p><div class="row mf"><button class="pri" data-p="Settings" data-fb="st:per">${ico('edit',16)} Edit in Settings</button></div></div>`;
- if(tab==='acc')b=`<div class="panel"><div class="ph"><h3>${ico('mail',18)} Sign-in</h3></div><div class="kvs">${kv('mail','Email',U.email,`<button class="ibtn" data-copy="${E(U.email)}" title="Copy email" aria-label="Copy email">${ico('copy',15)}</button>`)}${kv('key','Sign-in method',cu?.providerData[0]?.providerId==='google.com'?'Google':'Email and password')}${kv('id','Account type',U.role||'Member')}</div><div class="row mf"><button data-p="Settings" data-fb="st:sec">${ico('shield',16)} Password and PIN in Settings</button></div></div><div class="panel"><div class="ph"><h3>${ico('shield',18)} Notes PIN</h3></div><p class="mu">${hasPin()?'A PIN is set. Locked notes need it to open.':'No PIN yet. Create one to lock notes.'}</p><div class="row mf"><button data-p="Settings" data-fb="st:sec">${ico('settings',16)} Manage PIN in Settings</button></div></div><div class="panel"><div class="ph"><h3>${ico('logout',18)} Session</h3></div><div class="row mf"><button data-p="Logout">${ico('logout',16)} Log out</button></div></div>`;
+ if(tab==='ov')b=`<div class="panel"><div class="ph"><h3>${ico('user',18)} Personal information</h3><button class="lnk" data-p="Settings" data-fb="st:per">${ico('edit',14)} Edit in Settings</button></div><div class="kvs kv2">${kv('user','First name',m.first)}${kv('user','Middle name',m.middle)}${kv('user','Last name',m.last)}${kv('user','Suffix',m.suffix)}${kv('cake','Birthdate',m.birth?fd(m.birth):'')}${kv('id','Gender',m.gender)}${kv('mail','Email',U.email)}${kv('shield','Account type',U.role||'Member')}</div>${userTitles(U.titles).length?`<div class="kv" style="border:0"><span>${ico('award',16)}Titles</span><b class="ptitles" style="margin:0">${userTitles(U.titles).map(titleChip).join('')}</b></div>`:''}${m.bio?`<div class="kv" style="border:0;align-items:flex-start"><span>${ico('note',16)}Bio</span><b class="pbio2">${E(m.bio)}</b></div>`:''}<p class="hint">Read-only. Your details, bio and password are changed in Settings. Titles are assigned by the Owner or Co-Owner.</p></div><div class="two-col"><div class="panel"><div class="ph"><h3>${ico('award',18)} Progress</h3><span class="tag" style="--c:var(--em)">Level ${lvl}</span></div><div class="meter"><i style="width:${prog}%"></i></div><p class="mu" style="margin:6px 0 14px">${25-(n%25)} more records to level ${lvl+1}</p><div class="pstats"><div><b>${st}</b><small>day streak</small></div><div><b>${n}</b><small>records</small></div><div><b>${rate}%</b><small>on time</small></div></div><div class="badges">${badges.map(([i,l,on])=>`<span class="bd ${on?'on':''}" title="${on?'Earned':'Not earned yet'}">${ico(i,15)} ${l}</span>`).join('')}</div></div><div class="panel"><div class="ph"><h3>${ico('id',18)} Account summary</h3></div><div class="kvs">${kv('calendar','Member since',U.created_at?fd(iso(new Date(U.created_at))):'')}${kv('clock','Last sign-in',cu?.metadata.lastSignInTime?fd(iso(new Date(cu.metadata.lastSignInTime))):'')}${kv('file','First record',ds[0]&&fd(ds[0]))}${kv('file','Latest record',ds.at(-1)&&fd(ds.at(-1)))}${kv('clock','Default shift',ft(D.s.i)+' to '+ft(D.s.o))}${kv('settings','Time format',D.p.h24?'24-hour':'12-hour')}</div></div></div>${co.length?`<div class="panel"><div class="ph"><h3>${ico('building',18)} Current company</h3><button class="lnk" data-p="Company">Open Company</button></div><div class="kvs">${co.map(c=>kv('briefcase',E(c.name),[c.pos||c.role,c.dept].filter(Boolean).join(' · ')||'No position')).join('')}</div></div>`:''}`;
  if(tab==='act'){
   const wk=Array.from({length:98},(_,i)=>{const d=addDays(iso(new Date()),i-97),r=D.r[d],s=r&&status(d,r);return`<i style="--c:${s?ST[s]:'transparent'}" title="${fd(d)}${s?': '+s:''}"></i>`}).join(''),cnt={};all.forEach(v=>cnt[v.st]=(cnt[v.st]||0)+1);
   b=`<div class="panel"><div class="ph"><h3>${ico('trend',18)} Last 14 weeks</h3></div><div class="heat">${wk}</div><p class="hint">One cell per day, oldest first, colored by status.</p></div><div class="panel"><div class="ph"><h3>${ico('chart',18)} Status breakdown</h3></div>${bars(cnt,1)}</div>`;
@@ -1588,8 +1788,29 @@ function profView(all){
 }
 
 
+/* ---------- Calendar: select several dates and give them one status, no times needed ---------- */
+function bulkPanel(key,n,bs){
+ const have=bs.filter(d=>D.r[d]).length,st=filt.bst&&ST[filt.bst]?filt.bst:'PRESENT';
+ return`<aside class="dpanel card bulk"><div class="dp-h"><div><small class="mu">Bulk status</small><h3>${bs.length} date${bs.length===1?'':'s'} selected</h3></div></div>
+ <p class="mu" style="margin:0 0 10px">Tap days on the calendar to select or deselect them. You do not need to enter any times.</p>
+ <div class="row" style="margin:0 0 12px"><button data-ba="all">Select all in month</button><button data-ba="work">Working days only</button><button data-ba="clear">Clear selection</button></div>
+ <label>Status for the selected dates<select id="bst">${Object.keys(ST).map(k=>`<option value="${k}" ${k===st?'selected':''}>${LBL[k]||k}</option>`).join('')}</select></label>
+ ${bs.length?`<div class="bl">${[...bs].sort().map(d=>`<button class="chip2" data-bsel="${d}" title="Remove from selection">${fd(d)} ${ico('x',12)}</button>`).join('')}</div>`:''}
+ ${have?`<p class="hint">${have} of these already have a record. Only their status changes. Their times and notes are kept.</p>`:''}
+ <div class="row mf"><button class="pri" data-ba="apply" ${bs.length?'':'disabled'}>${ico('check',16)} Apply status</button><button data-bm="0">Cancel</button></div></aside>`;
+}
+async function bulkApply(){
+ const bs=[...new Set(filt.bs||[])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)),st=($('#bst')||{}).value;
+ if(!bs.length)return toast('Select at least one date.');if(!ST[st])return toast('Choose a status.');
+ if(!await ask('Apply status?',`${bs.length} date${bs.length===1?'':'s'} will be set to ${LBL[st]||st}.`,'Apply'))return;
+ const before={};bs.forEach(d=>before[d]=D.r[d]);
+ bs.forEach(d=>{const r=D.r[d];D.r[d]=r?{...r,st}:{i:'',bo:'',bi:'',o:'',st,note:'',sch:{...D.s}}});
+ if(await save()){filt.bs=[];filt.bm=false;go(page);toast(`Status applied to ${bs.length} date${bs.length===1?'':'s'}`)}
+ else{bs.forEach(d=>{if(before[d])D.r[d]=before[d];else delete D.r[d]});go(page)}
+}
+
 /* ---------- Settings: General, Personal Information, Profile, Account & Security, Privacy ---------- */
-const SETNAV=[['gen','General','settings','Appearance and preferences'],['per','Personal Information','user','Your name and details'],['pro','Profile','id','Title and bio'],['sec','Account & Security','shield','Password and PIN'],['pri','Privacy','eye','What others can see']];
+const SETNAV=[['gen','General','settings','Appearance and preferences'],['sch','Schedule','calendar','Work hours and rest days'],['per','Personal Information','user','Your name and details'],['pro','Profile','id','Title and bio'],['sec','Account & Security','shield','Password and PIN'],['pri','Privacy','eye','What others can see']];
 const isPw=()=>{const cu=fb&&fb.auth.currentUser;return!!cu&&(cu.providerData||[]).some(p=>p.providerId==='password')};
 const BIO_MAX=300,TITLE_MAX=40;
 const sdate=t=>{const d=new Date(t);return isNaN(d)?'Unknown':d.toLocaleString('en',{dateStyle:'medium',timeStyle:'short'})};
@@ -1607,8 +1828,9 @@ function settingsView(){
   <div class="panel">${setHead('dollar','Pay settings','Salary, cut-off, allowances and deductions live in the Payroll page.')}<button type="button" class="pri" data-p="Payroll" data-fb="pt:set">Open Payroll › Salary setup</button></div>
   ${canAdmin()?`<div class="panel">${setHead('shield','Admin Panel','Manage accounts, titles and the news ticker. Only the Owner and Co-Owner can open it.')}<button type="button" class="pri" id="openadm">Open Admin Panel</button></div>`:''}`;
  }
+ if(tab==='sch')b=schedView();
  if(tab==='per')b=`<form id="prof" class="panel" data-edit="0">${setHead('user','Personal information','This is the only place to change your details. Your profile page shows them read-only.')}<div class="kvs" style="margin-bottom:12px"><div class="kv"><span>${ico('mail',16)}Email</span><b>${E(U.email)}</b></div></div><fieldset class="pfs" disabled>${person(m)}</fieldset><p class="hint">First name, last name, birthdate and gender are required. Middle name and suffix are optional.</p><div class="row mf"><button type="button" class="pri" data-pedit="1">${ico('edit',16)} Edit</button><button class="pri" data-pshow hidden>${ico('save',16)} Save changes</button><button type="button" data-pcancel hidden>Cancel</button></div></form>`;
- if(tab==='pro')b=`<div class="panel">${setHead('award','Title','Your title is assigned by the Owner or Co-Owner in the Admin Panel. You cannot change it yourself.')}<div class="kvs"><div class="kv"><span>${ico('id',16)}Title</span><b>${U.title?E(U.title):'<em class="mu">None assigned</em>'}</b></div><div class="kv"><span>${ico('shield',16)}Account type</span><b>${E(U.role||'Member')}</b></div></div></div>
+ if(tab==='pro')b=`<div class="panel">${setHead('award','Titles','Titles are assigned by the Owner or Co-Owner in the Admin Panel. You cannot change them yourself.')}<div class="kvs"><div class="kv"><span>${ico('id',16)}Titles</span><b class="ptitles" style="margin:0">${userTitles(U.titles).length?userTitles(U.titles).map(titleChip).join(''):'<em class="mu">None assigned</em>'}</b></div><div class="kv"><span>${ico('shield',16)}Account type</span><b>${E(U.role||'Member')}</b></div></div></div>
   <form id="bioform" class="panel">${setHead('note','Bio','A short introduction shown on your profile. Leave it empty to show nothing.')}<label>About you<textarea name="bio" rows="5" maxlength="${BIO_MAX}" placeholder="Write a short bio…">${E(m.bio||'')}</textarea></label><p class="hint"><span id="biocnt">${(m.bio||'').length}</span>/${BIO_MAX} characters</p><div class="row mf"><button class="pri">${ico('save',16)} Save bio</button></div></form>
   <div class="panel">${setHead('camera','Picture and cover','Change them from your profile page with the camera buttons.')}<button type="button" data-p="My Profile">Open My Profile</button></div>`;
  if(tab==='sec'){
@@ -1671,6 +1893,16 @@ async function savePriv(f){
  ticker();toast('Privacy settings saved');
 }
 $('#app').addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('#pwf'))pwLive();if(t.name==='bio'&&$('#biocnt'))$('#biocnt').textContent=t.value.length});
+
+/* Schedule: moved here from the Setup menu. The form id and field names are unchanged, so the saved schedule (D.s) works exactly as before. */
+function schedView(){
+ const s=D.s;
+ return`<form id="sched" class="panel">${setHead('calendar','Schedule','Your normal shift and your working days. The Calendar and all attendance calculations follow this.')}
+ <fieldset class="fs"><legend>1 · Shift times</legend><p class="mu">Your normal check in, break and check out.</p><div class="grid">${TF.map((k,i)=>inp(k,TL[i],'time',s[k])).join('')}</div></fieldset>
+ <fieldset class="fs"><legend>2 · Rules</legend><div class="grid">${inp('req','Required hours per day','number',s.req)}${inp('grace','Grace period (minutes)','number',s.grace)}</div><div class="row">${chk('paid','Paid break',s.paid)}${chk('night','Overnight shifts',s.night)}</div><p class="hint">Grace period: minutes you can arrive late before it counts as late. Paid break: the break is counted as worked time.</p></fieldset>
+ <fieldset class="fs"><legend>3 · Working days and rest days</legend><p class="mu">Tick your working days. Unticked days are rest days, shown dimmed on the Calendar.</p><div class="row">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((n,i)=>chk('d'+i,n,s.days.includes(i))).join('')}</div></fieldset>
+ <div class="row mf"><button class="pri">${ico('save',16)} Save schedule</button></div><p class="hint">Saved records keep the schedule they were recorded with, so changing this never edits old records.</p></form>`;
+}
 
 /* ---------- quick punch, shift bar, rings, trends, timeline ---------- */
 const QL={i:'Clock in',bo:'Start break',bi:'End break',o:'Clock out'};
