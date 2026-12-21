@@ -385,8 +385,8 @@ details.mrow summary:has([data-mt]){grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}
 /* v0.1.5 titles, admin, help, bulk calendar */
 .tchip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap;max-width:100%;position:relative;overflow:hidden}
 .tchip .tn{overflow:hidden;text-overflow:ellipsis}.tchip .te{font-size:14px;line-height:1}
-.tchip.fx-shimmer::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:tshim 2.8s infinite}
-.tchip.fx-pulse{animation:tpulse 2.2s ease-in-out infinite}
+.tchip.fx-shimmer::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:tshim calc(2.8s / var(--spd,1)) infinite}
+.tchip.fx-pulse{animation:tpulse calc(2.2s / var(--spd,1)) ease-in-out infinite}
 @keyframes tshim{to{transform:translateX(100%)}}@keyframes tpulse{50%{transform:scale(1.05);filter:brightness(1.2)}}
 @media(prefers-reduced-motion:reduce){.tchip.fx-shimmer::after,.tchip.fx-pulse{animation:none}}
 .ptitles{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
@@ -435,9 +435,9 @@ details.mrow summary:has([data-mt]){grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}
 /* v0.1.5 title fonts, formats, glitch, color cycle */
 .tchip .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.tchip .gv{display:inline-block;white-space:pre}
 .tchip.fx-cyc.cyc-t .tn{background:none!important;text-shadow:none!important;opacity:1!important;color:var(--k1);animation:tcyc var(--ks,4s) linear infinite}
-.tchip.fx-cyc.cyc-b{background-image:none!important;background-color:color-mix(in srgb,var(--k1) var(--op,100%),transparent)!important;animation:tcycb var(--ks,4s) linear infinite}
+.tchip.fx-cyc.cyc-b{background-image:none!important;animation:tcycb var(--ks,4s) linear infinite}
 @keyframes tcyc{0%,100%{color:var(--k1)}33.3%{color:var(--k2)}66.6%{color:var(--k3)}}
-@keyframes tcycb{0%,100%{background-color:color-mix(in srgb,var(--k1) var(--op,100%),transparent);border-color:var(--k1)}33.3%{background-color:color-mix(in srgb,var(--k2) var(--op,100%),transparent);border-color:var(--k2)}66.6%{background-color:color-mix(in srgb,var(--k3) var(--op,100%),transparent);border-color:var(--k3)}}
+@keyframes tcycb{0%,100%{background-color:var(--k1a);border-color:var(--k1)}33.3%{background-color:var(--k2a);border-color:var(--k2)}66.6%{background-color:var(--k3a);border-color:var(--k3)}}
 @media(prefers-reduced-motion:reduce){.tchip.fx-cyc,.tchip.fx-cyc .tn{animation:none!important}}
 .fmt{grid-column:1/-1;display:grid;gap:6px}.fmt>span{font-size:13px;color:var(--mu)}.fmt>div{display:flex;flex-wrap:wrap;gap:8px}
 .chk{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}.chk input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
@@ -477,6 +477,26 @@ html,body{max-width:100vw;overflow-x:hidden}img,svg,video,canvas{max-width:100%}
 @media(max-width:560px){
  .calnav{gap:8px}.calnav .cn-s{order:-1;width:100%}.calnav .cn-s select{flex:1;min-width:0}.calnav .cn-b{flex:1;justify-content:space-between}.calnav .cn-b:last-child{flex:2}
 }
+
+/* v0.1.5 more title effects */
+@keyframes tflow{to{background-position:200% 0}}
+@keyframes tfloat{50%{transform:translateY(-3px)}}@keyframes twobble{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes theart{0%,40%,100%{transform:scale(1)}10%,30%{transform:scale(1.12)}20%{transform:scale(1)}}
+@keyframes tflick{0%,19%,21%,23%,55%,57%,100%{opacity:1}20%,22%,56%{opacity:.35}}
+@keyframes tglow{50%{box-shadow:0 0 16px 2px var(--gc)}}@keyframes ttw{50%{opacity:.2;transform:scale(.6)}}
+@keyframes twave{50%{transform:translateY(-4px)}}
+.tchip.fx-float{animation:tfloat calc(2.4s / var(--spd,1)) ease-in-out infinite}.tchip.fx-wobble{animation:twobble calc(1.6s / var(--spd,1)) ease-in-out infinite}
+.tchip.fx-heartbeat{animation:theart calc(1.4s / var(--spd,1)) ease-in-out infinite}.tchip.fx-flicker .tn{animation:tflick calc(3s / var(--spd,1)) linear infinite}
+.tchip.fx-glowbox{box-shadow:0 0 4px 0 var(--gc);animation:tglow calc(2.2s / var(--spd,1)) ease-in-out infinite}
+.tchip.fx-sparkle::before,.tchip.fx-sparkle::after{content:'✦';position:absolute;font-size:8px;line-height:1;color:var(--gc);animation:ttw calc(1.8s / var(--spd,1)) ease-in-out infinite;pointer-events:none}
+.tchip.fx-sparkle::before{top:2px;right:7px}.tchip.fx-sparkle::after{bottom:2px;left:9px;animation-delay:.6s}
+.tchip .wvs{display:inline-flex;white-space:pre}.tchip .wv{display:inline-block;animation:twave calc(1.3s / var(--spd,1)) ease-in-out infinite;animation-delay:calc(var(--i) * .09s)}
+.te.ea-bounce{animation:tbo 1s ease-in-out infinite}.te.ea-spin{animation:tsp 2.4s linear infinite}.te.ea-pulse{animation:tpu 1.3s ease-in-out infinite}.te.ea-wiggle{animation:twig 1.2s ease-in-out infinite}.te.ea-float{animation:tfl 2.2s ease-in-out infinite}
+@keyframes tbo{50%{transform:translateY(-3px)}}@keyframes tsp{to{transform:rotate(360deg)}}@keyframes tpu{50%{transform:scale(1.3)}}@keyframes twig{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}@keyframes tfl{50%{transform:translateY(-2px) scale(1.1)}}
+.te{display:inline-block}
+@media(prefers-reduced-motion:reduce){.tchip,.tchip .tn,.tchip .wv,.tchip::before,.tchip::after,.te{animation:none!important}}
+.ttideas{margin:4px 0 14px;padding:12px;border:1px dashed var(--line);border-radius:14px}.ttideas .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.ttideas h3{margin:0;font-size:14px;display:flex;gap:6px;align-items:center}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}.idea{padding:4px;border:1px solid transparent;border-radius:12px;background:none;cursor:pointer;max-width:100%}.idea:hover,.idea:focus-visible{border-color:var(--em);background:color-mix(in srgb,var(--em) 8%,transparent)}
 
 </style>
 </head>
@@ -1491,35 +1511,45 @@ const TT_MAX=40,TT_PER_USER=10;
 let TT=[],ttMeta={up:0,by:''},ttUnsub=null;
 const ttRef=()=>firebase.firestore().collection('config').doc('titles');
 const HEXR=/^#[0-9a-f]{6}$/i,hx=(v,d)=>HEXR.test(v)?v:d,nz=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d};
-const TT_TYPES=[['solid','Solid color'],['gradient','Gradient'],['neon','Neon'],['muted','Muted'],['metal','Metallic'],['mono','Monochromatic'],['pastel','Pastel']];
+const TT_TYPES=[['solid','Solid color'],['gradient','Gradient'],['neon','Neon'],['muted','Muted'],['metal','Metallic'],['mono','Monochromatic'],['pastel','Pastel'],['preset','Gradient presets (sunset, ocean, fire...)'],['flow','Flowing gradient (animated)'],['rainbow','Rainbow (animated)'],['outline','Outline only']];
+const TT_PG={sunset:['Sunset',['#ff512f','#f09819','#ffd200']],ocean:['Ocean',['#00c6ff','#0072ff']],aurora:['Aurora',['#00f5a0','#00d9f5','#a855f7']],fire:['Fire',['#ff0000','#ff7a00','#ffe600']],candy:['Candy',['#ff9a9e','#fad0c4','#a18cd1']],forest:['Forest',['#11998e','#38ef7d']],galaxy:['Galaxy',['#7f00ff','#e100ff','#3b82f6']],rainbow:['Rainbow',['#ff0000','#ff9900','#ffee00','#33dd55','#2299ff','#8844ff','#ff44aa']]};
+const TT_SIZES=[['s','Small'],['m','Normal'],['l','Large'],['xl','Extra large']],TT_SZ={s:11.5,m:12.5,l:14.5,xl:17},TT_SH=[['none','None'],['soft','Soft shadow'],['hard','Hard shadow'],['long','Long shadow']],TT_SHP=[['pill','Pill'],['round','Rounded'],['square','Square']],TT_SHR={pill:'99px',round:'9px',square:'3px'},TT_BD=[['default','Default'],['none','No border'],['solid','Solid'],['dashed','Dashed'],['dotted','Dotted'],['double','Double']],TT_EA=[['none','None'],['bounce','Bounce'],['spin','Spin'],['pulse','Pulse'],['wiggle','Wiggle'],['float','Float']];
 const TT_METAL={gold:['#fff3b0','#d4a017','#fff0b3','#a8740f'],silver:['#ffffff','#9aa0a6','#eef0f2','#6f757c'],chrome:['#f2f8ff','#7d8fa8','#ffffff','#4b5b73']};
 const TT_FONTS={def:['Default (app font)',''],lexend:['Lexend',"'Lexend',sans-serif"],arial:['Arial',"Arial,Helvetica,sans-serif"],comfortaa:['Comfortaa',"'Comfortaa',sans-serif"],times:['Times New Roman',"'Times New Roman',Times,serif"],merri:['Merriweather',"'Merriweather',serif"],comic:['Comic Sans',"'Comic Sans MS','Comic Sans',cursive"],impact:['Impact',"Impact,'Arial Narrow Bold',sans-serif"],caveat:['Caveat',"'Caveat',cursive"],lobster:['Lobster',"'Lobster',cursive"],oswald:['Oswald',"'Oswald',sans-serif"],pacifico:['Pacifico',"'Pacifico',cursive"],orbitron:['Orbitron',"'Orbitron',sans-serif"],bebas:['Bebas Neue',"'Bebas Neue',sans-serif"],georgia:['Georgia',"Georgia,serif"],courier:['Courier New',"'Courier New',monospace"]};
-const TT_FX=[['none','None'],['shimmer','Shimmer'],['pulse','Soft pulse'],['cycle','Color cycle (3 colors)']];
+const TT_FX=[['none','None'],['shimmer','Shimmer'],['pulse','Soft pulse'],['cycle','Color cycle (3 colors)'],['float','Float up and down'],['wobble','Wobble'],['heartbeat','Heartbeat'],['flicker','Neon flicker'],['glowbox','Glowing aura'],['sparkle','Sparkles'],['wave','Wave (letters ripple)']];
 const TT_EMOJI=['⭐','🏅','🏆','👑','🎖️','💼','🛡️','🔥','💎','🚀','🌟','✅','📋','🧑‍💼','🎯','💚'];
-function ttStyle(s){s=s||{};return{tt:TT_TYPES.some(x=>x[0]===s.tt)?s.tt:'solid',c1:hx(s.c1,'#ffffff'),c2:hx(s.c2,'#c264e8'),dir:nz(s.dir,0,360,90),glow:nz(s.glow,2,24,10),metal:TT_METAL[s.metal]?s.metal:'gold',bg:['none','solid','gradient'].includes(s.bg)?s.bg:'solid',b1:hx(s.b1,'#2b3a55'),b2:hx(s.b2,'#6b3fa0'),bdir:nz(s.bdir,0,360,90),op:nz(s.op,10,100,100),fx:TT_FX.some(x=>x[0]===s.fx)?s.fx:'none',ff:TT_FONTS[s.ff]?s.ff:'def',b:s.b===undefined?1:+(s.b==1),i:+(s.i==1),st:+(s.st==1),u:+(s.u==1),ta:s.ta==='glitch'?'glitch':'none',k1:hx(s.k1,'#3b82f6'),k2:hx(s.k2,'#a855f7'),k3:hx(s.k3,'#ec4899'),ks:nz(s.ks,1,12,4),kt:s.kt==='bg'?'bg':'text'}}
+function ttStyle(s){s=s||{};return{tt:TT_TYPES.some(x=>x[0]===s.tt)?s.tt:'solid',c1:hx(s.c1,'#ffffff'),c2:hx(s.c2,'#c264e8'),dir:nz(s.dir,0,360,90),glow:nz(s.glow,2,24,10),metal:TT_METAL[s.metal]?s.metal:'gold',bg:['none','solid','gradient'].includes(s.bg)?s.bg:'solid',b1:hx(s.b1,'#2b3a55'),b2:hx(s.b2,'#6b3fa0'),bdir:nz(s.bdir,0,360,90),op:nz(s.op,10,100,100),fx:TT_FX.some(x=>x[0]===s.fx)?s.fx:'none',ff:TT_FONTS[s.ff]?s.ff:'def',b:s.b===undefined?1:+(s.b==1),i:+(s.i==1),st:+(s.st==1),u:+(s.u==1),ta:s.ta==='glitch'?'glitch':'none',k1:hx(s.k1,'#3b82f6'),k2:hx(s.k2,'#a855f7'),k3:hx(s.k3,'#ec4899'),ks:nz(s.ks,1,12,4),kt:s.kt==='bg'?'bg':'text',pr:TT_PG[s.pr]?s.pr:'sunset',sz:TT_SZ[s.sz]?s.sz:'m',sh:TT_SH.some(x=>x[0]===s.sh)?s.sh:'none',ls:nz(s.ls,0,6,0),uc:+(s.uc==1),shp:TT_SHR[s.shp]?s.shp:'pill',bd:TT_BD.some(x=>x[0]===s.bd)?s.bd:'default',bc:hx(s.bc,'#ffffff'),bw:nz(s.bw,1,4,1),gc:hx(s.gc,'#ffd166'),sp:nz(s.sp,1,5,3),ea:TT_EA.some(x=>x[0]===s.ea)?s.ea:'none'}}
 const EMOJI_OK=e=>!e||(e.length<=12&&/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(e)&&!/[\p{L}<>&"']/u.test(e.replace(/\p{Extended_Pictographic}/gu,'')));
 function ttClean(a){const seen=new Set();return(Array.isArray(a)?a:[]).slice(0,TT_MAX).map(x=>x&&typeof x==='object'?{id:String(x.id||'').replace(/\W/g,'').slice(0,24),n:String(x.n||'').replace(/\s+/g,' ').trim().slice(0,40),d:String(x.d||'').trim().slice(0,120),e:EMOJI_OK(String(x.e||''))?String(x.e||'').slice(0,12):'',s:ttStyle(x.s),c:+x.c||0}:null).filter(t=>t&&t.id&&t.n&&!seen.has(t.id)&&seen.add(t.id))}
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 function ttColors(s){const t=s.tt;return t==='gradient'?[s.c1,s.c2]:t==='metal'?[TT_METAL[s.metal][1]]:t==='pastel'?[s.c1]:[s.c1]}
-function ttContrast(s){if(s.bg==='none'||s.fx==='cycle')return null;const bgs=s.bg==='gradient'?[s.b1,s.b2]:[s.b1];let w=99;for(const c of ttColors(s))for(const b of bgs)w=Math.min(w,ratio(s.tt==='pastel'?'#ffffff':c,b));return s.tt==='muted'?w*.7:w}
+function ttContrast(s){if(s.bg==='none'||s.fx==='cycle'||['preset','flow','rainbow'].includes(s.tt))return null;const bgs=s.bg==='gradient'?[s.b1,s.b2]:[s.b1];let w=99;for(const c of ttColors(s))for(const b of bgs)w=Math.min(w,ratio(s.tt==='pastel'?'#ffffff':c,b));return s.tt==='muted'?w*.7:w}
+const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
 function titleCss(s){
- s=ttStyle(s);const mix=(c,p)=>`color-mix(in srgb,${c} ${p}%,transparent)`;let tx='';
+ s=ttStyle(s);const mix=(c,p)=>`color-mix(in srgb,${c} ${p}%,transparent)`,clip='-webkit-background-clip:text;background-clip:text;color:transparent',cyT=s.fx==='cycle'&&s.kt==='text';let tx='';
  if(s.tt==='solid')tx=`color:${s.c1}`;
- else if(s.tt==='gradient')tx=`background:linear-gradient(${s.dir}deg,${s.c1},${s.c2});-webkit-background-clip:text;background-clip:text;color:transparent`;
+ else if(s.tt==='gradient')tx=`background:linear-gradient(${s.dir}deg,${s.c1},${s.c2});${clip}`;
  else if(s.tt==='neon')tx=`color:${s.c1};text-shadow:0 0 ${Math.max(1,s.glow*.3)}px ${s.c1},0 0 ${s.glow}px ${s.c1},0 0 ${s.glow*2}px ${s.c1}`;
  else if(s.tt==='muted')tx=`color:${s.c1};opacity:.62`;
- else if(s.tt==='metal'){const m=TT_METAL[s.metal];tx=`background:linear-gradient(${s.dir}deg,${m[0]},${m[1]},${m[2]},${m[3]});-webkit-background-clip:text;background-clip:text;color:transparent`}
- else if(s.tt==='mono')tx=`background:linear-gradient(${s.dir}deg,color-mix(in srgb,${s.c1} 45%,#fff),${s.c1},color-mix(in srgb,${s.c1} 55%,#000));-webkit-background-clip:text;background-clip:text;color:transparent`;
+ else if(s.tt==='metal'){const m=TT_METAL[s.metal];tx=`background:linear-gradient(${s.dir}deg,${m[0]},${m[1]},${m[2]},${m[3]});${clip}`}
+ else if(s.tt==='mono')tx=`background:linear-gradient(${s.dir}deg,color-mix(in srgb,${s.c1} 45%,#fff),${s.c1},color-mix(in srgb,${s.c1} 55%,#000));${clip}`;
+ else if(s.tt==='preset')tx=`background:linear-gradient(${s.dir}deg,${TT_PG[s.pr][1].join(',')});${clip}`;
+ else if(s.tt==='flow')tx=`background:linear-gradient(90deg,${s.c1},${s.c2},${s.c1});background-size:200% 100%;${clip}${cyT?'':`;animation:tflow calc(3s / var(--spd,1)) linear infinite`}`;
+ else if(s.tt==='rainbow')tx=`background:linear-gradient(90deg,${TT_PG.rainbow[1].join(',')},${TT_PG.rainbow[1][0]});background-size:300% 100%;${clip}${cyT?'':`;animation:tflow calc(4s / var(--spd,1)) linear infinite`}`;
+ else if(s.tt==='outline')tx=`color:transparent;-webkit-text-stroke:1.2px ${s.c1}`;
  else tx=`color:color-mix(in srgb,${s.c1} 40%,#fff)`;
  const bg=s.bg==='none'?'background:transparent;border-color:var(--line)':s.bg==='solid'?`background:${mix(s.b1,s.op)};border-color:${mix(s.b1,Math.min(100,s.op+20))}`:`background:linear-gradient(${s.bdir}deg,${mix(s.b1,s.op)},${mix(s.b2,s.op)});border-color:${mix(s.b1,Math.min(100,s.op+20))}`;
- const dc=s.tt==='metal'?TT_METAL[s.metal][1]:s.c1,f=TT_FONTS[s.ff][1],dec=[s.u?'underline':'',s.st?'line-through':''].filter(Boolean).join(' ');
- tx+=`;font-weight:${s.b?700:400}${s.i?';font-style:italic':''}${f?';font-family:'+f:''}${dec?`;text-decoration:${dec};text-decoration-color:${dc}`:''}`;
- let vars='';if(s.fx==='cycle')vars=`;--k1:${s.k1};--k2:${s.k2};--k3:${s.k3};--ks:${s.ks}s;--op:${s.bg==='none'?100:s.op}%`;
+ const dc=['metal'].includes(s.tt)?TT_METAL[s.metal][1]:s.tt==='preset'?TT_PG[s.pr][1][0]:s.c1,f=TT_FONTS[s.ff][1],dec=[s.u?'underline':'',s.st?'line-through':''].filter(Boolean).join(' ');
+ const shf={soft:'drop-shadow(0 2px 3px rgba(0,0,0,.6))',hard:'drop-shadow(2px 2px 0 rgba(0,0,0,.75))',long:'drop-shadow(1px 1px 0 rgba(0,0,0,.6)) drop-shadow(2px 2px 0 rgba(0,0,0,.55)) drop-shadow(3px 3px 0 rgba(0,0,0,.5)) drop-shadow(4px 4px 0 rgba(0,0,0,.45))'}[s.sh];
+ tx+=`;font-weight:${s.b?700:400}${s.i?';font-style:italic':''}${f?';font-family:'+f:''}${s.uc?';text-transform:uppercase':''}${s.ls?`;letter-spacing:${s.ls}px`:''}${shf?`;filter:${shf}`:''}${dec?`;text-decoration:${dec};text-decoration-color:${dc}`:''}`;
+ let ex=`;--spd:${(s.sp/3).toFixed(2)};--gc:${s.gc};font-size:${TT_SZ[s.sz]}px;border-radius:${TT_SHR[s.shp]}`;
+ if(s.bd!=='default')ex+=s.bd==='none'?';border-color:transparent':`;border:${s.bw}px ${s.bd} ${s.bc}`;
+ if(s.fx==='cycle'){const o=(s.bg==='none'?100:s.op)/100;ex+=`;--k1:${s.k1};--k2:${s.k2};--k3:${s.k3};--k1a:${rgba(s.k1,o)};--k2a:${rgba(s.k2,o)};--k3a:${rgba(s.k3,o)};--ks:${s.ks}s`}
  const fx=s.fx==='none'?'':s.fx==='cycle'?'fx-cyc '+(s.kt==='bg'?'cyc-b':'cyc-t'):'fx-'+s.fx;
- return{tx,bg:bg+vars,fx,gl:s.ta==='glitch'};
+ return{tx,bg:bg+ex,fx:fx+(s.ea!=='none'?' ':'')+(s.ea!=='none'?'':''),ea:s.ea==='none'?'':'ea-'+s.ea,gl:s.ta==='glitch',wave:s.fx==='wave'};
 }
-function titleChip(t){const c=titleCss(t.s);return`<span class="tchip ${c.fx}" style="${c.bg}" title="${E(t.d||t.n)}">${t.e?`<span class="te">${E(t.e)}</span>`:''}<span class="tn" style="${c.tx}">${c.gl?`<span class="gv" data-gl="${E(t.n)}" aria-hidden="true">${E(t.n)}</span><span class="sr">${E(t.n)}</span>`:E(t.n)}</span></span>`}
+function titleChip(t){const c=titleCss(t.s),nm=String(t.n||''),w=c.wave&&!c.gl?`<span class="wvs" aria-hidden="true">${[...nm].map((ch,k)=>`<span class="wv" style="--i:${k}">${ch===' '?'&nbsp;':E(ch)}</span>`).join('')}</span><span class="sr">${E(nm)}</span>`:'';return`<span class="tchip ${c.fx}" style="${c.bg}" title="${E(t.d||t.n)}">${t.e?`<span class="te ${c.ea}">${E(t.e)}</span>`:''}<span class="tn" style="${c.tx}">${c.gl?`<span class="gv" data-gl="${E(nm)}" aria-hidden="true">${E(nm)}</span><span class="sr">${E(nm)}</span>`:w||E(nm)}</span></span>`}
 const userTitles=ids=>(Array.isArray(ids)?[...new Set(ids)]:[]).map(id=>TT.find(t=>t.id===id)).filter(Boolean);
 /* live copy of the shared list */
 function ttWatch(){
@@ -1535,21 +1565,42 @@ async function ttWrite(next){
  catch(e){toast(e.code==='permission-denied'?'Not saved. Your Firestore rules do not allow titles yet. See the setup notes.':'Not saved: '+e.message);return false}
 }
 /* ----- the Titles tab ----- */
-const ttForm=t=>{const s=ttStyle(t&&t.s);return`<form id="ttf" class="panel" autocomplete="off" data-id="${t?E(t.id):''}"><div class="ph"><h3>${ico(t?'edit':'plus',18)} ${t?'Edit title':'Create a title'}</h3>${t?'<button type="button" class="lnk" data-tt="cancel">Cancel editing</button>':''}</div>
+const TT_PRESETS=[
+ {n:'Royal Gold',e:'👑',s:{tt:'metal',metal:'gold',bg:'solid',b1:'#3a2a05',ff:'merri',sh:'soft',fx:'shimmer'}},
+ {n:'Neon Cyber',e:'🚀',s:{tt:'neon',c1:'#00f0ff',glow:14,bg:'solid',b1:'#07182b',ff:'orbitron',uc:1,fx:'flicker',bd:'solid',bc:'#00f0ff'}},
+ {n:'Rainbow Pop',e:'🌟',s:{tt:'rainbow',bg:'solid',b1:'#1b1b2f',ff:'lobster',fx:'float'}},
+ {n:'Glitch Hacker',e:'🧑‍💻',s:{tt:'solid',c1:'#39ff14',bg:'solid',b1:'#031403',ff:'courier',ta:'glitch',bd:'dashed',bc:'#39ff14',shp:'square'}},
+ {n:'Fire Starter',e:'🔥',s:{tt:'preset',pr:'fire',bg:'solid',b1:'#2a0a05',ff:'oswald',uc:1,fx:'heartbeat',ea:'pulse'}},
+ {n:'Ocean Wave',e:'💎',s:{tt:'solid',c1:'#9be7ff',bg:'gradient',b1:'#06203a',b2:'#0a4a6e',ff:'comfortaa',fx:'wave'}},
+ {n:'Pastel Dream',e:'🌟',s:{tt:'pastel',c1:'#ffb3d9',bg:'solid',b1:'#3a2a44',op:90,ff:'comfortaa',shp:'round',fx:'sparkle',gc:'#ffffff'}},
+ {n:'Aurora Glow',e:'💎',s:{tt:'preset',pr:'aurora',bg:'solid',b1:'#0b1d2a',fx:'glowbox',gc:'#00f5a0',ff:'lexend'}},
+ {n:'Color Trio',e:'🎯',s:{tt:'solid',c1:'#ffffff',bg:'solid',b1:'#1a1a2e',fx:'cycle',k1:'#3b82f6',k2:'#a855f7',k3:'#ec4899',kt:'text',ff:'lexend'}},
+ {n:'Chrome Silver',e:'🛡️',s:{tt:'metal',metal:'silver',bg:'solid',b1:'#1e232b',ff:'oswald',fx:'shimmer'}},
+ {n:'Outline Pop',e:'⭐',s:{tt:'outline',c1:'#ffd166',bg:'none',ff:'impact',sh:'hard',ls:2,uc:1}},
+ {n:'Retro Sunset',e:'✅',s:{tt:'preset',pr:'sunset',bg:'gradient',b1:'#2d1b4e',b2:'#4a1942',ff:'pacifico',sh:'soft',shp:'round'}},
+ {n:'Champion',e:'🏆',s:{tt:'flow',c1:'#ffd166',c2:'#ff6b6b',bg:'solid',b1:'#2b1a05',ff:'bebas',ls:1,ea:'bounce',bd:'double',bc:'#ffd166',bw:3}},
+ {n:'Ghost',e:'🎖️',s:{tt:'muted',c1:'#cfd8e3',bg:'none',i:1,ff:'georgia',fx:'float'}}];
+const ttGallery=()=>`<div class="ttideas"><div class="ph"><h3>${ico('award',16)} Design ideas</h3><span class="mu">Tap one to load it into the form, then change anything</span></div><div class="ideas">${TT_PRESETS.map((p,i)=>`<button type="button" class="idea" data-pre="${i}" title="Use “${E(p.n)}” as a starting point" aria-label="Use ${E(p.n)} design">${titleChip(p)}</button>`).join('')}</div></div>`;
+const ttForm=t=>{const s=ttStyle(t&&t.s);return`<form id="ttf" class="panel" autocomplete="off" data-id="${t?E(t.id):''}"><div class="ph"><h3>${ico(t?'edit':'plus',18)} ${t?'Edit title':'Create a title'}</h3>${t?'<button type="button" class="lnk" data-tt="cancel">Cancel editing</button>':''}</div>${ttGallery()}
  <div class="ttprev"><span class="mu">Live preview</span><div id="tprev"></div><p class="hint" id="tcon"></p></div>
  <div class="two"><label>Title name<input name="n" maxlength="40" required placeholder="Attendance Officer" value="${E(t?t.n:'')}"></label><label>Emoji<input name="e" maxlength="12" placeholder="Pick or type one" value="${E(t?t.e:'')}"></label></div>
  <div class="emo">${TT_EMOJI.map(e=>`<button type="button" data-emo="${e}" aria-label="Use ${e}">${e}</button>`).join('')}<button type="button" data-emo="" title="No emoji">None</button></div>
  <label>Short information<textarea name="d" rows="2" maxlength="120" placeholder="What this title means">${E(t?t.d:'')}</textarea></label>
  <fieldset class="fs"><legend>Text</legend><div class="grid">
   <label>Text style<select name="tt">${TT_TYPES.map(([k,l])=>`<option value="${k}" ${k===s.tt?'selected':''}>${l}</option>`).join('')}</select></label>
-  <label data-w="solid gradient neon muted mono pastel">Color<input type="color" name="c1" value="${s.c1}"></label>
-  <label data-w="gradient">Second color<input type="color" name="c2" value="${s.c2}"></label>
-  <label data-w="gradient metal mono"><span>Direction (<span id="dirv">${s.dir}</span>°)</span><input type="range" name="dir" min="0" max="360" value="${s.dir}"></label>
+  <label data-w="preset">Gradient preset<select name="pr">${Object.entries(TT_PG).map(([k,v])=>`<option value="${k}" ${k===s.pr?'selected':''}>${v[0]}</option>`).join('')}</select></label>
+  <label data-w="solid gradient neon muted mono pastel flow outline">Color<input type="color" name="c1" value="${s.c1}"></label>
+  <label data-w="gradient flow">Second color<input type="color" name="c2" value="${s.c2}"></label>
+  <label data-w="gradient metal mono preset"><span>Direction (<span id="dirv">${s.dir}</span>°)</span><input type="range" name="dir" min="0" max="360" value="${s.dir}"></label>
   <label data-w="neon">Glow intensity<input type="range" name="glow" min="2" max="24" value="${s.glow}"></label>
   <label data-w="metal">Metal<select name="metal">${Object.keys(TT_METAL).map(k=>`<option ${k===s.metal?'selected':''}>${k}</option>`).join('')}</select></label>
   <label>Font<select name="ff">${Object.entries(TT_FONTS).map(([k,v])=>`<option value="${k}" ${k===s.ff?'selected':''} ${v[1]?`style="font-family:${v[1]}"`:''}>${v[0]}</option>`).join('')}</select></label>
   <label>Text animation<select name="ta">${[['none','None'],['glitch','Glitch (random letters)']].map(([k,l])=>`<option value="${k}" ${k===s.ta?'selected':''}>${l}</option>`).join('')}</select></label>
-  <div class="fmt"><span>Format</span><div>${[['b','Bold','B'],['i','Italic','I'],['st','Strikethrough','S'],['u','Underlined','U']].map(([k,l,g])=>`<label class="chk"><input type="checkbox" name="${k}" ${s[k]?'checked':''}><span class="fb f-${k}" title="${l}">${g}</span><em>${l}</em></label>`).join('')}</div></div></div></fieldset>
+  <label>Text size<select name="sz">${TT_SIZES.map(([k,l])=>`<option value="${k}" ${k===s.sz?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label>Text shadow<select name="sh">${TT_SH.map(([k,l])=>`<option value="${k}" ${k===s.sh?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label><span>Letter spacing (<span id="lsv">${s.ls}</span> px)</span><input type="range" name="ls" min="0" max="6" value="${s.ls}"></label>
+  <label>Emoji animation<select name="ea">${TT_EA.map(([k,l])=>`<option value="${k}" ${k===s.ea?'selected':''}>${l}</option>`).join('')}</select></label>
+  <div class="fmt"><span>Format</span><div>${[['b','Bold','B'],['i','Italic','I'],['st','Strikethrough','S'],['u','Underlined','U'],['uc','Uppercase','Aa']].map(([k,l,g])=>`<label class="chk"><input type="checkbox" name="${k}" ${s[k]?'checked':''}><span class="fb f-${k}" title="${l}">${g}</span><em>${l}</em></label>`).join('')}</div></div></div></fieldset>
  <fieldset class="fs"><legend>Background</legend><div class="grid">
   <label>Background<select name="bg">${[['none','None'],['solid','Solid'],['gradient','Gradient']].map(([k,l])=>`<option value="${k}" ${k===s.bg?'selected':''}>${l}</option>`).join('')}</select></label>
   <label data-w2="solid gradient">Color<input type="color" name="b1" value="${s.b1}"></label>
@@ -1557,26 +1608,38 @@ const ttForm=t=>{const s=ttStyle(t&&t.s);return`<form id="ttf" class="panel" aut
   <label data-w2="gradient"><span>Direction (<span id="bdirv">${s.bdir}</span>°)</span><input type="range" name="bdir" min="0" max="360" value="${s.bdir}"></label>
   <label data-w2="solid gradient"><span>Opacity (<span id="opv">${s.op}</span>%)</span><input type="range" name="op" min="10" max="100" value="${s.op}"></label>
 </div></fieldset>
+ <fieldset class="fs"><legend>Shape and border</legend><div class="grid">
+  <label>Shape<select name="shp">${TT_SHP.map(([k,l])=>`<option value="${k}" ${k===s.shp?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label>Border<select name="bd">${TT_BD.map(([k,l])=>`<option value="${k}" ${k===s.bd?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label data-w5="solid dashed dotted double">Border color<input type="color" name="bc" value="${s.bc}"></label>
+  <label data-w5="solid dashed dotted double"><span>Border width (<span id="bwv">${s.bw}</span> px)</span><input type="range" name="bw" min="1" max="4" value="${s.bw}"></label></div></fieldset>
  <fieldset class="fs"><legend>Visual effect</legend><div class="grid">
   <label>Effect<select name="fx">${TT_FX.map(([k,l])=>`<option value="${k}" ${k===s.fx?'selected':''}>${l}</option>`).join('')}</select></label>
   <label data-w3="cycle">Color 1<input type="color" name="k1" value="${s.k1}"></label>
   <label data-w3="cycle">Color 2<input type="color" name="k2" value="${s.k2}"></label>
   <label data-w3="cycle">Color 3<input type="color" name="k3" value="${s.k3}"></label>
   <label data-w3="cycle"><span>Full cycle takes <span id="ksv">${s.ks}</span> s</span><input type="range" name="ks" min="1" max="12" value="${s.ks}"></label>
+  <label data-w3="glowbox sparkle">Glow / sparkle color<input type="color" name="gc" value="${s.gc}"></label>
+  <label data-w3="shimmer pulse float wobble heartbeat flicker glowbox sparkle wave"><span>Animation speed (${'<span id="spv">'+s.sp+'</span>'} of 5)</span><input type="range" name="sp" min="1" max="5" value="${s.sp}"></label>
   <label data-w3="cycle">Change the color of<select name="kt"><option value="text" ${s.kt==='text'?'selected':''}>The text</option><option value="bg" ${s.kt==='bg'?'selected':''}>The background</option></select></label></div></fieldset>
  <div class="row mf"><button class="pri">${ico('save',16)} ${t?'Save changes':'Create title'}</button>${t?'':'<button type="reset">Reset form</button>'}</div></form>`};
 function titlesView(){
  const ed=filt.te&&TT.find(t=>t.id===filt.te);
  return ttForm(ed)+`<div class="panel"><div class="ph"><h3>${ico('award',18)} Existing titles</h3><span class="mu">${TT.length} of ${TT_MAX}</span></div>${TT.length?TT.map(t=>`<div class="trow ${ed&&ed.id===t.id?'ed':''}"><div class="tm">${titleChip(t)}<small class="mu">${E(t.d||'No description')}</small></div><div class="mqb"><button data-tt="edit" data-id="${t.id}">${ico('edit',15)} Edit</button><button class="danger" data-tt="del" data-id="${t.id}">${ico('trash',15)} Delete</button></div></div>`).join(''):`<div class="empty sm">${ico('award',26)}<b>No titles yet</b><span>Create the first title with the form above. Titles you create can then be assigned to accounts.</span></div>`}</div>`;
 }
+const TT_F=['tt','c1','c2','dir','glow','metal','bg','b1','b2','bdir','op','fx','ff','ta','k1','k2','k3','ks','kt','pr','sz','sh','ls','shp','bd','bc','bw','gc','sp','ea'],TT_CK=['b','i','st','u','uc'];
 function ttRead(f){
- const g=n=>f.elements[n]?f.elements[n].value:'';
- return{n:g('n').replace(/\s+/g,' ').trim(),d:g('d').trim(),e:g('e').trim(),s:ttStyle({tt:g('tt'),c1:g('c1'),c2:g('c2'),dir:g('dir'),glow:g('glow'),metal:g('metal'),bg:g('bg'),b1:g('b1'),b2:g('b2'),bdir:g('bdir'),op:g('op'),fx:g('fx'),ff:g('ff'),ta:g('ta'),k1:g('k1'),k2:g('k2'),k3:g('k3'),ks:g('ks'),kt:g('kt'),b:+!!(f.elements.b&&f.elements.b.checked),i:+!!(f.elements.i&&f.elements.i.checked),st:+!!(f.elements.st&&f.elements.st.checked),u:+!!(f.elements.u&&f.elements.u.checked)})};
+ const g=n=>f.elements[n]?f.elements[n].value:'',o={};TT_F.forEach(k=>o[k]=g(k));TT_CK.forEach(k=>o[k]=+!!(f.elements[k]&&f.elements[k].checked));
+ return{n:g('n').replace(/\s+/g,' ').trim(),d:g('d').trim(),e:g('e').trim(),s:ttStyle(o)};
+}
+function ttFill(st,e,n){
+ const f=$('#ttf');if(!f)return;const s=ttStyle(st);TT_F.forEach(k=>{if(f.elements[k])f.elements[k].value=s[k]});TT_CK.forEach(k=>{if(f.elements[k])f.elements[k].checked=!!s[k]});
+ if(f.elements.e)f.elements.e.value=e||'';if(f.elements.n&&!f.elements.n.value.trim())f.elements.n.value=n||'';ttSync();
 }
 function ttSync(){
  const f=$('#ttf');if(!f)return;const t=ttRead(f),s=t.s;
  f.querySelectorAll('[data-w]').forEach(l=>l.hidden=!l.dataset.w.split(' ').includes(s.tt));f.querySelectorAll('[data-w2]').forEach(l=>l.hidden=!l.dataset.w2.split(' ').includes(s.bg));
- f.querySelectorAll('[data-w3]').forEach(l=>l.hidden=l.dataset.w3!==s.fx);$('#ksv').textContent=s.ks;$('#dirv').textContent=s.dir;$('#bdirv').textContent=s.bdir;$('#opv').textContent=s.op;
+ f.querySelectorAll('[data-w3]').forEach(l=>l.hidden=!l.dataset.w3.split(' ').includes(s.fx));f.querySelectorAll('[data-w5]').forEach(l=>l.hidden=!l.dataset.w5.split(' ').includes(s.bd));$('#ksv').textContent=s.ks;$('#lsv').textContent=s.ls;$('#bwv').textContent=s.bw;$('#spv').textContent=s.sp;$('#dirv').textContent=s.dir;$('#bdirv').textContent=s.bdir;$('#opv').textContent=s.op;
  $('#tprev').innerHTML=titleChip({...t,n:t.n||'Title name',e:EMOJI_OK(t.e)?t.e:''});
  const c=ttContrast(s),w=$('#tcon');w.textContent=!EMOJI_OK(t.e)?'Use an emoji only, no letters.':c!=null&&c<3?'Low contrast between the text and the background. It may be hard to read.':'';w.className='hint '+(w.textContent?'errmsg':'');
 }
@@ -1626,6 +1689,8 @@ setInterval(()=>{
   else if(st.until){st.until=0;el.textContent=orig;el.style.minWidth=''}
   else if(now>=st.next){el.style.minWidth=el.offsetWidth+'px';st.until=now+450+Math.random()*500;st.next=now+1800+Math.random()*2200}
  })},90);
+
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ttf [data-pre]');if(!b)return;e.stopPropagation();const p=TT_PRESETS[+b.dataset.pre];if(p)ttFill(p.s,p.e,p.n)},true);
 
 /* ---------- Help Center: account types. Facts below are derived from RANKS, ROLES and ADMINPANEL, the same values the app enforces. ---------- */
 const ROLE_ICON={Owner:'award','Co-Owner':'star',Administrator:'shield',Moderator:'eye',Manager:'briefcase',VIP:'heart',Member:'user'};
