@@ -5,7 +5,7 @@
 <title>Attendance Tracker</title>
 <meta name="description" content="Smart timekeeping: daily time records, working hours, schedules and reports.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%23ffbd59' stroke-width='3'/><path d='M16 8v8l5 4' fill='none' stroke='%23ffbd59' stroke-width='3' stroke-linecap='round'/></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&family=Sora:wght@400;700&family=Quicksand:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&family=Sora:wght@400;700&family=Quicksand:wght@600&family=Lexend:wght@400;700&family=Comfortaa:wght@400;700&family=Merriweather:wght@400;700&family=Caveat:wght@400;700&family=Lobster&family=Oswald:wght@400;700&family=Pacifico&family=Orbitron:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d1330;--card:#182046;--line:#303a6b;--tx:#f3f4ff;--mu:#a9b1d9;--em:#ffbd59}
 .light{color-scheme:light;--bg:#f2f4fd;--card:#fff;--line:#d9ddf0;--tx:#151b3d;--mu:#555e88;--em:#9a5500}.light .pri{color:#fff}
@@ -431,6 +431,28 @@ details.mrow summary:has([data-mt]){grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}
 .yo-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 14px}.yo-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--em),#f29b38)}
 .yo-t th,.yo-t td{padding:12px 16px}.yo-t tbody tr:nth-child(even){background:color-mix(in srgb,var(--tx) 3%,transparent)}.yo-t tr.now{background:color-mix(in srgb,var(--em) 14%,transparent)!important;box-shadow:inset 3px 0 var(--em)}.yo-t tfoot td{font-weight:800;border-top:2px solid var(--line);background:color-mix(in srgb,var(--em) 8%,transparent)}
 @media(max-width:760px){.yo-st{grid-template-columns:1fr 1fr}.yo-st .wide{grid-column:span 2}}
+
+/* v0.1.5 title fonts, formats, glitch, color cycle */
+.tchip .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.tchip .gv{display:inline-block;white-space:pre}
+.tchip.fx-cyc.cyc-t .tn{background:none!important;text-shadow:none!important;opacity:1!important;color:var(--k1);animation:tcyc var(--ks,4s) linear infinite}
+.tchip.fx-cyc.cyc-b{background-image:none!important;background-color:color-mix(in srgb,var(--k1) var(--op,100%),transparent)!important;animation:tcycb var(--ks,4s) linear infinite}
+@keyframes tcyc{0%,100%{color:var(--k1)}33.3%{color:var(--k2)}66.6%{color:var(--k3)}}
+@keyframes tcycb{0%,100%{background-color:color-mix(in srgb,var(--k1) var(--op,100%),transparent);border-color:var(--k1)}33.3%{background-color:color-mix(in srgb,var(--k2) var(--op,100%),transparent);border-color:var(--k2)}66.6%{background-color:color-mix(in srgb,var(--k3) var(--op,100%),transparent);border-color:var(--k3)}}
+@media(prefers-reduced-motion:reduce){.tchip.fx-cyc,.tchip.fx-cyc .tn{animation:none!important}}
+.fmt{grid-column:1/-1;display:grid;gap:6px}.fmt>span{font-size:13px;color:var(--mu)}.fmt>div{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}.chk input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+.chk .fb{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:var(--line);font-size:13px}.chk .f-b{font-weight:800}.chk .f-i{font-style:italic}.chk .f-st{text-decoration:line-through}.chk .f-u{text-decoration:underline}.chk em{font-style:normal;font-size:13px}
+.chk:has(input:checked){border-color:var(--em);background:color-mix(in srgb,var(--em) 12%,transparent)}.chk:has(input:checked) .fb{background:var(--em);color:#1a1205}.chk:has(input:focus-visible){outline:2px solid var(--em);outline-offset:2px}
+
+/* v0.1.5 responsive polish */
+@media(max-width:760px){
+ footer{max-height:none!important;overflow:visible!important;padding:8px 16px!important;gap:4px!important}
+ footer .f2{display:none}footer .f1{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}footer .f1 strong{flex:none}
+ footer .f3{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:flex-start}footer .f3 a{margin:0;white-space:nowrap}
+ #toast{max-width:calc(100vw - 32px);left:16px;right:16px;bottom:12px}
+}
+@media(max-width:380px){.yo-st b{font-size:18px}.yo-t th,.yo-t td{padding:10px 12px}}
+html,body{max-width:100vw;overflow-x:hidden}img,svg,video,canvas{max-width:100%}
 
 </style>
 </head>
@@ -1441,14 +1463,16 @@ const ttRef=()=>firebase.firestore().collection('config').doc('titles');
 const HEXR=/^#[0-9a-f]{6}$/i,hx=(v,d)=>HEXR.test(v)?v:d,nz=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d};
 const TT_TYPES=[['solid','Solid color'],['gradient','Gradient'],['neon','Neon'],['muted','Muted'],['metal','Metallic'],['mono','Monochromatic'],['pastel','Pastel']];
 const TT_METAL={gold:['#fff3b0','#d4a017','#fff0b3','#a8740f'],silver:['#ffffff','#9aa0a6','#eef0f2','#6f757c'],chrome:['#f2f8ff','#7d8fa8','#ffffff','#4b5b73']};
+const TT_FONTS={def:['Default (app font)',''],lexend:['Lexend',"'Lexend',sans-serif"],arial:['Arial',"Arial,Helvetica,sans-serif"],comfortaa:['Comfortaa',"'Comfortaa',sans-serif"],times:['Times New Roman',"'Times New Roman',Times,serif"],merri:['Merriweather',"'Merriweather',serif"],comic:['Comic Sans',"'Comic Sans MS','Comic Sans',cursive"],impact:['Impact',"Impact,'Arial Narrow Bold',sans-serif"],caveat:['Caveat',"'Caveat',cursive"],lobster:['Lobster',"'Lobster',cursive"],oswald:['Oswald',"'Oswald',sans-serif"],pacifico:['Pacifico',"'Pacifico',cursive"],orbitron:['Orbitron',"'Orbitron',sans-serif"],bebas:['Bebas Neue',"'Bebas Neue',sans-serif"],georgia:['Georgia',"Georgia,serif"],courier:['Courier New',"'Courier New',monospace"]};
+const TT_FX=[['none','None'],['shimmer','Shimmer'],['pulse','Soft pulse'],['cycle','Color cycle (3 colors)']];
 const TT_EMOJI=['⭐','🏅','🏆','👑','🎖️','💼','🛡️','🔥','💎','🚀','🌟','✅','📋','🧑‍💼','🎯','💚'];
-function ttStyle(s){s=s||{};return{tt:TT_TYPES.some(x=>x[0]===s.tt)?s.tt:'solid',c1:hx(s.c1,'#ffffff'),c2:hx(s.c2,'#c264e8'),dir:nz(s.dir,0,360,90),glow:nz(s.glow,2,24,10),metal:TT_METAL[s.metal]?s.metal:'gold',bg:['none','solid','gradient'].includes(s.bg)?s.bg:'solid',b1:hx(s.b1,'#2b3a55'),b2:hx(s.b2,'#6b3fa0'),bdir:nz(s.bdir,0,360,90),op:nz(s.op,10,100,100),fx:['none','shimmer','pulse'].includes(s.fx)?s.fx:'none'}}
+function ttStyle(s){s=s||{};return{tt:TT_TYPES.some(x=>x[0]===s.tt)?s.tt:'solid',c1:hx(s.c1,'#ffffff'),c2:hx(s.c2,'#c264e8'),dir:nz(s.dir,0,360,90),glow:nz(s.glow,2,24,10),metal:TT_METAL[s.metal]?s.metal:'gold',bg:['none','solid','gradient'].includes(s.bg)?s.bg:'solid',b1:hx(s.b1,'#2b3a55'),b2:hx(s.b2,'#6b3fa0'),bdir:nz(s.bdir,0,360,90),op:nz(s.op,10,100,100),fx:TT_FX.some(x=>x[0]===s.fx)?s.fx:'none',ff:TT_FONTS[s.ff]?s.ff:'def',b:s.b===undefined?1:+(s.b==1),i:+(s.i==1),st:+(s.st==1),u:+(s.u==1),ta:s.ta==='glitch'?'glitch':'none',k1:hx(s.k1,'#3b82f6'),k2:hx(s.k2,'#a855f7'),k3:hx(s.k3,'#ec4899'),ks:nz(s.ks,1,12,4),kt:s.kt==='bg'?'bg':'text'}}
 const EMOJI_OK=e=>!e||(e.length<=12&&/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(e)&&!/[\p{L}<>&"']/u.test(e.replace(/\p{Extended_Pictographic}/gu,'')));
 function ttClean(a){const seen=new Set();return(Array.isArray(a)?a:[]).slice(0,TT_MAX).map(x=>x&&typeof x==='object'?{id:String(x.id||'').replace(/\W/g,'').slice(0,24),n:String(x.n||'').replace(/\s+/g,' ').trim().slice(0,40),d:String(x.d||'').trim().slice(0,120),e:EMOJI_OK(String(x.e||''))?String(x.e||'').slice(0,12):'',s:ttStyle(x.s),c:+x.c||0}:null).filter(t=>t&&t.id&&t.n&&!seen.has(t.id)&&seen.add(t.id))}
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 function ttColors(s){const t=s.tt;return t==='gradient'?[s.c1,s.c2]:t==='metal'?[TT_METAL[s.metal][1]]:t==='pastel'?[s.c1]:[s.c1]}
-function ttContrast(s){if(s.bg==='none')return null;const bgs=s.bg==='gradient'?[s.b1,s.b2]:[s.b1];let w=99;for(const c of ttColors(s))for(const b of bgs)w=Math.min(w,ratio(s.tt==='pastel'?'#ffffff':c,b));return s.tt==='muted'?w*.7:w}
+function ttContrast(s){if(s.bg==='none'||s.fx==='cycle')return null;const bgs=s.bg==='gradient'?[s.b1,s.b2]:[s.b1];let w=99;for(const c of ttColors(s))for(const b of bgs)w=Math.min(w,ratio(s.tt==='pastel'?'#ffffff':c,b));return s.tt==='muted'?w*.7:w}
 function titleCss(s){
  s=ttStyle(s);const mix=(c,p)=>`color-mix(in srgb,${c} ${p}%,transparent)`;let tx='';
  if(s.tt==='solid')tx=`color:${s.c1}`;
@@ -1459,9 +1483,13 @@ function titleCss(s){
  else if(s.tt==='mono')tx=`background:linear-gradient(${s.dir}deg,color-mix(in srgb,${s.c1} 45%,#fff),${s.c1},color-mix(in srgb,${s.c1} 55%,#000));-webkit-background-clip:text;background-clip:text;color:transparent`;
  else tx=`color:color-mix(in srgb,${s.c1} 40%,#fff)`;
  const bg=s.bg==='none'?'background:transparent;border-color:var(--line)':s.bg==='solid'?`background:${mix(s.b1,s.op)};border-color:${mix(s.b1,Math.min(100,s.op+20))}`:`background:linear-gradient(${s.bdir}deg,${mix(s.b1,s.op)},${mix(s.b2,s.op)});border-color:${mix(s.b1,Math.min(100,s.op+20))}`;
- return{tx,bg,fx:s.fx==='none'?'':'fx-'+s.fx};
+ const dc=s.tt==='metal'?TT_METAL[s.metal][1]:s.c1,f=TT_FONTS[s.ff][1],dec=[s.u?'underline':'',s.st?'line-through':''].filter(Boolean).join(' ');
+ tx+=`;font-weight:${s.b?700:400}${s.i?';font-style:italic':''}${f?';font-family:'+f:''}${dec?`;text-decoration:${dec};text-decoration-color:${dc}`:''}`;
+ let vars='';if(s.fx==='cycle')vars=`;--k1:${s.k1};--k2:${s.k2};--k3:${s.k3};--ks:${s.ks}s;--op:${s.bg==='none'?100:s.op}%`;
+ const fx=s.fx==='none'?'':s.fx==='cycle'?'fx-cyc '+(s.kt==='bg'?'cyc-b':'cyc-t'):'fx-'+s.fx;
+ return{tx,bg:bg+vars,fx,gl:s.ta==='glitch'};
 }
-function titleChip(t){const c=titleCss(t.s);return`<span class="tchip ${c.fx}" style="${c.bg}" title="${E(t.d||t.n)}">${t.e?`<span class="te">${E(t.e)}</span>`:''}<span class="tn" style="${c.tx}">${E(t.n)}</span></span>`}
+function titleChip(t){const c=titleCss(t.s);return`<span class="tchip ${c.fx}" style="${c.bg}" title="${E(t.d||t.n)}">${t.e?`<span class="te">${E(t.e)}</span>`:''}<span class="tn" style="${c.tx}">${c.gl?`<span class="gv" data-gl="${E(t.n)}" aria-hidden="true">${E(t.n)}</span><span class="sr">${E(t.n)}</span>`:E(t.n)}</span></span>`}
 const userTitles=ids=>(Array.isArray(ids)?[...new Set(ids)]:[]).map(id=>TT.find(t=>t.id===id)).filter(Boolean);
 /* live copy of the shared list */
 function ttWatch(){
@@ -1488,14 +1516,24 @@ const ttForm=t=>{const s=ttStyle(t&&t.s);return`<form id="ttf" class="panel" aut
   <label data-w="gradient">Second color<input type="color" name="c2" value="${s.c2}"></label>
   <label data-w="gradient metal mono"><span>Direction (<span id="dirv">${s.dir}</span>°)</span><input type="range" name="dir" min="0" max="360" value="${s.dir}"></label>
   <label data-w="neon">Glow intensity<input type="range" name="glow" min="2" max="24" value="${s.glow}"></label>
-  <label data-w="metal">Metal<select name="metal">${Object.keys(TT_METAL).map(k=>`<option ${k===s.metal?'selected':''}>${k}</option>`).join('')}</select></label></div></fieldset>
+  <label data-w="metal">Metal<select name="metal">${Object.keys(TT_METAL).map(k=>`<option ${k===s.metal?'selected':''}>${k}</option>`).join('')}</select></label>
+  <label>Font<select name="ff">${Object.entries(TT_FONTS).map(([k,v])=>`<option value="${k}" ${k===s.ff?'selected':''} ${v[1]?`style="font-family:${v[1]}"`:''}>${v[0]}</option>`).join('')}</select></label>
+  <label>Text animation<select name="ta">${[['none','None'],['glitch','Glitch (random letters)']].map(([k,l])=>`<option value="${k}" ${k===s.ta?'selected':''}>${l}</option>`).join('')}</select></label>
+  <div class="fmt"><span>Format</span><div>${[['b','Bold','B'],['i','Italic','I'],['st','Strikethrough','S'],['u','Underlined','U']].map(([k,l,g])=>`<label class="chk"><input type="checkbox" name="${k}" ${s[k]?'checked':''}><span class="fb f-${k}" title="${l}">${g}</span><em>${l}</em></label>`).join('')}</div></div></div></fieldset>
  <fieldset class="fs"><legend>Background</legend><div class="grid">
   <label>Background<select name="bg">${[['none','None'],['solid','Solid'],['gradient','Gradient']].map(([k,l])=>`<option value="${k}" ${k===s.bg?'selected':''}>${l}</option>`).join('')}</select></label>
   <label data-w2="solid gradient">Color<input type="color" name="b1" value="${s.b1}"></label>
   <label data-w2="gradient">Second color<input type="color" name="b2" value="${s.b2}"></label>
   <label data-w2="gradient"><span>Direction (<span id="bdirv">${s.bdir}</span>°)</span><input type="range" name="bdir" min="0" max="360" value="${s.bdir}"></label>
   <label data-w2="solid gradient"><span>Opacity (<span id="opv">${s.op}</span>%)</span><input type="range" name="op" min="10" max="100" value="${s.op}"></label>
-  <label>Visual effect<select name="fx">${[['none','None'],['shimmer','Shimmer'],['pulse','Soft pulse']].map(([k,l])=>`<option value="${k}" ${k===s.fx?'selected':''}>${l}</option>`).join('')}</select></label></div></fieldset>
+</div></fieldset>
+ <fieldset class="fs"><legend>Visual effect</legend><div class="grid">
+  <label>Effect<select name="fx">${TT_FX.map(([k,l])=>`<option value="${k}" ${k===s.fx?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label data-w3="cycle">Color 1<input type="color" name="k1" value="${s.k1}"></label>
+  <label data-w3="cycle">Color 2<input type="color" name="k2" value="${s.k2}"></label>
+  <label data-w3="cycle">Color 3<input type="color" name="k3" value="${s.k3}"></label>
+  <label data-w3="cycle"><span>Full cycle takes <span id="ksv">${s.ks}</span> s</span><input type="range" name="ks" min="1" max="12" value="${s.ks}"></label>
+  <label data-w3="cycle">Change the color of<select name="kt"><option value="text" ${s.kt==='text'?'selected':''}>The text</option><option value="bg" ${s.kt==='bg'?'selected':''}>The background</option></select></label></div></fieldset>
  <div class="row mf"><button class="pri">${ico('save',16)} ${t?'Save changes':'Create title'}</button>${t?'':'<button type="reset">Reset form</button>'}</div></form>`};
 function titlesView(){
  const ed=filt.te&&TT.find(t=>t.id===filt.te);
@@ -1503,12 +1541,12 @@ function titlesView(){
 }
 function ttRead(f){
  const g=n=>f.elements[n]?f.elements[n].value:'';
- return{n:g('n').replace(/\s+/g,' ').trim(),d:g('d').trim(),e:g('e').trim(),s:ttStyle({tt:g('tt'),c1:g('c1'),c2:g('c2'),dir:g('dir'),glow:g('glow'),metal:g('metal'),bg:g('bg'),b1:g('b1'),b2:g('b2'),bdir:g('bdir'),op:g('op'),fx:g('fx')})};
+ return{n:g('n').replace(/\s+/g,' ').trim(),d:g('d').trim(),e:g('e').trim(),s:ttStyle({tt:g('tt'),c1:g('c1'),c2:g('c2'),dir:g('dir'),glow:g('glow'),metal:g('metal'),bg:g('bg'),b1:g('b1'),b2:g('b2'),bdir:g('bdir'),op:g('op'),fx:g('fx'),ff:g('ff'),ta:g('ta'),k1:g('k1'),k2:g('k2'),k3:g('k3'),ks:g('ks'),kt:g('kt'),b:+!!(f.elements.b&&f.elements.b.checked),i:+!!(f.elements.i&&f.elements.i.checked),st:+!!(f.elements.st&&f.elements.st.checked),u:+!!(f.elements.u&&f.elements.u.checked)})};
 }
 function ttSync(){
  const f=$('#ttf');if(!f)return;const t=ttRead(f),s=t.s;
  f.querySelectorAll('[data-w]').forEach(l=>l.hidden=!l.dataset.w.split(' ').includes(s.tt));f.querySelectorAll('[data-w2]').forEach(l=>l.hidden=!l.dataset.w2.split(' ').includes(s.bg));
- $('#dirv').textContent=s.dir;$('#bdirv').textContent=s.bdir;$('#opv').textContent=s.op;
+ f.querySelectorAll('[data-w3]').forEach(l=>l.hidden=l.dataset.w3!==s.fx);$('#ksv').textContent=s.ks;$('#dirv').textContent=s.dir;$('#bdirv').textContent=s.bdir;$('#opv').textContent=s.op;
  $('#tprev').innerHTML=titleChip({...t,n:t.n||'Title name',e:EMOJI_OK(t.e)?t.e:''});
  const c=ttContrast(s),w=$('#tcon');w.textContent=!EMOJI_OK(t.e)?'Use an emoji only, no letters.':c!=null&&c<3?'Low contrast between the text and the background. It may be hard to read.':'';w.className='hint '+(w.textContent?'errmsg':'');
 }
@@ -1547,6 +1585,17 @@ async function saveUserTitles(p,b){
 }
 $('#app').addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#ttf'))ttSync()});
 $('#app').addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#ttf'))ttSync()});
+
+/* ----- glitch text: letters change randomly and repeat forever ----- */
+const GL_SET='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ',GLS=new WeakMap(),GL_RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+setInterval(()=>{
+ if(document.hidden||(GL_RM&&GL_RM.matches))return;const els=document.querySelectorAll('.gv[data-gl]');if(!els.length)return;const now=Date.now();
+ els.forEach(el=>{let st=GLS.get(el);if(!st){st={next:now+300+Math.random()*1500,until:0};GLS.set(el,st)}
+  const orig=el.dataset.gl;
+  if(now<st.until){el.textContent=[...orig].map(c=>/\s/.test(c)?c:Math.random()<.55?GL_SET[Math.floor(Math.random()*GL_SET.length)]:c).join('')}
+  else if(st.until){st.until=0;el.textContent=orig;el.style.minWidth=''}
+  else if(now>=st.next){el.style.minWidth=el.offsetWidth+'px';st.until=now+450+Math.random()*500;st.next=now+1800+Math.random()*2200}
+ })},90);
 
 /* ---------- Help Center: account types. Facts below are derived from RANKS, ROLES and ADMINPANEL, the same values the app enforces. ---------- */
 const ROLE_ICON={Owner:'award','Co-Owner':'star',Administrator:'shield',Moderator:'eye',Manager:'briefcase',VIP:'heart',Member:'user'};
