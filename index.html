@@ -1361,6 +1361,7 @@ $('#app').onclick=async e=>{
   if(x.ba==='mis')filt.bs=[...new Set([...(filt.bs||[]),...all.filter(d=>schBad(D.r[d]))])];
   if(x.ba==='sched')return bulkSched();
   if(x.ba==='apply')return bulkApply();
+  if(x.ba==='unst')return bulkClear();
   return go(page)}
  if(x.pcancel!==undefined)return go(page);
  if(x.fpw)return sendReset();
@@ -2043,13 +2044,23 @@ function profView(all){
 function bulkPanel(key,n,bs){
  const have=bs.filter(d=>D.r[d]).length,st=filt.bst&&ST[filt.bst]?filt.bst:'PRESENT';
  return`<aside class="dpanel card bulk"><div class="dp-h"><div><small class="mu">Bulk status</small><h3>${bs.length} date${bs.length===1?'':'s'} selected</h3></div></div>
- <p class="mu" style="margin:0 0 10px">Tap days on the calendar to select or deselect them. You do not need to enter any times.</p>
+ <p class="mu" style="margin:0 0 10px">Tap days on the calendar to select or deselect them. You do not need to enter any times. You can set a status, or remove the saved status to go back to the default.</p>
  <div class="row" style="margin:0 0 12px"><button data-ba="all">Select all in month</button><button data-ba="work">Working days only</button><button data-ba="clear">Clear selection</button></div>
  <label>Status for the selected dates<select id="bst">${Object.keys(ST).map(k=>`<option value="${k}" ${k===st?'selected':''}>${LBL[k]||k}</option>`).join('')}</select></label>
  <div class="bsch"><b>Schedule fix</b><p class="mu">Days saved with an old or wrong schedule show an orange warning. Select them, then update them all at once.</p><div class="row"><button data-ba="mis">${ico('alert',15)} Select days with a schedule warning</button><button data-ba="sched" ${bs.length?'':'disabled'}>${ico('clock',15)} Use my current schedule for selected dates</button></div></div>
  ${bs.length?`<div class="bl">${[...bs].sort().map(d=>`<button class="chip2" data-bsel="${d}" title="Remove from selection">${fd(d)} ${ico('x',12)}</button>`).join('')}</div>`:''}
  ${have?`<p class="hint">${have} of these already have a record. Only their status changes. Their times and notes are kept.</p>`:''}
- <div class="row mf"><button class="pri" data-ba="apply" ${bs.length?'':'disabled'}>${ico('check',16)} Apply status</button><button data-bm="0">Cancel</button></div></aside>`;
+ <div class="row mf"><button class="pri" data-ba="apply" ${bs.length?'':'disabled'}>${ico('check',16)} Apply status</button><button data-ba="unst" ${bs.length?'':'disabled'} title="Remove the saved status so each day goes back to its automatic status">${ico('x',16)} Remove status</button><button data-bm="0">Cancel</button></div></aside>`;
+}
+async function bulkClear(){
+ const bs=[...new Set(filt.bs||[])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)),have=bs.filter(d=>D.r[d]&&D.r[d].st);
+ if(!bs.length)return toast('Select at least one date.');if(!have.length)return toast('None of the selected dates has a saved status to remove.');
+ const empty=d=>{const r=D.r[d];return!r.i&&!r.bo&&!r.bi&&!r.o&&!(r.note||'').trim()},gone=have.filter(empty).length;
+ if(!await ask('Remove saved status?',`${have.length} date${have.length===1?'':'s'} will go back to the default (automatic) status.${gone?` ${gone} of them ${gone===1?'has':'have'} no times or notes, so ${gone===1?'that entry':'those entries'} will be removed completely.`:''} Times and notes are kept.`,'Remove status'))return;
+ const before={};have.forEach(d=>before[d]=D.r[d]);
+ have.forEach(d=>{if(empty(d))delete D.r[d];else D.r[d]={...D.r[d],st:''}});
+ if(await save()){filt.bs=[];filt.bm=false;go(page);toast(`Status removed from ${have.length} date${have.length===1?'':'s'}`)}
+ else{have.forEach(d=>{D.r[d]=before[d]});go(page)}
 }
 async function bulkApply(){
  const bs=[...new Set(filt.bs||[])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)),st=($('#bst')||{}).value;
