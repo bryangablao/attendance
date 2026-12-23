@@ -1257,15 +1257,15 @@ const shiftOf=t=>{if(!t)return'';const h=mn(t)/60;return h>=17||h<4?'Night Shift
 /* The scheduled break follows the break you really took: each actual break out is rounded to the nearest hour
    (12:42 AM becomes 1:00 AM, 4:27 AM becomes 4:00 AM) and the scheduled break in is one allowed break length later. */
 const autoSch=()=>D.p.asch!==false,hr1=t=>t2m(Math.round(mn(t)/60)*60);
-/* Scheduled times follow what you really did: check in and check out go to the nearest hour, the break out goes to the nearest hour
+/* Scheduled times follow what you really did: check in goes to the nearest hour (check out is never changed), the break out goes to the nearest hour
    and the break in is one allowed break length later. A time you did not enter is never filled in; the scheduled time stays as it was. */
 function snapBreak(r,force){const c={...(r.sch||D.s)};
- if(r.i&&(force||autoSch()))c.i=hr1(r.i);if(r.o&&(force||autoSch()))c.o=hr1(r.o);
+ if(r.i&&(force||autoSch()))c.i=hr1(r.i);
  if(r.bo&&r.bi){const len=(D.s.bo&&D.s.bi&&span(D.s.bo,D.s.bi))||60;c.bo=hr1(r.bo);c.bi=t2m(mn(c.bo)+len)}
  r.sch=c;return r}
 let autoT=0;
 /* when a day is opened, its saved schedule is refreshed from the actual times (saved quietly, only if something changed) */
-function autoSched(d){const r=D.r[d];if(!r||!(r.i||r.o||(r.bo&&r.bi)))return false;const b=JSON.stringify(r.sch||null);snapBreak(r);
+function autoSched(d){const r=D.r[d];if(!r||!(r.i||(r.bo&&r.bi)))return false;const b=JSON.stringify(r.sch||null);snapBreak(r);
  if(JSON.stringify(r.sch)===b)return false;clearTimeout(autoT);autoT=setTimeout(()=>{save()},700);return true}
 /* previous / next date from the calendar panel, the edit window and the left/right arrow keys */
 async function navDate(delta){
@@ -1280,9 +1280,9 @@ document.addEventListener('keydown',e=>{
  if(open){if(!$('#day'))return}else if(page!=='Calendar'||filt.bm||document.querySelector('dialog[open]'))return;
  e.preventDefault();navDate(e.key==='ArrowLeft'?-1:1)});
 async function bulkMatch(){
- const bs=[...new Set(filt.bs||[])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)),have=bs.filter(d=>{const r=D.r[d];return r&&(r.i||r.o||(r.bo&&r.bi))});
+ const bs=[...new Set(filt.bs||[])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)),have=bs.filter(d=>{const r=D.r[d];return r&&(r.i||(r.bo&&r.bi))});
  if(!bs.length)return toast('Select at least one date.');if(!have.length)return toast('None of the selected dates has actual times to match.');
- if(!await ask('Match scheduled times?',`${have.length} record${have.length===1?'':'s'} will get scheduled check in, check out and break times that follow the actual times you saved (nearest hour; break in is one allowed break after the break out).${have.length<bs.length?` ${bs.length-have.length} selected date${bs.length-have.length===1?' has':'s have'} no actual times and will be skipped.`:''} Actual times and statuses stay as they are.`,'Match times'))return;
+ if(!await ask('Match scheduled times?',`${have.length} record${have.length===1?'':'s'} will get a scheduled check in and break that follow the actual times you saved (nearest hour; break in is one allowed break after the break out). The scheduled check out is not changed.${have.length<bs.length?` ${bs.length-have.length} selected date${bs.length-have.length===1?' has':'s have'} no actual times and will be skipped.`:''} Actual times and statuses stay as they are.`,'Match times'))return;
  const old={};have.forEach(d=>{old[d]=D.r[d].sch;snapBreak(D.r[d],true)});
  if(await save()){filt.bs=[];filt.bm=false;go(page);toast(`${have.length} record${have.length===1?'':'s'} updated`)}
  else{have.forEach(d=>{D.r[d].sch=old[d]});go(page)}
@@ -1316,7 +1316,7 @@ function dayReport(d,r,fix){
  }
  const notes=[];
  if(schSp!=null){const ok=schSp===need;notes.push(`<li class="${ok?'ok':'bad'}">${ico(ok?'check':'alert',15)}<span>Scheduled ${ft(s.i)} to ${ft(s.o)} = ${hm(schSp)}. Needed: ${s.req}h work${brLen&&!s.paid?` + ${hm(brLen)} break`:''} = ${hm(need)}. ${ok?'Matches.':'Does not match, so late or undertime may look off. Check the scheduled times.'}${!ok&&brLen&&s.bo&&s.bi?` This day was saved with a break of ${ft(s.bo)} to ${ft(s.bi)} (${hm(brLen)}).`:''}</span>${!ok&&fix&&r.sch&&schFits()?`<button type="button" class="lnk fixsch" data-fixsch="${d}">Use my current schedule for this day</button>`:''}</li>`)}
- if(autoSch()&&(r.i||r.o)){const q=snapBreak({i:r.i,o:r.o,sch:{}}).sch;notes.push(`<li>${ico('clock',15)}<span>Scheduled ${r.i?`check in will be saved as ${ft(q.i)}`:''}${r.i&&r.o?' and ':''}${r.o?`check out as ${ft(q.o)}`:''}, based on your actual times.</span></li>`)}
+ if(autoSch()&&r.i){const q=snapBreak({i:r.i,sch:{}}).sch;notes.push(`<li>${ico('clock',15)}<span>Scheduled check in will be saved as ${ft(q.i)}, based on your actual check in.</span></li>`)}
  if(both){const q=snapBreak({bo:r.bo,bi:r.bi,sch:{}}).sch;notes.push(`<li>${ico('coffee',15)}<span>Scheduled break will be saved as ${ft(q.bo)} to ${ft(q.bi)}, based on your actual break ${ft(r.bo)} to ${ft(r.bi)}.</span></li>`)}
  if(x.extra)notes.push(`<li>${ico('info',15)}<span>${hm(x.extra)} beyond ${s.req}h is not counted. Set the status to OVERTIME to count it.</span></li>`);
  return`<div class="rep"><div class="rep-h"><span class="tag" style="--c:${col}">${st}</span>${chips.map(([t,c])=>`<span class="chip" style="--c:${c}">${t}</span>`).join('')}</div>${x.err?`<p class="rp-err">${ico('alert',16)} ${E(x.err)}</p>`:''}
@@ -1330,7 +1330,7 @@ function edit(d){
  $('#dlg').innerHTML=`<form id="day" data-d="${d}"><div class="mh"><div><h2>${old?'Edit record':'New record'}</h2><p class="mu" id="dwk">${day(d).toLocaleString('en',{weekday:'long'})}</p></div><div class="mnav"><button type="button" class="ibtn" data-nd="-1" aria-label="Previous date" title="Previous date (left arrow)">${ico('chevL')}</button><button type="button" class="ibtn" data-nd="1" aria-label="Next date" title="Next date (right arrow)">${ico('chevR')}</button><button type="button" class="ibtn" id="close" aria-label="Close" title="Close">${ico('x')}</button></div></div>
  <div class="two"><label>Date<input type="date" name="date" value="${d}" required></label><label>Status<select name="st">${sopts2(status(d,r))}</select></label></div><p class="hint" id="auto-h">${old&&old.st?'Saved status. It stays as you set it.':'Automatic status. Pick another one if it is wrong. The status shown here is saved as the final status.'}</p>
  <section class="msec"><h4>${ico('clock',16)} Actual time</h4><div class="t4">${TF.map((k,i)=>inp(k,TL[i],'time',r[k]||'')).join('')}</div></section>
- <section class="msec"><h4>${ico('calendar',16)} Scheduled time</h4><div class="t4">${TF.map((k,i)=>inp('s'+k,TL[i],'time',s[k])).join('')}</div><p class="hint">Scheduled check in, check out and break follow your actual times. Anything you leave empty is not filled in.</p></section>
+ <section class="msec"><h4>${ico('calendar',16)} Scheduled time</h4><div class="t4">${TF.map((k,i)=>inp('s'+k,TL[i],'time',s[k])).join('')}</div><p class="hint">Scheduled check in and break follow your actual times. The scheduled check out is never changed automatically. Anything you leave empty is not filled in.</p></section>
  <label>Note<textarea name="note" rows="2">${E(r.note)}</textarea></label>
  <div id="calc"></div>
  <div class="row mf"><button class="pri">${ico('save',16)} Save record</button><button type="reset">Undo changes</button><button type="button" id="clear">Reset to default</button></div></form>`;
@@ -1339,7 +1339,7 @@ function edit(d){
 }
 function read(){const v=Object.fromEntries(new FormData($('#day'))),old=D.r[$('#day').dataset.d],r={st:v.st,note:v.note,sch:{...(old?.sch||D.s)}};TF.forEach(k=>{r[k]=v[k];r.sch[k]=v['s'+k]});return[v.date,r]}
 function preview(){const[d,r]=read();if(!d)return;const w=$('#dwk');if(w)w.textContent=day(d).toLocaleString('en',{weekday:'long'});$('#calc').innerHTML=dayReport(d,r)}
-$('#dlg').oninput=e=>{const n=e.target.name,f=$('#day');if(f&&autoSch()&&(n==='i'||n==='o')&&f[n].value)f['s'+n].value=hr1(f[n].value);if(f&&(n==='bo'||n==='bi')&&f.bo.value&&f.bi.value){const q=snapBreak({bo:f.bo.value,bi:f.bi.value,sch:{}}).sch;f.sbo.value=q.bo;f.sbi.value=q.bi}if(f&&f.dataset.fol==='1'&&n!=='st'&&n!=='note'){const[dd,rr]=read();rr.st='';f.st.value=suggest(dd,rr)}preview()};
+$('#dlg').oninput=e=>{const n=e.target.name,f=$('#day');if(f&&autoSch()&&n==='i'&&f.i.value)f.si.value=hr1(f.i.value);if(f&&(n==='bo'||n==='bi')&&f.bo.value&&f.bi.value){const q=snapBreak({bo:f.bo.value,bi:f.bi.value,sch:{}}).sch;f.sbo.value=q.bo;f.sbi.value=q.bi}if(f&&f.dataset.fol==='1'&&n!=='st'&&n!=='note'){const[dd,rr]=read();rr.st='';f.st.value=suggest(dd,rr)}preview()};
 $('#dlg').addEventListener('change',e=>{const f=$('#day');if(f&&e.target.name==='st'){f.dataset.fol='';f.dataset.auto=''}});
 $('#dlg').onreset=()=>setTimeout(preview);
 $('#dlg').onclick=e=>{const nb=e.target.closest('[data-nd]');if(nb)return navDate(+nb.dataset.nd);if(e.target.closest('#close'))$('#dlg').close();if(e.target.id==='clear'){const f=$('#day');TF.forEach(k=>{f[k].value='';f['s'+k].value=D.s[k]});f.note.value='';f.dataset.auto='1';f.dataset.fol='1';const[dd,rr]=read();rr.st='';f.st.value=suggest(dd,rr);preview()}};
@@ -2123,7 +2123,7 @@ function settingsView(){
  if(tab==='gen'){
   const light=document.body.classList.contains('light');
   b=`<div class="panel">${setHead('palette','Appearance','Choose how the app looks on this device.')}<div class="themes"><button data-th="dark" class="${light?'':'on'}">${ico('moon',18)}<b>Dark</b><small>Easy on the eyes</small></button><button data-th="light" class="${light?'on':''}">${ico('sun',18)}<b>Light</b><small>Bright and clean</small></button></div></div>
-  <form id="prefs" class="panel">${setHead('settings','Preferences','How times, dates and default statuses work.')}<div class="sgroup">${sw('h24','24-hour time','Show 18:00 instead of 6:00 PM.',D.p.h24)}${sw('dmy','Day/month/year dates','Show 31/12/2026 instead of 12/31/2026.',D.p.dmy)}${sw('mon','Week starts on Monday','Calendars start each week on Monday.',D.p.mon)}${sw('asch','Match scheduled times to actual times','Saved check in, check out and break follow your actual times (nearest hour). Turn off to keep the schedule exactly as set.',D.p.asch!==false)}</div><label style="margin-top:12px">Default status for a working day with no times<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label><div class="row mf"><button class="pri">${ico('save',16)} Save preferences</button><button type="button" data-reset="1">Reset to default</button></div></form>
+  <form id="prefs" class="panel">${setHead('settings','Preferences','How times, dates and default statuses work.')}<div class="sgroup">${sw('h24','24-hour time','Show 18:00 instead of 6:00 PM.',D.p.h24)}${sw('dmy','Day/month/year dates','Show 31/12/2026 instead of 12/31/2026.',D.p.dmy)}${sw('mon','Week starts on Monday','Calendars start each week on Monday.',D.p.mon)}${sw('asch','Match scheduled times to actual times','Scheduled check in and break follow your actual times (nearest hour). Check out is never changed. Turn off to keep the schedule exactly as set.',D.p.asch!==false)}</div><label style="margin-top:12px">Default status for a working day with no times<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label><div class="row mf"><button class="pri">${ico('save',16)} Save preferences</button><button type="button" data-reset="1">Reset to default</button></div></form>
   <div class="panel">${setHead('dollar','Pay settings','Salary, cut-off, allowances and deductions live in the Payroll page.')}<button type="button" class="pri" data-p="Payroll" data-fb="pt:set">Open Payroll › Salary setup</button></div>
   ${canAdmin()?`<div class="panel">${setHead('shield','Admin Panel','Manage accounts, titles and the news ticker. Only the Owner and Co-Owner can open it.')}<button type="button" class="pri" id="openadm">Open Admin Panel</button></div>`:''}`;
  }
