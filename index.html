@@ -1432,6 +1432,7 @@ $('#app').onclick=async e=>{
   if(x.ba==='match')return bulkMatch();
   if(x.ba==='setsch')return bulkSetSched();
   if(x.ba==='setact')return bulkSetActual();
+  if(x.ba==='del')return bulkDelete();
   if(x.ba==='apply')return bulkApply();
   if(x.ba==='unst')return bulkClear();
   return go(page)}
@@ -2124,7 +2125,7 @@ function bulkPanel(key,n,bs){
  <div class="bsch"><b>Set actual times</b><p class="mu">Type the actual times for the selected dates. Boxes left empty stay unchanged. Dates without a record get a new one.</p><div class="t4">${[['i','Check in'],['bo','Break out'],['bi','Break in'],['o','Check out']].map(([k,l])=>`<label>${l}<input type="time" data-ba2="${k}" value="${E((filt.ba2||{})[k]||'')}"></label>`).join('')}</div><div class="row" style="margin-top:10px"><button data-ba="setact" ${bs.length?'':'disabled'}>${ico('clock',15)} Set actual times for selected dates</button></div></div>
  ${bs.length?`<div class="bl">${[...bs].sort().map(d=>`<button class="chip2" data-bsel="${d}" title="Remove from selection">${fd(d)} ${ico('x',12)}</button>`).join('')}</div>`:''}
  ${have?`<p class="hint">${have} of these already have a record. Only their status changes. Their times and notes are kept.</p>`:''}
- <div class="row mf"><button class="pri" data-ba="apply" ${bs.length?'':'disabled'}>${ico('check',16)} Apply status</button><button data-ba="unst" ${bs.length?'':'disabled'} title="Remove the saved status so each day goes back to its automatic status">${ico('x',16)} Remove status</button><button data-bm="0">Cancel</button></div></aside>`;
+ <div class="row mf"><button class="pri" data-ba="apply" ${bs.length?'':'disabled'}>${ico('check',16)} Apply status</button><button data-ba="unst" ${bs.length?'':'disabled'} title="Remove the saved status so each day goes back to its automatic status">${ico('x',16)} Remove status</button><button class="danger" data-ba="del" ${have?'':'disabled'} title="Delete the selected records completely, no record is left">${ico('trash',16)} Delete records${have?' ('+have+')':''}</button><button data-bm="0">Cancel</button></div></aside>`;
 }
 async function bulkClear(){
  const bs=[...new Set(filt.bs||[])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)),have=bs.filter(d=>D.r[d]&&D.r[d].st);
@@ -2134,6 +2135,15 @@ async function bulkClear(){
  const before={};have.forEach(d=>before[d]=D.r[d]);
  have.forEach(d=>{if(empty(d))delete D.r[d];else D.r[d]={...D.r[d],st:''}});
  if(await save()){filt.bs=[];filt.bm=false;go(page);toast(`Status removed from ${have.length} date${have.length===1?'':'s'}`)}
+ else{have.forEach(d=>{D.r[d]=before[d]});go(page)}
+}
+async function bulkDelete(){
+ const bs=[...new Set(filt.bs||[])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)),have=bs.filter(d=>D.r[d]);
+ if(!bs.length)return toast('Select at least one date.');if(!have.length)return toast('None of the selected dates has a record to delete.');
+ if(!await ask('Delete records?',`${have.length} record${have.length===1?'':'s'} will be deleted completely, with their times, status and notes. No record will be left for ${have.length===1?'that date':'those dates'}.${have.length<bs.length?` ${bs.length-have.length} selected date${bs.length-have.length===1?' has':'s have'} no record and will be skipped.`:''} This cannot be undone.`,'Delete'))return;
+ const before={};have.forEach(d=>before[d]=D.r[d]);
+ have.forEach(d=>{delete D.r[d]});
+ if(await save()){filt.bs=[];filt.bm=false;go(page);toast(`Deleted ${have.length} record${have.length===1?'':'s'}`)}
  else{have.forEach(d=>{D.r[d]=before[d]});go(page)}
 }
 async function bulkApply(){
