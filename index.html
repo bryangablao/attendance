@@ -1293,6 +1293,22 @@ async function bulkSetSched(){
  if(await save()){filt.bs=[];filt.bm=false;filt.bt={};go(page);toast(`Scheduled times set for ${have.length} record${have.length===1?'':'s'}`)}
  else{have.forEach(d=>{D.r[d].sch=old[d]});go(page)}
 }
+/* set the ACTUAL check in / break / check out for many dates at once; empty boxes are left unchanged, dates without a record get a new one */
+async function bulkSetActual(){
+ const bs=[...new Set(filt.bs||[])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)),t=filt.ba2||{},ok=v=>/^\d{2}:\d{2}$/.test(v||'');
+ if(!bs.length)return toast('Select at least one date.');
+ const f={i:t.i,o:t.o,bo:t.bo,bi:t.bi};for(const k in f)if(f[k]&&!ok(f[k]))return toast('Enter a valid time.');
+ if(!f.i&&!f.o&&!f.bo&&!f.bi)return toast('Enter at least one actual time.');
+ if(!!f.bo!==!!f.bi)return toast('Enter both break times, or leave both empty.');
+ const nw=bs.filter(d=>!D.r[d]).length;
+ const lbl=[f.i&&`check in ${ft(f.i)}`,f.o&&`check out ${ft(f.o)}`,f.bo&&`break ${ft(f.bo)} to ${ft(f.bi)}`].filter(Boolean).join(', ');
+ if(!await ask('Set actual times?',`${bs.length} date${bs.length===1?'':'s'} will use: ${lbl}.${nw?` ${nw} of them ${nw===1?'has':'have'} no record yet and will get a new one.`:''} Boxes you left empty and the saved statuses stay as they are.`,'Set times'))return;
+ const before={};bs.forEach(d=>before[d]=D.r[d]);
+ bs.forEach(d=>{const r=D.r[d]?{...D.r[d]}:{i:'',bo:'',bi:'',o:'',st:'',note:'',sch:{...D.s}};if(f.i)r.i=f.i;if(f.o)r.o=f.o;if(f.bo){r.bo=f.bo;r.bi=f.bi}D.r[d]=r;if(r.i||(r.bo&&r.bi))snapBreak(r)});
+ if(await save()){filt.bs=[];filt.bm=false;filt.ba2={};go(page);toast(`Actual times set for ${bs.length} date${bs.length===1?'':'s'}`)}
+ else{bs.forEach(d=>{if(before[d])D.r[d]=before[d];else delete D.r[d]});go(page)}
+}
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.ba2;if(k)(filt.ba2=filt.ba2||{})[k]=e.target.value});
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.bt;if(k)(filt.bt=filt.bt||{})[k]=e.target.value});
 async function bulkMatch(){
  const bs=[...new Set(filt.bs||[])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)),have=bs.filter(d=>{const r=D.r[d];return r&&(r.i||(r.bo&&r.bi))});
@@ -1412,6 +1428,7 @@ $('#app').onclick=async e=>{
   if(x.ba==='sched')return bulkSched();
   if(x.ba==='match')return bulkMatch();
   if(x.ba==='setsch')return bulkSetSched();
+  if(x.ba==='setact')return bulkSetActual();
   if(x.ba==='apply')return bulkApply();
   if(x.ba==='unst')return bulkClear();
   return go(page)}
@@ -2101,6 +2118,7 @@ function bulkPanel(key,n,bs){
  <label>Status for the selected dates<select id="bst">${Object.keys(ST).map(k=>`<option value="${k}" ${k===st?'selected':''}>${LBL[k]||k}</option>`).join('')}</select></label>
  <div class="bsch"><b>Schedule fix</b><p class="mu">Days saved with an old or wrong schedule show an orange warning. Select them, then update them all at once.</p><div class="row"><button data-ba="mis">${ico('alert',15)} Select days with a schedule warning</button><button data-ba="match" ${bs.length?'':'disabled'}>${ico('clock',15)} Match scheduled times to the actual times</button><button data-ba="sched" ${bs.length?'':'disabled'}>${ico('clock',15)} Use my current schedule for selected dates</button></div></div>
  <div class="bsch"><b>Set scheduled times</b><p class="mu">Type the scheduled times you want for the selected dates. Boxes left empty stay unchanged.</p><div class="t4">${[['i','Check in'],['bo','Break out'],['bi','Break in'],['o','Check out']].map(([k,l])=>`<label>${l}<input type="time" data-bt="${k}" value="${E((filt.bt||{})[k]||'')}"></label>`).join('')}</div><div class="row" style="margin-top:10px"><button data-ba="setsch" ${bs.length?'':'disabled'}>${ico('clock',15)} Set scheduled times for selected dates</button></div></div>
+ <div class="bsch"><b>Set actual times</b><p class="mu">Type the actual times for the selected dates. Boxes left empty stay unchanged. Dates without a record get a new one.</p><div class="t4">${[['i','Check in'],['bo','Break out'],['bi','Break in'],['o','Check out']].map(([k,l])=>`<label>${l}<input type="time" data-ba2="${k}" value="${E((filt.ba2||{})[k]||'')}"></label>`).join('')}</div><div class="row" style="margin-top:10px"><button data-ba="setact" ${bs.length?'':'disabled'}>${ico('clock',15)} Set actual times for selected dates</button></div></div>
  ${bs.length?`<div class="bl">${[...bs].sort().map(d=>`<button class="chip2" data-bsel="${d}" title="Remove from selection">${fd(d)} ${ico('x',12)}</button>`).join('')}</div>`:''}
  ${have?`<p class="hint">${have} of these already have a record. Only their status changes. Their times and notes are kept.</p>`:''}
  <div class="row mf"><button class="pri" data-ba="apply" ${bs.length?'':'disabled'}>${ico('check',16)} Apply status</button><button data-ba="unst" ${bs.length?'':'disabled'} title="Remove the saved status so each day goes back to its automatic status">${ico('x',16)} Remove status</button><button data-bm="0">Cancel</button></div></aside>`;
