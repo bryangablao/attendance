@@ -555,6 +555,8 @@ html,body{max-width:100vw;overflow-x:hidden}img,svg,video,canvas{max-width:100%}
 .mnav,.dpn{display:flex;align-items:center;gap:8px}.dpn{flex-wrap:wrap;justify-content:flex-end}.mnav .ibtn,.dpn .ibtn{min-width:40px;min-height:40px}
 @media(max-width:560px){.mh{flex-wrap:wrap;gap:8px}}
 
+.lkh,.lkb{display:none}form.lk .lkh,form.lk .lkb{display:block}form.lk .lkb{display:inline-flex}form.lk .ulb,form.lk #auto-h{display:none}form.lk input,form.lk textarea,form.lk select{opacity:.75;background:var(--bg2,rgba(127,127,127,.12));cursor:default}
+
 </style>
 </head>
 <body>
@@ -1272,7 +1274,7 @@ async function navDate(delta){
  const f=$('#day'),from=f?f.dataset.d:(filt.sd||iso(new Date())),nd=addDays(from,delta);
  if(f&&f.dataset.snap!==new URLSearchParams(new FormData(f)).toString()&&!await ask('Discard changes?','You changed this record but did not save it. Move to '+fd(nd)+' anyway?','Discard'))return;
  if(nd.slice(0,7)!==iso(cur).slice(0,7))cur=new Date(+nd.slice(0,4),+nd.slice(5,7)-1,1);
- filt.sd=nd;autoSched(nd);go(page);if(f)edit(nd)}
+ filt.sd=nd;go(page);if(f)edit(nd)}
 document.addEventListener('keydown',e=>{
  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
  const t=e.target;if(t&&t.closest&&t.closest('input,select,textarea,[contenteditable]'))return;
@@ -1356,26 +1358,27 @@ function dayReport(d,r,fix){
 }
 const sopts2=v=>Object.keys(ST).map(k=>`<option value="${k}" ${k==v?'selected':''}>${LBL[k]||k}</option>`).join('');
 function edit(d){
- if(D.r[d])autoSched(d);
  const old=D.r[d],r=old||{sch:{...D.s},st:''},s=r.sch||D.s;
- $('#dlg').innerHTML=`<form id="day" data-d="${d}"><div class="mh"><div><h2>${old?'Edit record':'New record'}</h2><p class="mu" id="dwk">${day(d).toLocaleString('en',{weekday:'long'})}</p></div><div class="mnav"><button type="button" class="ibtn" data-nd="-1" aria-label="Previous date" title="Previous date (left arrow)">${ico('chevL')}</button><button type="button" class="ibtn" data-nd="1" aria-label="Next date" title="Next date (right arrow)">${ico('chevR')}</button><button type="button" class="ibtn" id="close" aria-label="Close" title="Close">${ico('x')}</button></div></div>
- <div class="two"><label>Date<input type="date" name="date" value="${d}" required></label><label>Status<select name="st">${sopts2(status(d,r))}</select></label></div><p class="hint" id="auto-h">${old&&old.st?'Saved status. It stays as you set it.':'Automatic status. Pick another one if it is wrong. The status shown here is saved as the final status.'}</p>
+ $('#dlg').innerHTML=`<form id="day" data-d="${d}" class="${old?'lk':''}"><div class="mh"><div><h2>${old?'Record':'New record'}</h2><p class="mu" id="dwk">${day(d).toLocaleString('en',{weekday:'long'})}</p></div><div class="mnav"><button type="button" class="ibtn" data-nd="-1" aria-label="Previous date" title="Previous date (left arrow)">${ico('chevL')}</button><button type="button" class="ibtn" data-nd="1" aria-label="Next date" title="Next date (right arrow)">${ico('chevR')}</button><button type="button" class="ibtn" id="close" aria-label="Close" title="Close">${ico('x')}</button></div></div>
+ <div class="two"><label>Date<input type="date" name="date" value="${d}" required></label><label>Status<select name="st">${sopts2(status(d,r))}</select></label></div><p class="hint lkh">Locked. Your saved times stay exactly as they are. Tap Edit to change them.</p><p class="hint" id="auto-h">${old&&old.st?'Saved status. It stays as you set it.':'Automatic status. Pick another one if it is wrong. The status shown here is saved as the final status.'}</p>
  <section class="msec"><h4>${ico('clock',16)} Actual time</h4><div class="t4">${TF.map((k,i)=>inp(k,TL[i],'time',r[k]||'')).join('')}</div></section>
- <section class="msec"><h4>${ico('calendar',16)} Scheduled time</h4><div class="t4">${TF.map((k,i)=>inp('s'+k,TL[i],'time',s[k])).join('')}</div><p class="hint">Scheduled check in and break follow your actual times. The scheduled check out is never changed automatically. Anything you leave empty is not filled in.</p></section>
+ <section class="msec"><h4>${ico('calendar',16)} Scheduled time</h4><div class="t4">${TF.map((k,i)=>inp('s'+k,TL[i],'time',s[k])).join('')}</div><p class="hint">While you type actual times, the scheduled check in and break follow them. You can still change the scheduled times by hand. Nothing changes until you press Save record.</p></section>
  <label>Note<textarea name="note" rows="2">${E(r.note)}</textarea></label>
  <div id="calc"></div>
- <div class="row mf"><button class="pri">${ico('save',16)} Save record</button><button type="reset">Undo changes</button><button type="button" id="clear">Reset to default</button></div></form>`;
+ <div class="row mf"><button type="button" class="pri lkb" id="unlk">${ico('edit',16)} Edit</button><button class="pri ulb">${ico('save',16)} Save record</button><button type="reset" class="ulb">Undo changes</button><button type="button" id="clear" class="ulb">Reset to default</button></div></form>`;
  const f=$('#day');f.dataset.fol=old&&old.st?'':'1';f.dataset.auto='';f.dataset.snap=new URLSearchParams(new FormData(f)).toString();
+ if(old)lockDay(f,true);
  $('#dlg').showModal();preview();
 }
+function lockDay(f,on){f.classList.toggle('lk',on);f.querySelectorAll('input,textarea').forEach(i=>{i.readOnly=on});f.querySelectorAll('select').forEach(i=>{i.style.pointerEvents=on?'none':'';i.tabIndex=on?-1:0})}
 function read(){const v=Object.fromEntries(new FormData($('#day'))),old=D.r[$('#day').dataset.d],r={st:v.st,note:v.note,sch:{...(old?.sch||D.s)}};TF.forEach(k=>{r[k]=v[k];r.sch[k]=v['s'+k]});return[v.date,r]}
 function preview(){const[d,r]=read();if(!d)return;const w=$('#dwk');if(w)w.textContent=day(d).toLocaleString('en',{weekday:'long'});$('#calc').innerHTML=dayReport(d,r)}
 $('#dlg').oninput=e=>{const n=e.target.name,f=$('#day');if(f&&autoSch()&&n==='i'&&f.i.value)f.si.value=hr1(f.i.value);if(f&&(n==='bo'||n==='bi')&&f.bo.value&&f.bi.value){const q=snapBreak({bo:f.bo.value,bi:f.bi.value,sch:{}}).sch;f.sbo.value=q.bo;f.sbi.value=q.bi}if(f&&f.dataset.fol==='1'&&n!=='st'&&n!=='note'){const[dd,rr]=read();rr.st='';f.st.value=suggest(dd,rr)}preview()};
 $('#dlg').addEventListener('change',e=>{const f=$('#day');if(f&&e.target.name==='st'){f.dataset.fol='';f.dataset.auto=''}});
 $('#dlg').onreset=()=>setTimeout(preview);
-$('#dlg').onclick=e=>{const nb=e.target.closest('[data-nd]');if(nb)return navDate(+nb.dataset.nd);if(e.target.closest('#close'))$('#dlg').close();if(e.target.id==='clear'){const f=$('#day');TF.forEach(k=>{f[k].value='';f['s'+k].value=D.s[k]});f.note.value='';f.dataset.auto='1';f.dataset.fol='1';const[dd,rr]=read();rr.st='';f.st.value=suggest(dd,rr);preview()}};
+$('#dlg').onclick=e=>{const nb=e.target.closest('[data-nd]');if(nb)return navDate(+nb.dataset.nd);if(e.target.closest('#close'))$('#dlg').close();if(e.target.closest('#unlk')){const f=$('#day');lockDay(f,false);f.dataset.snap=new URLSearchParams(new FormData(f)).toString();const i=f.querySelector('input[name=i]');i&&i.focus();return}if(e.target.id==='clear'){const f=$('#day');TF.forEach(k=>{f[k].value='';f['s'+k].value=D.s[k]});f.note.value='';f.dataset.auto='1';f.dataset.fol='1';const[dd,rr]=read();rr.st='';f.st.value=suggest(dd,rr);preview()}};
 $('#dlg').onsubmit=guard(async e=>{
- e.preventDefault();const[d,r]=read(),from=$('#day').dataset.d;if($('#day').dataset.auto==='1')r.st='';snapBreak(r);const x=calc(r);
+ e.preventDefault();const[d,r]=read(),from=$('#day').dataset.d;if($('#day').dataset.auto==='1')r.st='';const x=calc(r);
  if(!d)return toast('Choose a date.');if(x.err)return toast(x.err);
  if(d!==from&&D.r[d]&&!await ask('Replace record?','A record already exists for '+fd(d)+'.','Replace'))return;
  if(d!==from)delete D.r[from];D.r[d]=r;
@@ -1444,7 +1447,7 @@ $('#app').onclick=async e=>{
  if(x.imgdel)return imgRemove(x.imgdel);
  if(x.cosel){filt.co=x.cosel;return go(page)}
  if(x.today){cur=new Date();filt.sd=iso(new Date());return go(page)}
- if(x.nd)return navDate(+x.nd);if(x.sd){filt.sd=x.sd;autoSched(x.sd);return go(page)}
+ if(x.nd)return navDate(+x.nd);if(x.sd){filt.sd=x.sd;return go(page)}
  if(x.copy){navigator.clipboard?.writeText(x.copy).then(()=>toast('Copied'),()=>toast('Could not copy'));return}
  if(x.pw){if(fb)fb.auth.sendPasswordResetEmail(U.email).then(()=>toast('Password reset email sent'),e=>toast(e.message));return}
  if(x.qp){quickPunch(x.qp);return}
@@ -2158,7 +2161,7 @@ function settingsView(){
  if(tab==='gen'){
   const light=document.body.classList.contains('light');
   b=`<div class="panel">${setHead('palette','Appearance','Choose how the app looks on this device.')}<div class="themes"><button data-th="dark" class="${light?'':'on'}">${ico('moon',18)}<b>Dark</b><small>Easy on the eyes</small></button><button data-th="light" class="${light?'on':''}">${ico('sun',18)}<b>Light</b><small>Bright and clean</small></button></div></div>
-  <form id="prefs" class="panel">${setHead('settings','Preferences','How times, dates and default statuses work.')}<div class="sgroup">${sw('h24','24-hour time','Show 18:00 instead of 6:00 PM.',D.p.h24)}${sw('dmy','Day/month/year dates','Show 31/12/2026 instead of 12/31/2026.',D.p.dmy)}${sw('mon','Week starts on Monday','Calendars start each week on Monday.',D.p.mon)}${sw('asch','Match scheduled times to actual times','Scheduled check in and break follow your actual times (nearest hour). Check out is never changed. Turn off to keep the schedule exactly as set.',D.p.asch!==false)}</div><label style="margin-top:12px">Default status for a working day with no times<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label><div class="row mf"><button class="pri">${ico('save',16)} Save preferences</button><button type="button" data-reset="1">Reset to default</button></div></form>
+  <form id="prefs" class="panel">${setHead('settings','Preferences','How times, dates and default statuses work.')}<div class="sgroup">${sw('h24','24-hour time','Show 18:00 instead of 6:00 PM.',D.p.h24)}${sw('dmy','Day/month/year dates','Show 31/12/2026 instead of 12/31/2026.',D.p.dmy)}${sw('mon','Week starts on Monday','Calendars start each week on Monday.',D.p.mon)}${sw('asch','Match scheduled times to actual times','While you type actual times in the edit window, the scheduled check in and break follow them (nearest hour). Check out is never changed. Saved records are never changed just by opening them.',D.p.asch!==false)}</div><label style="margin-top:12px">Default status for a working day with no times<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label><div class="row mf"><button class="pri">${ico('save',16)} Save preferences</button><button type="button" data-reset="1">Reset to default</button></div></form>
   <div class="panel">${setHead('dollar','Pay settings','Salary, cut-off, allowances and deductions live in the Payroll page.')}<button type="button" class="pri" data-p="Payroll" data-fb="pt:set">Open Payroll › Salary setup</button></div>
   ${canAdmin()?`<div class="panel">${setHead('shield','Admin Panel','Manage accounts, titles and the news ticker. Only the Owner and Co-Owner can open it.')}<button type="button" class="pri" id="openadm">Open Admin Panel</button></div>`:''}`;
  }
