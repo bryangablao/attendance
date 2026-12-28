@@ -597,6 +597,30 @@ html,body{max-width:100vw;overflow-x:hidden}img,svg,video,canvas{max-width:100%}
 .week small{font-size:11.5px}
 @media(max-width:900px),(pointer:coarse){.lnk{min-height:36px;display:inline-flex;align-items:center}.week small,.sbar small,small.mu,.role{font-size:12px}}
 
+/* v0.1.6 Estimated Payroll: editable cards */
+.rtiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0}
+.rtile{position:relative;display:grid;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);min-width:0}
+.rtile small{color:var(--mu);font-size:12px}.rtile b{font:800 20px 'Bricolage Grotesque',system-ui,sans-serif;overflow-wrap:anywhere}
+button.rtile{cursor:pointer;border-color:color-mix(in srgb,var(--em) 40%,var(--line))}button.rtile .pen{position:absolute;top:10px;right:10px}
+.pmod{align-items:start}
+.pcard{padding:0;overflow:hidden}.pcard header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.pcard header>div{flex:1;min-width:0;display:grid}.pcard header h3{margin:0}
+.pcard.earn header{background:linear-gradient(120deg,color-mix(in srgb,#2fd08c 16%,transparent),transparent 70%)}.pcard.dedu header{background:linear-gradient(120deg,color-mix(in srgb,#ef5b5b 16%,transparent),transparent 70%)}
+.pbdg{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,#2fd08c 18%,transparent);color:#2fd08c}.dedu .pbdg{background:color-mix(in srgb,#ef5b5b 18%,transparent);color:#ef5b5b}
+.ptot{font:800 18px 'Bricolage Grotesque',system-ui,sans-serif;white-space:nowrap}.earn .ptot{color:#2fd08c}.dedu .ptot{color:#ef5b5b}
+.prls{display:grid}
+.prl{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.prl:last-child{border-bottom:0}
+.prl.zero .prm b,.prl.zero strong{opacity:.55}
+.prm{flex:1;min-width:0;display:grid;gap:2px}.prm b{font-size:14.5px}.prm small{color:var(--mu);font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.pra{display:flex;align-items:center;gap:8px;flex:none}.pra strong{font-size:15px;white-space:nowrap}
+.pen{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:36px;height:36px;padding:0 9px;border-radius:11px;border:1px solid color-mix(in srgb,var(--em) 40%,var(--line));background:color-mix(in srgb,var(--em) 10%,transparent);color:var(--em);cursor:pointer;font:700 12px Figtree,system-ui,sans-serif}
+.pen:hover{background:color-mix(in srgb,var(--em) 20%,transparent)}.pen.add{border-style:dashed;background:none}
+.pnet{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(120deg,color-mix(in srgb,var(--em) 16%,transparent),transparent);font-weight:800}.pnet b{font:800 20px 'Bricolage Grotesque',system-ui,sans-serif}
+#payedit{display:grid;gap:12px;max-width:520px}#payedit h2{display:flex;align-items:center;gap:8px;margin:0}.pebody{display:grid;gap:12px}.peff{padding:12px;border:1px dashed var(--line);border-radius:12px}
+#payedit .prow{display:grid;gap:8px;grid-template-columns:1fr 1fr;align-items:end}#payedit .prow b{grid-column:1/-1}
+@media(max-width:560px){.prl{padding:11px 12px;gap:8px}.pcard header{padding:12px}.pra strong{font-size:14px}.pen.add span{display:none}.pen.add{min-width:36px}#payedit .prow{grid-template-columns:1fr}}
+button.rtile{justify-items:start;align-content:start;justify-content:stretch;text-align:left;font:inherit;color:inherit}button.rtile small,button.rtile b{text-align:left}
+
 </style>
 </head>
 <body>
@@ -874,18 +898,18 @@ const DESC={
  Records:['A searchable list of every day you saved. Use the filters to find a date or status, then edit or delete it.',['Pick a date, month, year or status to narrow the list.','Press Edit to fix a day, or Delete to remove it.','Press Add record to enter a new day.']],
  Schedule:['Your normal work hours. The app compares your real times with this schedule to find late, undertime, overbreak and overtime.',['Enter your usual check in, break and check out times.','Set required hours and the grace period (minutes you can be late without it counting).','Tick your working days. Unticked days are rest days.']],
  Reports:['Pick a date range to see totals, the exact dates you were absent, late, overbreak or undertime, and charts.',['Choose a range at the top (Today, Week, Month, Year or your own dates).','Summary: the totals and the quick picture.','Problem dates: every absent, late, overbreak and undertime date listed.','Charts: graphs of hours, status and trends.','Daily log: a table of every day. Export it as CSV or print it.']],
- Payroll:['Estimates the salary you will receive for each cut-off, each month and the whole year, using your attendance records.',['Salary setup: enter your basic salary, how often you are paid, allowances, bonuses and deductions.','This cut-off: your estimated payslip for one pay period. Use Previous / Next to change period.','Monthly summary: a record of every month and its cut-offs.','Yearly estimate: what you may earn in the year, including the 13th month.']],
- '13th Month':['Estimates your 13th month pay for a year from your basic salary and attendance.',['Set your basic salary in Payroll › Salary setup first.','Choose a year to see paid days, unpaid days and deductions.']],
+ Payroll:['Estimates the salary you will receive for each cut-off, each month and the whole year, using your attendance records.',['Daily rate and pay schedule: tap the pencil on Basic pay or Pay schedule. Allowances, bonuses and deductions have their own pencil too.','This cut-off: your estimated payslip for one pay period. Use Previous / Next to change period.','Monthly summary: a record of every month and its cut-offs.','Yearly estimate: what you may earn in the year, including the 13th month.']],
+ '13th Month':['Estimates your 13th month pay for a year from your basic salary and attendance.',['Set your daily rate in Payroll first (pencil on Basic pay).','Choose a year to see paid days, unpaid days and deductions.']],
  Company:['Keep the companies you work for, or worked for, with the hired date, end date and how long you stayed.',['Add a company and set its hired date.','For a company you left, set it to Inactive and enter the end date.','Time spent is counted automatically from the hired date to the end date (or today if still active).']],
  'Import / Export':['Move your records in and out of the app. Use it for backups and for bringing in old data.',['Export: download your records as a CSV file you can open in Excel or Google Sheets.','Import: bring in a CSV, match the columns, preview it, then import.','Backup: download a JSON backup and restore it later.']],
- Settings:['How times and dates look, and the default status for work days with no times.',['Change the options and press Save settings.','Salary and deductions are now set in Payroll › Salary setup.']],
+ Settings:['How times and dates look, and the default status for work days with no times.',['Change the options and press Save settings.','Daily rate and deductions are edited with the pencil buttons in Payroll.']],
  'My Profile':['Your account details, your current company and your sign-in information.',['Edit your name, birthdate and gender at the bottom, then Save profile.']]
 };
 DESC.Notes=['Private notes. The board shows only the title of each note.',['Press New note to write one.','Open, pin, lock or delete a note with the four icons on it.','Create a PIN in Settings › Security to lock notes. A locked note needs the PIN to open or delete.']];
 DESC.Calendar=['A month view with every day color-coded by status. Pick a day to see its report on the side.',['Use the arrows or the month and year lists to move around.','Click a day to see actual time spent, breaks, working hours and shift.','Press Edit record (or Add record) to change that day.','Scroll down for the year overview.']];
 DESC.Company=['Your employers, past and present, with dates and time spent in each.',['Overview: your current job and the details of the selected company.','Employment history: every company in one table.','Career timeline: a bar for every company over the years.']];
 DESC['My Profile']=['Your picture, cover image, title, bio and account information. Personal details are read-only here.',['Use the camera buttons to change your picture or cover. You see a preview first.','Your title is assigned by the Owner or Co-Owner.','To change your name, birthdate, gender, bio, password or PIN, open Settings.']];
-DESC.Payroll=['Estimates the salary you will receive for each cut-off, each month and the whole year, using your attendance records.',['Salary Setup: pick your payroll schedule (week, quarter, half month, month or specific dates), payout dates, and the amount and frequency of every allowance and deduction.','Estimated Payroll: coverage period, expected payday and the full breakdown.','Payroll Overview: type in the Basic Pay, Commission and Deductions you received on each payday. Pick a year, open a month and the totals update as you type.','Payroll Overview & 13th Month: type what you actually received on each payday (tap Edit to unlock the amounts). Your 13th month pay is the recorded Basic Pay divided by 12, shown on the same page.']];
+DESC.Payroll=['Estimates the salary you will receive for each cut-off, each month and the whole year, using your attendance records.',['Estimated Payroll: pay is counted per day. Tap the pencil on any Earnings or Deductions line to edit it, and use Pay schedule to pick your cut-offs and payout dates (week, quarter, half month, month or specific dates).','Estimated Payroll: coverage period, expected payday and the full breakdown.','Payroll Overview: type in the Basic Pay, Commission and Deductions you received on each payday. Pick a year, open a month and the totals update as you type.','Payroll Overview & 13th Month: type what you actually received on each payday (tap Edit to unlock the amounts). Your 13th month pay is the recorded Basic Pay divided by 12, shown on the same page.']];
 DESC['Admin Panel']=['Manage accounts, titles and the scrolling news bar. Only the Owner and Co-Owner can open this page.',['Dashboard: totals, account types, new titles and the last content changes.','Account Management: search accounts, change account types, assign titles, ban or delete.','Titles: create titles with an emoji, colors, gradients and effects, then assign them to accounts.','Marquee News & Updates: add, edit, turn on or off and delete the announcements that scroll at the top.']];
 DESC.Settings=['Everything you can change about the app and your account, in one place.',['General: light or dark look, time and date format, default status.','Schedule: your shift times, working days and rest days.','Personal Information: edit your details with Edit, Save changes and Cancel.','Profile: write your bio and see your titles.','Account & Security: change password, get a reset link, manage your Notes PIN.','Privacy: hide your birthday or online status.']];
 DESC['Help Center']=['What each account type is, where it sits in the hierarchy and what it can and cannot do.',['Tap a type in the hierarchy to open its card.','Your own account type is highlighted.','This page only explains. It never changes anyone\u2019s permissions.']];
@@ -969,8 +993,8 @@ const POD=()=>({a:{d:0,m:0},b:{d:15,m:1},s:{d:0,m:0},wlag:5});
 const CBASE=()=>({rice:{amt:0,freq:'day',rule:'worked',t:'even'},abonus:{amt:0,freq:'day',rule:'clean',t:'even'},inc:{amt:0,freq:'day',rule:'worked',t:'even'},comm:{amt:0,freq:'period',rule:'any',t:'even'},tenure:{amt:0,freq:'period',rule:'any',t:'even'},sss:{amt:650,freq:'month',rule:'any',t:'even'},ph:{amt:325,freq:'month',rule:'any',t:'even'},pi:{amt:200,freq:'month',rule:'any',t:'even'}});
 /* Reads the saved setup. A setup saved by an older version is converted here on the fly and is only rewritten when you press Save. */
 function pcfg(){
- const P=D.pay||{},old=P.cmp===undefined&&P.freq!==undefined,c={freq:'half',c1:15,c2:31,mode:'fixed',unrec:true,nd:10,otr:125,rdr:130,holx:100,tax:0,other:0,...P};
- c.freq=FLEG[c.freq]||c.freq;if(!FREQ[c.freq]&&c.freq!=='daily')c.freq='half';
+ const P=D.pay||{},old=P.cmp===undefined&&P.freq!==undefined,c={freq:'half',c1:15,c2:31,mode:'daily',unrec:true,nd:10,otr:125,rdr:130,holx:100,tax:0,other:0,...P};
+ c.mode='daily';c.freq=FLEG[c.freq]||c.freq;if(!FREQ[c.freq]&&c.freq!=='daily')c.freq='half';
  c.po={...POD(),...(P.po||{})};
  const B=CBASE(),L=old?{rice:{amt:+P.rice||0,freq:'period',rule:'any'},abonus:{amt:+P.bonus||0,freq:'period',rule:P.abonus?'clean':'any'},comm:{amt:+P.comm||0},tenure:{amt:+P.tenure||0},sss:{amt:P.sss??650,t:P.bsplit==='last'?'last':'even'},ph:{amt:P.ph??325,t:P.bsplit==='last'?'last':'even'},pi:{amt:P.pi??200,t:P.bsplit==='last'?'last':'even'}}:{};
  c.cmp={};for(const[k]of CMPS)c.cmp[k]={...B[k],...(L[k]||{}),...((P.cmp||{})[k]||{})};
@@ -1041,11 +1065,11 @@ function payCalc(P,RM){
   e.leave=0;en.leave=t.leave?`${t.leave} day(s). Already included in basic pay.`:'No leave in this cut-off';e.paidoff=0;en.paidoff=t.paidoff?`${t.paidoff} day(s). Already included in basic pay.`:'No paid off days in this cut-off'}
  else{e.basic=t.worked*daily;en.basic=`${t.worked} day(s) worked × ${money(daily)} daily rate`;e.leave=t.leave*daily;en.leave=`${t.leave} day(s) × ${money(daily)}`;e.paidoff=t.paidoff*daily;en.paidoff=`${t.paidoff} day(s) × ${money(daily)}`}
  e.nd=t.nd/60*hourly*c.nd/100;en.nd=`${(t.nd/60).toFixed(2)} night hours (10 PM to 6 AM) × ${money(hourly)} × ${c.nd}%`;
- e.hol=hol*daily*c.holx/100;en.hol=hol?`${hol} holiday day(s) worked × ${money(daily)} × ${c.holx}%. Notes containing “holiday” are counted automatically.`:'No regular holiday worked. Write “holiday” in a day’s note or add it below.';
+ e.hol=hol*daily*c.holx/100;en.hol=hol?`${hol} holiday day(s) worked × ${money(daily)} × ${c.holx}%. Notes containing “holiday” are counted automatically.`:'No regular holiday worked. Write “holiday” in a day’s note or tap the pencil to add it.';
  e.ot=t.ot/60*hourly*c.otr/100+t.rd/60*hourly*c.rdr/100;en.ot=`${hr(t.ot)} h overtime × ${c.otr}%${t.rd?` + ${hr(t.rd)} h rest day work × ${c.rdr}%`:''} at ${money(hourly)} per hour`;
  /* every allowance, bonus and contribution has its own amount and its own frequency */
  const cmp=k=>{
-  const o=c.cmp[k],a=+o.amt||0;if(!a)return[0,'Not set. Add it in Salary setup.'];
+  const o=c.cmp[k],a=+o.amt||0;if(!a)return[0,'Not set. Tap Add to set it.'];
   if(o.freq==='day'){const n=o.rule==='any'?t.sched:o.rule==='clean'?t.clean:t.worked,lab={any:'scheduled days',worked:'days worked',clean:'on-time days'}[o.rule]||'days';return[n*a,`${n} ${lab} × ${money(a)} per day`]}
   if(o.freq==='period'){const ok=o.rule==='clean'?(t.lateDays===0&&unpaid===0):o.rule==='worked'?t.worked>0:true;return[ok?a*F:0,ok?`${money(a)} once per cut-off${F<1?' (prorated)':''}`:'Not earned: '+(o.rule==='clean'?'late or absent in this cut-off':'no days worked')]}
   if(o.t==='last'||o.t==='first'){const n=o.t==='last'?t.mL:t.m1;return[n*a,n?`${money(a)} monthly, taken here (${o.t==='last'?'month end':'1st of the month'} falls in this cut-off)`:`Not taken in this cut-off. It is taken on the cut-off with the ${o.t==='last'?'month end':'1st of the month'}.`]}
@@ -1087,7 +1111,7 @@ function savePay(v){
  if(er)return er;
  const cmp={};
  for(const[k]of CMPS){const f=v[k+'_freq'];cmp[k]={amt:n(k+'_amt'),freq:CF[f]?f:'day',rule:RULES[v[k+'_rule']]?v[k+'_rule']:'any',t:TMS[v[k+'_t']]?v[k+'_t']:'even'}}
- const pay={...(D.pay||{}),freq,c1,c2,mode:v.mode==='daily'?'daily':'fixed',unrec:!!v.unrec,nd:n('nd'),otr:n('otr'),rdr:n('rdr'),holx:n('holx'),tax:n('tax'),other:n('other'),po:{a,b,s,wlag:lag},cmp};
+ const pay={...(D.pay||{}),freq,c1,c2,mode:'daily',unrec:!!v.unrec,nd:n('nd'),otr:n('otr'),rdr:n('rdr'),holx:n('holx'),tax:n('tax'),other:n('other'),po:{a,b,s,wlag:lag},cmp};
  for(const k of['rice','bonus','abonus','comm','tenure','sss','ph','pi','bsplit'])delete pay[k];
  const eff=v.eff;
  if(eff&&(had||D.p.sal)&&sig(old,D.p.sal||0,D.p.dpm||22)!==sig(pay,sal,dpm)){
@@ -1098,54 +1122,92 @@ function savePay(v){
  }
  D.p.sal=sal;D.p.dpm=dpm;D.pay=pay;filt.pt='cut';filt.pp=null;return'';
 }
-function payShow(){const f=$('#paycfg');if(!f)return;const fr=f.freq.value;
+function payShow(f){f=f||$('#paycfg')||$('#payedit');if(!f)return;const fr=f.freq?f.freq.value:'';
  f.querySelectorAll('[data-fr]').forEach(e=>e.hidden=!e.dataset.fr.split(' ').includes(fr));
- f.querySelectorAll('[data-cf]').forEach(e=>{const[k,ok]=e.dataset.cf.split(':');e.hidden=!ok.split(' ').includes(f[k+'_freq'].value)})}
+ f.querySelectorAll('[data-cf]').forEach(e=>{const[k,ok]=e.dataset.cf.split(':'),sel=f[k+'_freq'];if(sel)e.hidden=!ok.split(' ').includes(sel.value)})}
 function payView(all){
  const c=pcfg(),RM={};all.forEach(v=>RM[v.d]=v);
- let tab=filt.pt||(D.p.sal?'cut':'set');if(tab==='mon'||tab==='m13'){tab='ov';filt.pv='m'}if(tab==='yr'){tab='ov';filt.pv='y'}const tabs=[['cut','Estimated Payroll'],['ov','Payroll Overview & 13th Month'],['set','Salary Setup']];
+ let tab=filt.pt||'cut';if(tab==='set')tab='cut';if(tab==='mon'||tab==='m13'){tab='ov';filt.pv='m'}if(tab==='yr'){tab='ov';filt.pv='y'}const tabs=[['cut','Estimated Payroll'],['ov','Payroll Overview & 13th Month']];
  let h=`<div class="chips" style="margin:0 0 16px">${tabs.map(([k,l])=>`<button data-fb="pt:${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div>`;
- if(!D.p.sal&&tab!=='set')return h+`<div class="card"><h3>Start with your salary</h3><p class="mu">Payroll needs your monthly basic salary. It takes about a minute to set up.</p><button class="pri" data-fb="pt:set">Open Salary setup</button></div>`;
- const pl=(l,a,n,neg)=>`<div class="pl ${a?'':'zero'}"><span>${l}</span><b>${neg&&a?'− ':''}${money(a)}</b><small>${E(n||'')}</small></div>`;
+ if(!D.p.sal)return h+`<div class="card pstart"><h3>Start with your daily rate</h3><p class="mu">Payroll is counted per day. Enter how much you earn for one working day and everything else is worked out from your attendance.</p><button class="pri" data-pe="basic">${ico('edit',16)} Set my daily rate</button></div>`;
+ const sc=(l,v,c)=>`<div class="sc" ${c?`style="--c:${c}"`:''}><span>${l}</span><b>${v}</b></div>`;
  if(tab==='cut'){
-  const P=pAt(filt.pp||iso(new Date())),R=payCalc(P,RM),hd=(D.pay&&D.pay.hd)||{},T=R.t,f=R.from,cf=P.cf;
-  const sc=(l,v,c)=>`<div class="sc" ${c?`style="--c:${c}"`:''}><span>${l}</span><b>${v}</b></div>`;
+  const P=pAt(filt.pp||iso(new Date())),R=payCalc(P,RM),T=R.t,f=R.from,cf=P.cf;
+  const cfgd=k=>CMPS.some(x=>x[0]===k)?!!(+cf.cmp[k].amt):k==='tax'||k==='other'?!!(+cf[k]):true;
+  const row=(k,l,a,n,neg,edit)=>{const set=cfgd(k);return`<div class="prl ${a?'':'zero'}"><div class="prm"><b>${l}</b><small>${E(n||'')}</small></div><div class="pra"><strong>${neg&&a?'− ':''}${money(a)}</strong>${edit?`<button type="button" class="pen ${set?'':'add'}" data-pe="${k}" aria-label="${set?'Edit':'Add'} ${E(l)}" title="${set?'Edit':'Add'} ${E(l)}">${ico(set?'edit':'plus',15)}${set?'':'<span>Add</span>'}</button>`:''}</div></div>`};
+  const EE=new Set(['basic','nd','hol','ot','rice','abonus','inc','comm','tenure']),DE=new Set(['sss','ph','pi','tax','other']);
   h+=`<div class="banner card"><div><p class="mu">Estimated take-home pay · ${FREQ[cf.freq]||'Every Day'}</p><div class="net">${money(R.net)}</div>
   <div class="kv2"><div>${ico('calendar',16)}<span><small>Coverage period</small><b>${fd(f)}${f===R.to?'':' to '+fd(R.to)}</b>${P.frac<1?'<em>Part of a cut-off because the setup changed here</em>':''}</span></div><div>${ico('wallet',16)}<span><small>Expected payout date</small><b>${fd(R.pay)} <em>${dow(R.pay)}</em></b></span></div></div>
-  <div class="row"><button data-pn="-1">‹ Previous</button><button data-pn="0">Current</button><button data-pn="1">Next ›</button><button id="print">Print</button></div></div><div class="sgrid two"><div class="sc" style="--c:#2fd08c"><span>Gross pay</span><b>${money(R.gross)}</b></div><div class="sc" style="--c:#ef5b5b"><span>Total deductions</span><b>${money(R.ded)}</b></div></div></div>
-  <div class="pay2"><div class="card"><h3>Earnings</h3>${EARN.map(([k,l])=>pl(l,R.e[k],R.en[k])).join('')}<div class="pl tot"><span>Gross pay</span><b>${money(R.gross)}</b></div></div><div class="card"><h3>Deductions</h3>${DEDU.map(([k,l])=>pl(l,R.d[k],R.dn[k],1)).join('')}<div class="pl tot"><span>Total deductions</span><b>− ${money(R.ded)}</b></div><div class="pl tot"><span>Net pay</span><b>${money(R.net)}</b></div></div></div>
+  <div class="row"><button data-pn="-1">‹ Previous</button><button data-pn="0">Current</button><button data-pn="1">Next ›</button><button data-pe="sched">${ico('edit',15)} Pay schedule</button><button id="print">Print</button></div></div><div class="sgrid two"><div class="sc" style="--c:#2fd08c"><span>Gross pay</span><b>${money(R.gross)}</b></div><div class="sc" style="--c:#ef5b5b"><span>Total deductions</span><b>${money(R.ded)}</b></div></div></div>
+  <div class="rtiles"><button type="button" class="rtile" data-pe="basic"><small>Daily rate</small><b>${money(R.daily)}</b><span class="pen">${ico('edit',14)}</span></button><div class="rtile"><small>Hourly rate</small><b>${money(R.hourly)}</b></div><div class="rtile"><small>Days paid in this cut-off</small><b>${T.worked+T.leave+T.paidoff}</b></div></div>
+  <div class="pay2 pmod"><section class="card pcard earn"><header><span class="pbdg">${ico('wallet',18)}</span><div><h3>Earnings</h3><small class="mu">Tap the pencil to edit</small></div><b class="ptot">${money(R.gross)}</b></header><div class="prls">${EARN.map(([k,l])=>row(k,l,R.e[k],R.en[k],0,EE.has(k))).join('')}</div></section>
+  <section class="card pcard dedu"><header><span class="pbdg">${ico('layers',18)}</span><div><h3>Deductions</h3><small class="mu">Late, undertime and overbreak come from your records</small></div><b class="ptot">− ${money(R.ded)}</b></header><div class="prls">${DEDU.map(([k,l])=>row(k,l,R.d[k],R.dn[k],1,DE.has(k))).join('')}</div><div class="pnet"><span>Net pay</span><b>${money(R.net)}</b></div></section></div>
   <h3>Attendance used for this cut-off</h3><div class="sgrid">${sc('Scheduled days',T.sched)}${sc('Days paid as worked',T.worked)}${sc('On-time days',T.clean)}${sc('Absent days',T.absent+T.unrec,'#ef5b5b')}${sc('Leave / paid off',T.leave+T.paidoff,'#4c9bf5')}${sc('Late minutes',T.late,'#f29b38')}${sc('Undertime minutes',T.under,'#d98a5b')}${sc('Overbreak minutes',T.over,'#e8b84a')}${sc('Overtime hours',hr(T.ot+T.rd),'#c264e8')}${sc('Night hours',(T.nd/60).toFixed(2))}</div>
-  <div class="card" style="margin-top:14px"><h3>Regular holiday worked</h3><p class="mu">Days written with “holiday” in the note are counted for you (${T.hol} found). Add more here if needed.</p><label>Extra regular holidays worked in this cut-off<input type="number" min="0" step="1" data-hd="${f}" value="${hd[f]||''}" placeholder="0" style="max-width:200px"></label></div>
-  <p class="mu" style="margin-top:12px">${E(schedText(cf))}<br>Hourly rate ${money(R.hourly)} · daily rate ${money(R.daily)}. This is an estimate. Your employer’s payroll sets the real amount. Change rates in <button class="lnk" data-fb="pt:set">Salary setup</button>.</p>`;
+  <p class="mu" style="margin-top:12px">${E(schedText(cf))}<br>This is an estimate. Your employer’s payroll sets the real amount. Tap the pencil on any line to change it.</p>`;
  }
  if(tab==='ov')h+=ovView(all,RM);
- if(tab==='set'){
-  const n=(k,l,v,hint,x='')=>`<label>${l}<input name="${k}" type="number" min="0" step="any" value="${v}" ${x}><span class="hint">${hint}</span></label>`,
-   s=(k,l,o,v,hint)=>`<label>${l}<select name="${k}">${Object.entries(o).map(([a,b])=>`<option value="${a}" ${a==v?'selected':''}>${b}</option>`).join('')}</select><span class="hint">${hint}</span></label>`,dpm=D.p.dpm||22,F=Object.assign({},FREQ),H=(D.pay&&D.pay.hist)||[];
-  if(c.freq==='daily')F.daily='Every Day (old setting)';
-  const po=c.po,pr=(k,l,r)=>`<div class="prow"><b>${l}</b><label>Day of month<input name="${k}_d" type="number" min="0" max="31" step="1" value="${r.d}"></label><label>In the<select name="${k}_m"><option value="0" ${r.m?'':'selected'}>same month as the cut-off ends</option><option value="1" ${r.m?'selected':''}>following month</option></select></label></div>`;
-  const cr=([k,l,w])=>{const o=c.cmp[k];return`<div class="cr"><b>${l}</b><label>Amount (₱)<input name="${k}_amt" type="number" min="0" step="any" value="${o.amt||''}" placeholder="0"></label><label>Frequency<select name="${k}_freq">${opts2(CF,o.freq)}</select></label><label data-cf="${k}:day period" ${o.freq==='month'?'hidden':''}>Condition<select name="${k}_rule">${opts2(RULES,o.rule)}</select></label><label data-cf="${k}:month" ${o.freq==='month'?'':'hidden'}>Taken<select name="${k}_t">${opts2(TMS,o.t)}</select></label></div>`};
-  const P0=pAt(iso(new Date()));
-  h+=`<form id="paycfg"><p class="mu">Fill in what applies to you. Anything left at 0 is ignored. Late, undertime and overbreak are taken from your attendance records automatically.</p>
-  <fieldset class="fs"><legend>1 · Salary</legend><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${n('sal','Basic salary per month (₱)',D.p.sal||'','Your current monthly basic pay.')}${n('dpm','Paid days per month',dpm,'Daily rate = salary ÷ this number.')}${s('mode','Pay basis',{fixed:'Fixed monthly salary (absences deducted)',daily:'Paid per day worked'},c.mode,'Most monthly-paid employees use Fixed.')}</div>${chk('unrec','Count work days with no record as worked',c.unrec)}<p class="hint">Keep this on to see your full expected pay in advance. Turn it off to pay only the days you recorded.</p>${D.p.sal?`<p class="hint">Current rates: ${money(D.p.sal/dpm)} per day · ${money(D.p.sal/dpm/(D.s.req||8))} per hour.</p>`:''}</fieldset>
-  <fieldset class="fs"><legend>2 · Pay schedule</legend><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${s('freq','Payroll schedule',F,c.freq,'How often you are paid.')}</div>
-  <div data-fr="specific" ${c.freq==='specific'?'':'hidden'}><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">${n('c1','1st cut-off day',c.c1,'Example: 2, 1, 5 or 10.','min="1" max="31" step="1"')}${n('c2','2nd cut-off day',c.c2>=31&&c.freq!=='specific'?'':c.c2,'Example: 17, 15, 20 or 25. Must be after the 1st.','min="1" max="31" step="1"')}</div><p class="hint">Cut-offs after the end of a short month are moved to the last day (February, 30-day months, leap years). For 29, 30 or 31 prefer the “1st” or “month end” timing in section 3.</p></div>
-  <div data-fr="half specific" ${c.freq==='half'||c.freq==='specific'?'':'hidden'}><p class="hint">Payout dates are editable. 0 means the last day of the month. Philippine default: 1st–15th is paid on the last day of the month, 16th–end is paid on the 15th of the following month.</p>${pr('pa','1st cut-off paid on',po.a)}${pr('pb','2nd cut-off paid on',po.b)}</div>
-  <div data-fr="month quarter" ${c.freq==='month'||c.freq==='quarter'?'':'hidden'}>${pr('ps','Paid on',po.s)}</div>
-  <div data-fr="weekly" ${c.freq==='weekly'?'':'hidden'}>${n('wlag','Days after the week ends until payout',po.wlag,'0 to 14.','min="0" max="14" step="1"')}</div>
-  <p class="hint" id="schedtxt">Now: ${E(schedText(c))}</p></fieldset>
-  <fieldset class="fs"><legend>3 · Allowances, bonuses and contributions</legend><p class="hint">Each one has its own amount and frequency. Per day: paid for each qualifying day, so it can never be counted twice. Per cut-off: once in every cut-off. Per month: one amount for the whole month, split across cut-offs or taken once, so a monthly deduction is never doubled.</p><div class="crs">${CMPS.map(cr).join('')}</div></fieldset>
-  <fieldset class="fs"><legend>4 · Percent rates and other items</legend><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${n('nd','Night differential (%)',c.nd,'Extra pay for hours from 10 PM to 6 AM. Usual rate is 10%.')}${n('otr','Overtime rate (%)',c.otr,'Usual rate is 125%.')}${n('rdr','Rest day work rate (%)',c.rdr,'Usual rate is 130%.')}${n('holx','Regular holiday worked (%)',c.holx,'Extra pay on top of the daily rate. Usual extra is 100%.')}${n('tax','Withholding tax per cut-off (₱)',c.tax||'','Leave 0 if none.')}${n('other','Other deductions per cut-off (₱)',c.other||'','Loans, uniform and similar.')}</div></fieldset>
-  <fieldset class="fs"><legend>5 · Keep past pay unchanged</legend><label>Apply changes from (date)<input type="date" name="eff" value="${P0.full[0]}"><span class="hint">Pay before this date keeps the old schedule, amounts and salary, so earlier cut-offs do not change. Clear the date to apply the changes to every cut-off after your last saved version. Your attendance records are never touched.</span></label>${H.length?`<p class="hint">Earlier versions kept: ${[...H].sort((a,b)=>a.upto<b.upto?-1:1).map(x=>`until ${fd(x.upto)} (${FREQ[FLEG[x.cfg.freq]||x.cfg.freq]||'Every Day'})`).join(', ')}.</p>`:''}</fieldset>
-  <div class="row"><button class="pri">Save salary setup</button></div></form>`;
- }
- return h;
+  return h;
 }
 const opts2=(o,v)=>Object.entries(o).map(([a,b])=>`<option value="${a}" ${a==v?'selected':''}>${b}</option>`).join('');
 
+
+/* ---------- edit straight from the Estimated Payroll cards (no separate setup page) ---------- */
+function payVals(){
+ const c=pcfg(),v={sal:D.p.sal||0,dpm:D.p.dpm||22,freq:c.freq,c1:c.c1,c2:c.c2,mode:'daily',nd:c.nd,otr:c.otr,rdr:c.rdr,holx:c.holx,tax:c.tax,other:c.other,wlag:c.po.wlag,pa_d:c.po.a.d,pa_m:c.po.a.m,pb_d:c.po.b.d,pb_m:c.po.b.m,ps_d:c.po.s.d,ps_m:c.po.s.m};
+ if(c.unrec)v.unrec='on';
+ for(const[k]of CMPS){const o=c.cmp[k];v[k+'_amt']=o.amt;v[k+'_freq']=o.freq;v[k+'_rule']=o.rule;v[k+'_t']=o.t}
+ for(const k in v)v[k]=String(v[k]);
+ return v;
+}
+const PE_T={basic:'Basic pay',nd:'Night differential',hol:'Regular holiday pay',ot:'Overtime',tax:'Withholding tax',other:'Other deductions',sched:'Pay schedule'};
+function payEdit(key){
+ const c=pcfg(),P=pAt(filt.pp||iso(new Date())),dpm=D.p.dpm||22,cm=CMPS.find(x=>x[0]===key),title=PE_T[key]||(cm&&cm[1]);if(!title)return;
+ const n=(k,l,v,hint,x='')=>`<label>${l}<input name="${k}" type="number" min="0" step="any" value="${v}" ${x}>${hint?`<span class="hint">${hint}</span>`:''}</label>`;
+ const s=(k,l,o,v)=>`<label>${l}<select name="${k}">${opts2(o,v)}</select></label>`;
+ let body='',eff=true;
+ if(key==='basic'){const d=D.p.sal?+(D.p.sal/dpm).toFixed(4):'';
+  body=`<p class="mu">You are paid per day. Basic pay = days paid × daily rate.</p>${n('daily','Daily rate (₱)',d,'Pay for one working day.')}${n('dpm','Paid days per month',dpm,`Used for the hourly rate (daily rate ÷ ${D.s.req||8} hours) and for monthly amounts.`,'min="1" max="31" step="1"')}${chk('unrec','Count work days with no record as worked',c.unrec)}<p class="hint">Keep this on to see your full expected pay in advance. Turn it off to pay only the days you recorded.</p>`}
+ else if(key==='nd')body=n('nd','Night differential (%)',c.nd,'Extra pay for hours from 10 PM to 6 AM. Usual rate is 10%.');
+ else if(key==='hol'){eff=true;const hd=((D.pay&&D.pay.hd)||{})[P.from]||'';
+  body=`<p class="mu">Days with “holiday” written in the note are counted for you. Add more here if needed.</p>${n('hd','Extra regular holidays worked in this cut-off',hd,'Only for the cut-off you are viewing.','min="0" step="1" placeholder="0"')}${n('holx','Extra pay on a regular holiday (%)',c.holx,'On top of the daily rate. Usual extra is 100%.')}`}
+ else if(key==='ot')body=`${n('otr','Overtime rate (%)',c.otr,'Usual rate is 125%.')}${n('rdr','Rest day work rate (%)',c.rdr,'Usual rate is 130%.')}`;
+ else if(key==='tax')body=n('tax','Withholding tax per cut-off (₱)',c.tax||'','Leave 0 if none.');
+ else if(key==='other')body=n('other','Other deductions per cut-off (₱)',c.other||'','Loans, uniform and similar.');
+ else if(cm){const o=c.cmp[key];
+  body=`<p class="hint">Per day: for each qualifying day. Per cut-off: once in every cut-off. Per month: one amount for the whole month, so it is never doubled.</p>${n(key+'_amt','Amount (₱)',o.amt||'','','placeholder="0"')}${s(key+'_freq','Frequency',CF,o.freq)}<div data-cf="${key}:day period" ${o.freq==='month'?'hidden':''}>${s(key+'_rule','Condition',RULES,o.rule)}</div><div data-cf="${key}:month" ${o.freq==='month'?'':'hidden'}>${s(key+'_t','Taken',TMS,o.t)}</div>`}
+ else if(key==='sched'){const F=Object.assign({},FREQ);if(c.freq==='daily')F.daily='Every Day (old setting)';const po=c.po,pr=(k,l,r)=>`<div class="prow"><b>${l}</b><label>Day of month<input name="${k}_d" type="number" min="0" max="31" step="1" value="${r.d}"></label><label>In the<select name="${k}_m"><option value="0" ${r.m?'':'selected'}>same month as the cut-off ends</option><option value="1" ${r.m?'selected':''}>following month</option></select></label></div>`;
+  body=`${s('freq','Payroll schedule',F,c.freq)}
+  <div data-fr="specific" ${c.freq==='specific'?'':'hidden'}><div class="grid" style="grid-template-columns:1fr 1fr">${n('c1','1st cut-off day',c.c1,'Example: 2, 1, 5 or 10.','min="1" max="31" step="1"')}${n('c2','2nd cut-off day',c.c2>=31&&c.freq!=='specific'?'':c.c2,'Must be after the 1st.','min="1" max="31" step="1"')}</div></div>
+  <div data-fr="half specific" ${c.freq==='half'||c.freq==='specific'?'':'hidden'}><p class="hint">0 means the last day of the month. Philippine default: 1st to 15th is paid on the last day of the month, 16th to month end is paid on the 15th of the next month.</p>${pr('pa','1st cut-off paid on',po.a)}${pr('pb','2nd cut-off paid on',po.b)}</div>
+  <div data-fr="month quarter" ${c.freq==='month'||c.freq==='quarter'?'':'hidden'}>${pr('ps','Paid on',po.s)}</div>
+  <div data-fr="weekly" ${c.freq==='weekly'?'':'hidden'}>${n('wlag','Days after the week ends until payout',po.wlag,'0 to 14.','min="0" max="14" step="1"')}</div>`}
+ const effh=eff&&key!=='hol'?`<label class="peff">Apply changes from<input type="date" name="eff" value="${P.full[0]}"><span class="hint">Pay before this date keeps its old numbers. Clear the date to change every cut-off after your last saved version. Your attendance is never touched.</span></label>`:'';
+ sub(`<form id="payedit" data-k="${key}" autocomplete="off"><h2>${ico(D.p.sal||key==='basic'?'edit':'plus',20)} ${E(title)}</h2><div class="pebody">${body}</div>${effh}<div class="row mf"><button class="pri">${ico('check',16)} Save</button><button type="button" data-x="1">Cancel</button></div></form>`);
+ const f=$('#payedit');if(f.freq)payShow(f);
+}
+async function paySaveEdit(f){
+ const key=f.dataset.k,fv=Object.fromEntries(new FormData(f)),v=payVals(),P=pAt(filt.pp||iso(new Date())),keepPP=filt.pp,bk=JSON.stringify([D.p.sal,D.p.dpm,D.pay]);
+ let hdv=null;
+ if(key==='basic'){const dpm=Math.min(31,Math.max(1,Math.floor(+fv.dpm)||22)),d=Math.max(0,+fv.daily||0);if(!d)return toast('Enter your daily rate.');v.dpm=dpm;v.sal=Math.round(d*dpm*100)/100;if(fv.unrec)v.unrec='on';else delete v.unrec}
+ else if(key==='nd')v.nd=fv.nd;
+ else if(key==='hol'){v.holx=fv.holx;hdv=Math.max(0,Math.floor(+fv.hd||0))}
+ else if(key==='ot'){v.otr=fv.otr;v.rdr=fv.rdr}
+ else if(key==='tax'||key==='other')v[key]=fv[key];
+ else if(CMPS.some(x=>x[0]===key)){for(const q of['amt','freq','rule','t'])if(fv[key+'_'+q]!==undefined)v[key+'_'+q]=fv[key+'_'+q]}
+ else if(key==='sched'){for(const q of['freq','c1','c2','wlag','pa_d','pa_m','pb_d','pb_m','ps_d','ps_m'])if(fv[q]!==undefined)v[q]=fv[q]}
+ v.eff=fv.eff||'';
+ const err=savePay(v);filt.pp=keepPP;
+ if(err){D.p.sal=JSON.parse(bk)[0];D.p.dpm=JSON.parse(bk)[1];D.pay=JSON.parse(bk)[2];return toast(err)}
+ if(hdv!==null){D.pay.hd={...(D.pay.hd||{})};if(hdv)D.pay.hd[P.from]=hdv;else delete D.pay.hd[P.from]}
+ if(await save()){$('#sub').close();go(page);toast('Saved')}
+ else{const o=JSON.parse(bk);D.p.sal=o[0];D.p.dpm=o[1];D.pay=o[2]}
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pe]');if(b&&b.dataset.pe)payEdit(b.dataset.pe)});
+document.addEventListener('submit',e=>{if(e.target.id==='payedit'){e.preventDefault();paySaveEdit(e.target)}});
+document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('#payedit');if(f&&(e.target.name==='freq'||/_freq$/.test(e.target.name)))payShow(f)});
 /* ---------- Payroll Overview: manually entered payday records. 13th Month reads the same records. ---------- */
 /* D.prec = { 'YYYY-MM': { p1:{b,c,d}, p2:{b,c,d}, u:lastEdited } }  (b basic pay, c commission, d deductions). One entry per month, so no duplicates.
-   Months with nothing entered have no entry at all and count as zero. Nothing is copied from Salary Setup. */
+   Months with nothing entered have no entry at all and count as zero. Nothing is copied from Estimated Payroll. */
 const pk=(Y,i)=>Y+'-'+String(i+1).padStart(2,'0');
 const num=v=>{const n=+v;return isFinite(n)&&n>0?Math.round(n*100)/100:0};
 const fmtIn=v=>v?String(v):'';
@@ -1189,7 +1251,7 @@ function ovView(all){
  const sc=(l,k,v,c,s)=>`<div class="sc" ${c?`style="--c:${c}"`:''}><span>${l}</span><b data-ot="${k}">${v}</b>${s?`<em>${s}</em>`:''}</div>`;
  let h=`<div class="toolbar2"><label class="inl">Year<select data-f="py">${opts(yrOpts(all),String(Y))}</select></label><span id="prst" class="prst ok">Changes save automatically</span><button data-m13="print">${ico('file',16)} Export / print 13th month report</button></div>
  <div class="sgrid">${sc('Total basic pay','b',money(T.b),'#2fd08c')}${sc('Total commission','c',money(T.c),'#c264e8')}${sc('Total deductions','d',money(T.d),'#ef5b5b')}${sc('Total net salary','net',money(T.net),'var(--em)')}${sc('Estimated 13th month pay','t13',money(T.b/12),'#c264e8','Recorded basic pay ÷ 12')}${sc('Months with records','n',T.n+' of 12','#4c9bf5')}</div>
- <p class="mu">Enter the amounts you actually received on each payday. Open a month, tap Edit on a payday, then type the amounts. They stay locked otherwise, so nothing gets changed by accident. Months you leave empty count as ₱0.00, and nothing is copied from Salary Setup.</p>
+ <p class="mu">Enter the amounts you actually received on each payday. Open a month, tap Edit on a payday, then type the amounts. They stay locked otherwise, so nothing gets changed by accident. Months you leave empty count as ₱0.00, and nothing is copied from the Estimated Payroll.</p>
  <div class="mhead ovh"><span>Month</span><span>Total basic pay</span><span>Commission</span><span>Deductions</span><span>Net salary</span></div>`;
  h+=m.map((x,i)=>{const k='o'+Y+'-'+i,open=filt.op&&filt.op[k]!==undefined?!!filt.op[k]:(Y===now.getFullYear()&&i===now.getMonth());
   return`<details class="mrow" data-k="${k}" ${open?'open':''}><summary><span class="mn" data-l="Month"><i class="chev">${ico('chevR',15)}</i><b>${MONTHS[i]}</b></span><span data-l="Total basic pay" data-mt="${x.key}:b">${money(x.b)}</span><span data-l="Commission" data-mt="${x.key}:c">${money(x.c)}</span><span data-l="Deductions" data-mt="${x.key}:d">${money(x.d)}</span><span class="nt" data-l="Net salary" data-mt="${x.key}:net">${money(x.net)}</span></summary>
@@ -1211,7 +1273,7 @@ function m13Page(all){
  const sc=(l,v,c,s)=>`<div class="sc" style="--c:${c}"><span>${l}</span><b>${v}</b>${s?`<em>${s}</em>`:''}</div>`;
  let h='';
  h+=`<div class="hero13"><div><span class="tag" style="--c:#2fd08c">Actual, from the months you recorded above</span><p class="mu" style="margin:10px 0 2px">Estimated 13th month pay · ${Y}</p><div class="net">${money(act)}</div>${P>0?`<p class="mu"><span class="chip" style="--c:#e8b84a">Projected</span> ${money(proj)} for the full year, adding an attendance-based estimate for months with no recorded basic pay (${money(P/12)}).</p>`:`<p class="mu">${T.n?'Every month with a basic pay record is included.':'No basic pay recorded for '+Y+' yet. Enter it in the month records above.'}</p>`}</div>
- <div class="kvs h13">${[['Current year',Y],['Total basic salary earned (recorded)',money(T.b)],['Total eligible basic salary',money(T.b)],['Estimated remaining basic salary (projected)',D.p.sal?money(P):'Set a salary in Salary Setup'],['Last updated',T.up?fd(iso(new Date(T.up))):'No records yet']].map(([l,v])=>`<div class="kv"><span>${l}</span><b>${v}</b></div>`).join('')}</div></div>
+ <div class="kvs h13">${[['Current year',Y],['Total basic salary earned (recorded)',money(T.b)],['Total eligible basic salary',money(T.b)],['Estimated remaining basic salary (projected)',D.p.sal?money(P):'Set your daily rate in Payroll first'],['Last updated',T.up?fd(iso(new Date(T.up))):'No records yet']].map(([l,v])=>`<div class="kv"><span>${l}</span><b>${v}</b></div>`).join('')}</div></div>
  <div class="sgrid">${sc('Total paid days',d.paid,'#2fd08c','From attendance records')}${sc('Total unpaid days',d.unpaid,'#ef5b5b','Absent and NWNP')}${sc('Total basic salary earned',money(T.b),'var(--em)','Recorded')}${sc('Total deductions',money(T.d),'#ef5b5b','Recorded. Not subtracted from basic pay')}${sc('Total overtime minutes',d.ot,'#c264e8','From attendance records')}${sc('Total undertime minutes',d.under,'#d98a5b','From attendance records')}${sc('Total absences',d.unpaid,'#ef5b5b','Days')}${sc('Estimated 13th month pay',money(act),'#c264e8','Recorded basic pay ÷ 12')}</div>
  <div class="pay2" style="margin-top:18px"><div class="panel"><div class="ph"><h3>${ico('target',18)} 13th month calculator</h3></div><div class="kvs">
   <div class="kv"><span>Accumulated eligible basic salary <span class="chip" style="--c:#2fd08c">Actual</span></span><b>${money(T.b)}</b></div>
@@ -1523,8 +1585,7 @@ $('#app').onchange=async e=>{
  if(x.img)return imgPick(t);
  if(x.pd){if(t.value&&pDate(t.value)!==t.value){toast('Enter a valid date');return}const pd={...((D.pay&&D.pay.pd)||{})};if(t.value)pd[x.pd]=t.value;else delete pd[x.pd];D.pay={...(D.pay||{}),pd};return save().then(()=>{go(page);toast('Payday date saved')})}
  if(x.cmy){const nv=t.closest('.calnav');cur=new Date(+nv.querySelector('[data-cmy=y]').value,+nv.querySelector('[data-cmy=m]').value,1);return go(page)}
- if(t.closest('#paycfg')&&(t.name==='freq'||/_freq$/.test(t.name)))payShow();
- if(x.hd!==undefined){D.pay=D.pay||{};D.pay.hd={...(D.pay.hd||{}),[x.hd]:Math.max(0,Math.floor(+t.value||0))};if(await save())go(page);return}
+  if(x.hd!==undefined){D.pay=D.pay||{};D.pay.hd={...(D.pay.hd||{}),[x.hd]:Math.max(0,Math.floor(+t.value||0))};if(await save())go(page);return}
  if(x.f){filt[x.f]=t.value;go(page)}
  if(x.g){if(!t.value)return;range[x.g]=t.value;if(range[0]>range[1])range[+x.g?0:1]=t.value;go(page)}
  if(!t.files?.[0])return;
@@ -1597,8 +1658,8 @@ howto:{t:'How to use',sub:'A quick tour. Use the buttons to open each page.',s:[
 ['status','4. Understand statuses',['Automatic picks PRESENT, LATE, OVERBREAK, UNDERTIME or RDOT from your times. Extra minutes after your required hours are shown as total time but not counted.','Choose OVERTIME yourself when overtime was approved. Only then are the extra hours counted and paid.','Pick a status yourself for PAID OFF, LEAVE w/Pay, ABSENT, NWNP or REST DAY.','Holidays are not a status. Write the holiday in the note.']],
 ['records','5. Review records',['Records lists every day with filters for month, year and status.','Edit or delete any day. Deleting asks for confirmation.'],'Records'],
 ['reports','6. Reports',['Pick a date range at the top.','Summary shows totals. Problem dates lists every absent, late, overbreak and undertime date.','Charts and Daily log give graphs and a full table. Export CSV or print.'],'Reports'],
-['payroll','7. Payroll',['Open Salary setup and enter your basic salary, how often you are paid, allowances and deductions.','This cut-off shows your estimated payslip. Monthly summary and Yearly estimate add it all up.'],'Payroll'],
-['pay','8. 13th month pay (Payroll › Payroll Overview & 13th Month)',['Enter your monthly basic salary under Payroll › Salary setup.','PAID OFF and LEAVE w/Pay count as paid days. ABSENT and NWNP do not.','Late, undertime and overbreak minutes are deducted.'],'13th Month'],
+['payroll','7. Payroll',['Open Payroll and tap the pencil on Basic pay to enter your daily rate. Use the pencil on each earning and deduction to change it.','This cut-off shows your estimated payslip. Monthly summary and Yearly estimate add it all up.'],'Payroll'],
+['pay','8. 13th month pay (Payroll › Payroll Overview & 13th Month)',['Enter your daily rate in Payroll (pencil on Basic pay).','PAID OFF and LEAVE w/Pay count as paid days. ABSENT and NWNP do not.','Late, undertime and overbreak minutes are deducted.'],'13th Month'],
 ['backup','9. Back up and import',['Download a JSON backup often.','Import old records from a CSV and match the columns first.'],'Import / Export']]},
 history:{t:'Version history',sub:'What changed in each release.',s:[['v015','v0.1.5',['Schedule moved from Setup into Settings. Your saved schedule is unchanged.','Calendar: Select multiple dates, then give them all one status without entering any times. Rest days and Absent days are dimmed. Working days are never dimmed.','New Help Center explaining the seven account types and what each one can do.','Profile now has Overview (with your personal information, titles and bio) and Activity.','Admin Panel redesigned with Dashboard, Account Management, Titles and Marquee News. Titles can be created with emoji, colors, gradients, neon and more, and several can be assigned to each account.','Removed Auto status review from Reports.']],['v014','v0.1.4',['Settings is now organized into General, Personal Information, Profile, Account & Security and Privacy.','Personal details and your new Bio are edited only in Settings. The Profile page shows them read-only.','Account & Security: change password with a strength check, a Forgot password email link, session information and your Notes PIN in one place.','Titles are assigned by the Owner or Co-Owner in the Admin Panel and shown on the Profile page.','Privacy options: hide your birthday from the news bar and hide your online status.']],['v013','v0.1.3',['The status window now shows the status the system picked (for example Absent) and whatever you choose there is saved as the final status.','The calendar, status window and reports all use one rule: a saved status always wins, and the automatic status is used only when nothing is saved.','New Reports tab, Auto status review, lists days that still use an automatic status first, with search by date, day, name or status.']],['v012','v0.1.2',['Payroll Overview is now a manual monthly record: pick a year, open a month and type the Basic Pay, Commission and Deductions for Payday 1 and Payday 2. Totals and net salary update as you type and save automatically.','13th Month now uses the Basic Pay you recorded in Payroll Overview (basic pay ÷ 12). It is a tab inside Payroll and no longer a separate sidebar item.','Account management is now the Admin Panel, a full page for the Owner and Co-Owner only.','New Marquee News & Updates in the Admin Panel: add, edit, turn on or off and delete the announcements that scroll in the top bar for everyone.']],['v011','v0.1.1',['Payroll tabs are now Estimated Payroll, Payroll Overview, 13th Month and Salary Setup.','Payroll Overview merges the monthly and yearly pages: each month shows its paydays with full breakdowns and editable payday dates.','New 13th Month dashboard with monthly breakdown, calculator, yearly comparison and printable report.','Sidebar menu items are now left-aligned.']],['v010','v0.1.0',['New Notes page with pin, lock, open and delete, and a PIN you create in Settings (stored only as a salted hash).','Day report in the calendar: shift, time spent, break and working hours. The scheduled break now follows your actual break, rounded to the hour.','Payroll schedules: every week, quarter, half month, month or specific cut-off dates, with editable payout dates. Each allowance and contribution has its own amount and frequency.','New My Profile with profile picture and cover image, new Calendar and Company layouts, consistent icons.','Faster sign-in and saving: fewer database requests, changes saved field by field, no double submits.']],['v002','v0.0.2',['Menu grouped into Daily use, Reports & pay, Setup, Data and Account, with a short guide on every page.','Reports rebuilt: Summary, Problem dates (absent, late, overbreak, undertime and more), Charts and Daily log.','New Payroll page: estimated pay per cut-off, monthly summary and yearly estimate.','Company now has an end date and shows time spent in each company.']],['v001','v0.0.1',['Sign in with email or Google.','Calendar, daily time records, schedules and records list.','Reports, 13th month estimate, CSV and JSON tools.','Dark and light themes.']]]}};
 function showPage(k){const doc=k==='cookies'?'privacy':k,d=DOCS[doc];$('#page').innerHTML=`<div class="doc"><div class="tabs"><button id="back">← Back</button>${Object.entries(DOCS).map(([i,v])=>`<button data-info="${i}" class="${i===doc?'on':''}">${v.t}</button>`).join('')}</div><h1>${d.t}</h1><p class="mu">${d.sub}</p><div class="docgrid"><aside class="toc card"><small>ON THIS PAGE</small>${d.s.map(([i,t])=>`<a data-go="L${i}">${t}</a>`).join('')}</aside><div>${d.s.map(([i,t,b,go])=>`<section class="card" id="L${i}"><h3>${t}</h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>${go?`<button data-open="${go}">Open ${go}</button>`:''}</section>`).join('')}</div></div></div>`;$('#page').hidden=false;$('#page').scrollTop=0;if(k==='cookies')$('#Lcookies').scrollIntoView()}
@@ -2369,7 +2430,7 @@ function settingsView(){
   const light=document.body.classList.contains('light');
   b=`<div class="panel">${setHead('palette','Appearance','Choose how the app looks on this device.')}<div class="themes"><button data-th="dark" class="${light?'':'on'}">${ico('moon',18)}<b>Dark</b><small>Easy on the eyes</small></button><button data-th="light" class="${light?'on':''}">${ico('sun',18)}<b>Light</b><small>Bright and clean</small></button></div></div>
   <form id="prefs" class="panel">${setHead('settings','Preferences','How times, dates and default statuses work.')}<div class="sgroup">${sw('h24','24-hour time','Show 18:00 instead of 6:00 PM.',D.p.h24)}${sw('dmy','Day/month/year dates','Show 31/12/2026 instead of 12/31/2026.',D.p.dmy)}${sw('mon','Week starts on Monday','Calendars start each week on Monday.',D.p.mon)}${sw('asch','Match scheduled times to actual times','While you type actual times in the edit window, the scheduled check in and break follow them (nearest hour). Check out is never changed. Saved records are never changed just by opening them.',D.p.asch!==false)}${sw('thx','Seasonal theme effects','Show the snow, fireworks and other effects the admins turn on. Turn off for the plain look on this account.',D.p.thx!==false)}</div><label style="margin-top:12px">Default status for a working day with no times<select name="def">${opts(Object.keys(ST),D.p.def)}</select></label><div class="row mf"><button class="pri">${ico('save',16)} Save preferences</button><button type="button" data-reset="1">Reset to default</button></div></form>
-  <div class="panel">${setHead('dollar','Pay settings','Salary, cut-off, allowances and deductions live in the Payroll page.')}<button type="button" class="pri" data-p="Payroll" data-fb="pt:set">Open Payroll › Salary setup</button></div>
+  <div class="panel">${setHead('dollar','Pay settings','Daily rate, cut-off, allowances and deductions are edited with the pencil buttons on the Payroll page.')}<button type="button" class="pri" data-p="Payroll" data-fb="pt:cut">Open Payroll</button></div>
   ${canAdmin()?`<div class="panel">${setHead('shield','Admin Panel','Manage accounts, titles and the news ticker. Only the Owner and Co-Owner can open it.')}<button type="button" class="pri" id="openadm">Open Admin Panel</button></div>`:''}`;
  }
  if(tab==='sch')b=schedView();
