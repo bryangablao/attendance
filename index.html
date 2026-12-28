@@ -620,6 +620,18 @@ button.rtile{cursor:pointer;border-color:color-mix(in srgb,var(--em) 40%,var(--l
 #payedit .prow{display:grid;gap:8px;grid-template-columns:1fr 1fr;align-items:end}#payedit .prow b{grid-column:1/-1}
 @media(max-width:560px){.prl{padding:11px 12px;gap:8px}.pcard header{padding:12px}.pra strong{font-size:14px}.pen.add span{display:none}.pen.add{min-width:36px}#payedit .prow{grid-template-columns:1fr}}
 button.rtile{justify-items:start;align-content:start;justify-content:stretch;text-align:left;font:inherit;color:inherit}button.rtile small,button.rtile b{text-align:left}
+.pcard header .pen{margin-left:4px}.pcard header{flex-wrap:nowrap}
+#payedit{max-height:min(80vh,760px);overflow-y:auto;padding-right:6px}#payedit section{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px}#payedit h4{margin:0;font-size:14px}
+#payedit .pe2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#payedit .pe3{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:end;padding-top:8px;border-top:1px dashed var(--line)}#payedit .pe3:first-of-type{border-top:0;padding-top:0}#payedit .pe3>b{grid-column:1/-1;font-size:14px}
+#payedit .mf{position:sticky;bottom:0;background:var(--card);padding-top:10px}
+.kv2 .pen{margin-left:8px;align-self:center}.kv2>div{align-items:center}
+.pcard header .pen{margin-left:4px}.pcard header{flex-wrap:nowrap}
+#payedit{max-height:min(80vh,760px);overflow-y:auto;padding-right:6px}#payedit section{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px}#payedit h4{margin:0;font-size:14px}
+#payedit .pe2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#payedit .pe3{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:end;padding-top:8px;border-top:1px dashed var(--line)}#payedit .pe3:first-of-type{border-top:0;padding-top:0}#payedit .pe3>b{grid-column:1/-1;font-size:14px}
+#payedit .mf{position:sticky;bottom:0;background:var(--card);padding-top:10px}
+.kv2 .pen{margin-left:8px;align-self:center}.kv2>div{align-items:center}
 
 </style>
 </head>
@@ -980,7 +992,7 @@ function reportsView(all){
 /* ---------- payroll ---------- */
 const FREQ={weekly:'Every Week',quarter:'Every Quarter',half:'Every Half Month',month:'Every Month',specific:'Specific Dates'};
 const FLEG={semi:'half',monthly:'month'};            // old saved values keep working
-const CMPS=[['rice','Rice allowance','e'],['abonus','Attendance bonus','e'],['inc','Incentives','e'],['comm','Commission','e'],['tenure','Tenure bonus','e'],['sss','SSS','d'],['ph','PhilHealth','d'],['pi','Pag-IBIG','d']];
+const CMPS=[['nd','Night differential','e'],['rice','Rice allowance','e'],['abonus','Attendance bonus','e'],['inc','Incentives','e'],['comm','Commission','e'],['tenure','Tenure bonus','e'],['sss','SSS','d'],['ph','PhilHealth','d'],['pi','Pag-IBIG','d']];
 const CF={day:'Per day',period:'Per cut-off',month:'Per month'};
 const RULES={any:'No condition',worked:'Days worked only',clean:'On time only (no late or absence)'};
 const TMS={even:'Split evenly across cut-offs',first:'Take on the cut-off with the 1st',last:'Take on the cut-off with the month end'};
@@ -990,7 +1002,7 @@ const cl=(Y,M,n)=>iso(new Date(Y,M,Math.min(n,dim(Y,M))));
 const dd=(a,b)=>Math.round((day(b)-day(a))/864e5)+1;
 const ppm=(f,dpm)=>({month:1,half:2,specific:2,weekly:52/12,quarter:1/3,daily:dpm||22})[f]||1;
 const POD=()=>({a:{d:0,m:0},b:{d:15,m:1},s:{d:0,m:0},wlag:5});
-const CBASE=()=>({rice:{amt:0,freq:'day',rule:'worked',t:'even'},abonus:{amt:0,freq:'day',rule:'clean',t:'even'},inc:{amt:0,freq:'day',rule:'worked',t:'even'},comm:{amt:0,freq:'period',rule:'any',t:'even'},tenure:{amt:0,freq:'period',rule:'any',t:'even'},sss:{amt:650,freq:'month',rule:'any',t:'even'},ph:{amt:325,freq:'month',rule:'any',t:'even'},pi:{amt:200,freq:'month',rule:'any',t:'even'}});
+const CBASE=()=>({nd:{amt:0,freq:'day',rule:'worked',t:'even'},rice:{amt:0,freq:'day',rule:'worked',t:'even'},abonus:{amt:0,freq:'day',rule:'clean',t:'even'},inc:{amt:0,freq:'day',rule:'worked',t:'even'},comm:{amt:0,freq:'period',rule:'any',t:'even'},tenure:{amt:0,freq:'period',rule:'any',t:'even'},sss:{amt:650,freq:'month',rule:'any',t:'even'},ph:{amt:325,freq:'month',rule:'any',t:'even'},pi:{amt:200,freq:'month',rule:'any',t:'even'}});
 /* Reads the saved setup. A setup saved by an older version is converted here on the fly and is only rewritten when you press Save. */
 function pcfg(){
  const P=D.pay||{},old=P.cmp===undefined&&P.freq!==undefined,c={freq:'half',c1:15,c2:31,mode:'daily',unrec:true,nd:10,otr:125,rdr:130,holx:100,tax:0,other:0,...P};
@@ -1040,10 +1052,13 @@ function schedText(c){
  return`1st cut-off: ${c2>=31?'1st':ord(c2+1)+' of last month'} to ${ord(c1)}, paid on the ${ruleTxt(po.a)}. 2nd cut-off: ${ord(c1+1)} to ${c2>=31?'month end':ord(c2)}, paid on the ${ruleTxt(po.b)}.`;
 }
 function nightMin(r,s){if(!r.i||!r.o)return 0;const seg=(a,b)=>{const st=mn(a),e=st+span(a,b);return[[0,360],[1320,1800]].reduce((n,[x,y])=>n+Math.max(0,Math.min(e,y)-Math.max(st,x)),0)};return r.bo&&r.bi&&!s.paid?seg(r.i,r.bo)+seg(r.bi,r.o):seg(r.i,r.o)}
-const EARN=[['basic','Basic pay'],['leave','Leave with pay'],['paidoff','Paid off days'],['nd','Night differential'],['hol','Regular holiday pay'],['ot','Overtime'],['rice','Rice allowance'],['abonus','Attendance bonus'],['inc','Incentives'],['comm','Commission'],['tenure','Tenure bonus']];
-const DEDU=[['absent','Absences (no work, no pay)'],['late','Late'],['under','Undertime'],['over','Overbreak'],['sss','SSS'],['ph','PhilHealth'],['pi','Pag-IBIG'],['tax','Withholding tax'],['other','Other deductions']];
+const EARN=[['basic','Basic pay'],['leave','Leave with pay'],['nd','Night differential'],['hol','Regular holiday pay'],['sph','Special holiday pay'],['ot','Overtime'],['rice','Rice allowance'],['abonus','Attendance bonus'],['inc','Incentives'],['comm','Commission'],['tenure','Tenure bonus']];
+const DEDU=[['late','Late'],['under','Undertime'],['over','Overbreak'],['sss','SSS'],['ph','PhilHealth'],['pi','Pag-IBIG'],['tax','Withholding tax'],['other','Other deductions']];
+/* amounts typed by hand for one cut-off: total days, leave, holiday pay, overtime, late, undertime, overbreak */
+const manOf=from=>((D.pay&&D.pay.man)||{})[from]||{};
+const hasN=v=>v!==undefined&&v!==null&&v!==''&&isFinite(+v);
 function payCalc(P,RM){
- const c=P.cf,from=P.from,to=P.to,hd=(D.pay&&D.pay.hd)||{},sal=c.sal!==undefined?c.sal:(D.p.sal||0),dpm=c.dpm||D.p.dpm||22,daily=sal/dpm,hourly=daily/(D.s.req||8),mm=hourly/60,fx=c.mode==='fixed',p=c.freq,pm=ppm(p,dpm),F=P.frac,
+ const c=P.cf,from=P.from,to=P.to,hd=(D.pay&&D.pay.hd)||{},sal=c.sal!==undefined?c.sal:(D.p.sal||0),dpm=c.dpm||D.p.dpm||22,daily=sal/dpm,hourly=daily/(D.s.req||8),mm=hourly/60,fx=false,man=manOf(from),p=c.freq,pm=ppm(p,dpm),F=P.frac,
   t={worked:0,absent:0,unrec:0,leave:0,paidoff:0,sched:0,late:0,lateDays:0,clean:0,under:0,over:0,ot:0,rd:0,nd:0,hol:0,m1:0,mL:0};
  for(let d=from;d<=to;d=addDays(d,1)){
   const dt=day(d),sc=D.s.days.includes(dt.getDay()),v=RM[d];
@@ -1061,23 +1076,24 @@ function payCalc(P,RM){
  }
  const hol=t.hol+(+hd[from]||0),e={},en={},d={},dn={},unpaid=t.absent+t.unrec;
  const per=({month:'1 cut-off',half:'2 cut-offs',specific:'2 cut-offs',weekly:'4.33 weeks',daily:dpm+' days'})[p];
- if(fx){e.basic=p==='daily'?(t.sched?daily:0):sal/pm*F;en.basic=p==='daily'?`1 work day × ${money(daily)}`:p==='quarter'?`${money(sal)} × 3 months${F<1?' (prorated)':''}`:`${money(sal)} monthly salary ÷ ${per}${F<1?' (prorated)':''}`;
-  e.leave=0;en.leave=t.leave?`${t.leave} day(s). Already included in basic pay.`:'No leave in this cut-off';e.paidoff=0;en.paidoff=t.paidoff?`${t.paidoff} day(s). Already included in basic pay.`:'No paid off days in this cut-off'}
- else{e.basic=t.worked*daily;en.basic=`${t.worked} day(s) worked × ${money(daily)} daily rate`;e.leave=t.leave*daily;en.leave=`${t.leave} day(s) × ${money(daily)}`;e.paidoff=t.paidoff*daily;en.paidoff=`${t.paidoff} day(s) × ${money(daily)}`}
- e.nd=t.nd/60*hourly*c.nd/100;en.nd=`${(t.nd/60).toFixed(2)} night hours (10 PM to 6 AM) × ${money(hourly)} × ${c.nd}%`;
- e.hol=hol*daily*c.holx/100;en.hol=hol?`${hol} holiday day(s) worked × ${money(daily)} × ${c.holx}%. Notes containing “holiday” are counted automatically.`:'No regular holiday worked. Write “holiday” in a day’s note or tap the pencil to add it.';
- e.ot=t.ot/60*hourly*c.otr/100+t.rd/60*hourly*c.rdr/100;en.ot=`${hr(t.ot)} h overtime × ${c.otr}%${t.rd?` + ${hr(t.rd)} h rest day work × ${c.rdr}%`:''} at ${money(hourly)} per hour`;
+ const auto=!hasN(man.days),days=auto?t.worked:Math.max(0,+man.days),lvd=Math.max(0,+man.lvd||0),lva=hasN(man.lva)?Math.max(0,+man.lva):daily;
+ e.basic=days*daily;en.basic=`${days} day(s) × ${money(daily)} daily rate${auto?'. Days are counted from your attendance. Edit to type the total days yourself.':''}`;
+ e.leave=lvd*lva;en.leave=lvd?`${lvd} day(s) × ${money(lva)}`:'Not set. Edit to add leave days and amount.';
+ e.paidoff=0;
+ e.hol=+man.hol||0;en.hol=e.hol?'Amount you entered':'Not set';
+ e.sph=+man.sph||0;en.sph=e.sph?'Amount you entered':'Not set';
+ e.ot=+man.ot||0;en.ot=e.ot?'Amount you entered':'Not set';
  /* every allowance, bonus and contribution has its own amount and its own frequency */
  const cmp=k=>{
-  const o=c.cmp[k],a=+o.amt||0;if(!a)return[0,'Not set. Tap Add to set it.'];
-  if(o.freq==='day'){const n=o.rule==='any'?t.sched:o.rule==='clean'?t.clean:t.worked,lab={any:'scheduled days',worked:'days worked',clean:'on-time days'}[o.rule]||'days';return[n*a,`${n} ${lab} × ${money(a)} per day`]}
+  const o=c.cmp[k],a=+o.amt||0;if(!a)return[0,'Not set. Tap the pencil to add it.'];
+  if(o.freq==='day'){const n=!auto?days:o.rule==='any'?t.sched:o.rule==='clean'?t.clean:t.worked,lab=!auto?'total days':{any:'scheduled days',worked:'days worked',clean:'on-time days'}[o.rule]||'days';return[n*a,`${n} ${lab} × ${money(a)} per day`]}
   if(o.freq==='period'){const ok=o.rule==='clean'?(t.lateDays===0&&unpaid===0):o.rule==='worked'?t.worked>0:true;return[ok?a*F:0,ok?`${money(a)} once per cut-off${F<1?' (prorated)':''}`:'Not earned: '+(o.rule==='clean'?'late or absent in this cut-off':'no days worked')]}
   if(o.t==='last'||o.t==='first'){const n=o.t==='last'?t.mL:t.m1;return[n*a,n?`${money(a)} monthly, taken here (${o.t==='last'?'month end':'1st of the month'} falls in this cut-off)`:`Not taken in this cut-off. It is taken on the cut-off with the ${o.t==='last'?'month end':'1st of the month'}.`]}
   return[a/pm*F,`${money(a)} monthly ÷ ${p==='quarter'?'1/3 (3 months per quarter)':per}${F<1?' (prorated)':''}`];
  };
  for(const[k,,w]of CMPS){const[v,n]=cmp(k);(w==='e'?e:d)[k]=v;(w==='e'?en:dn)[k]=n}
- d.absent=fx?unpaid*daily:0;dn.absent=fx?(unpaid?`${unpaid} day(s) × ${money(daily)}`:'No absences'):'Not paid in the first place, so nothing to deduct';
- d.late=t.late*mm;dn.late=`${t.late} min × ${money(mm)} per minute`;d.under=t.under*mm;dn.under=`${t.under} min × ${money(mm)} per minute`;d.over=t.over*mm;dn.over=`${t.over} min × ${money(mm)} per minute`;
+ d.absent=0;
+ d.late=+man.late||0;dn.late=d.late?'Amount you entered':'Not set';d.under=+man.under||0;dn.under=d.under?'Amount you entered':'Not set';d.over=+man.over||0;dn.over=d.over?'Amount you entered':'Not set';
  d.tax=+c.tax||0;dn.tax=d.tax?'Fixed amount per cut-off':'Not set';d.other=+c.other||0;dn.other=d.other?'Fixed amount per cut-off':'Not set';
  const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),gross=sum(e),ded=sum(d);
  return{from,to,P,e,en,d,dn,gross,ded,net:gross-ded,t,hol,hourly,daily,pay:payout(P),b13:Math.max(0,(fx?e.basic-d.absent:e.basic+e.leave+e.paidoff)-d.late-d.under-d.over),basic:e.basic,comm:e.comm,add:gross-e.basic-e.comm};
@@ -1129,21 +1145,19 @@ function payView(all){
  const c=pcfg(),RM={};all.forEach(v=>RM[v.d]=v);
  let tab=filt.pt||'cut';if(tab==='set')tab='cut';if(tab==='mon'||tab==='m13'){tab='ov';filt.pv='m'}if(tab==='yr'){tab='ov';filt.pv='y'}const tabs=[['cut','Estimated Payroll'],['ov','Payroll Overview & 13th Month']];
  let h=`<div class="chips" style="margin:0 0 16px">${tabs.map(([k,l])=>`<button data-fb="pt:${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div>`;
- if(!D.p.sal)return h+`<div class="card pstart"><h3>Start with your daily rate</h3><p class="mu">Payroll is counted per day. Enter how much you earn for one working day and everything else is worked out from your attendance.</p><button class="pri" data-pe="basic">${ico('edit',16)} Set my daily rate</button></div>`;
+ if(!D.p.sal)return h+`<div class="card pstart"><h3>Start with your daily rate</h3><p class="mu">Payroll is counted per day. Enter how much you earn for one working day and everything else is worked out from your attendance.</p><button class="pri" data-pe="earn">${ico('edit',16)} Set my daily rate</button></div>`;
  const sc=(l,v,c)=>`<div class="sc" ${c?`style="--c:${c}"`:''}><span>${l}</span><b>${v}</b></div>`;
  if(tab==='cut'){
-  const P=pAt(filt.pp||iso(new Date())),R=payCalc(P,RM),T=R.t,f=R.from,cf=P.cf;
-  const cfgd=k=>CMPS.some(x=>x[0]===k)?!!(+cf.cmp[k].amt):k==='tax'||k==='other'?!!(+cf[k]):true;
-  const row=(k,l,a,n,neg,edit)=>{const set=cfgd(k);return`<div class="prl ${a?'':'zero'}"><div class="prm"><b>${l}</b><small>${E(n||'')}</small></div><div class="pra"><strong>${neg&&a?'− ':''}${money(a)}</strong>${edit?`<button type="button" class="pen ${set?'':'add'}" data-pe="${k}" aria-label="${set?'Edit':'Add'} ${E(l)}" title="${set?'Edit':'Add'} ${E(l)}">${ico(set?'edit':'plus',15)}${set?'':'<span>Add</span>'}</button>`:''}</div></div>`};
-  const EE=new Set(['basic','nd','hol','ot','rice','abonus','inc','comm','tenure']),DE=new Set(['sss','ph','pi','tax','other']);
+  const P=pAt(filt.pp||iso(new Date())),R=payCalc(P,RM),T=R.t,f=R.from,cf=P.cf,man=manOf(f),auto=!hasN(man.days),pdx=((D.pay&&D.pay.pd)||{})[P.full[0]];
+  const row=(l,a,n,neg)=>`<div class="prl ${a?'':'zero'}"><div class="prm"><b>${l}</b><small>${E(n||'')}</small></div><div class="pra"><strong>${neg&&a?'− ':''}${money(a)}</strong></div></div>`;
+  const head=(ic,t,sub,tot,key)=>`<header><span class="pbdg">${ico(ic,18)}</span><div><h3>${t}</h3><small class="mu">${sub}</small></div><b class="ptot">${tot}</b><button type="button" class="pen" data-pe="${key}" aria-label="Edit all ${t.toLowerCase()}" title="Edit all ${t.toLowerCase()}">${ico('edit',16)}</button></header>`;
   h+=`<div class="banner card"><div><p class="mu">Estimated take-home pay · ${FREQ[cf.freq]||'Every Day'}</p><div class="net">${money(R.net)}</div>
-  <div class="kv2"><div>${ico('calendar',16)}<span><small>Coverage period</small><b>${fd(f)}${f===R.to?'':' to '+fd(R.to)}</b>${P.frac<1?'<em>Part of a cut-off because the setup changed here</em>':''}</span></div><div>${ico('wallet',16)}<span><small>Expected payout date</small><b>${fd(R.pay)} <em>${dow(R.pay)}</em></b></span></div></div>
-  <div class="row"><button data-pn="-1">‹ Previous</button><button data-pn="0">Current</button><button data-pn="1">Next ›</button><button data-pe="sched">${ico('edit',15)} Pay schedule</button><button id="print">Print</button></div></div><div class="sgrid two"><div class="sc" style="--c:#2fd08c"><span>Gross pay</span><b>${money(R.gross)}</b></div><div class="sc" style="--c:#ef5b5b"><span>Total deductions</span><b>${money(R.ded)}</b></div></div></div>
-  <div class="rtiles"><button type="button" class="rtile" data-pe="basic"><small>Daily rate</small><b>${money(R.daily)}</b><span class="pen">${ico('edit',14)}</span></button><div class="rtile"><small>Hourly rate</small><b>${money(R.hourly)}</b></div><div class="rtile"><small>Days paid in this cut-off</small><b>${T.worked+T.leave+T.paidoff}</b></div></div>
-  <div class="pay2 pmod"><section class="card pcard earn"><header><span class="pbdg">${ico('wallet',18)}</span><div><h3>Earnings</h3><small class="mu">Tap the pencil to edit</small></div><b class="ptot">${money(R.gross)}</b></header><div class="prls">${EARN.map(([k,l])=>row(k,l,R.e[k],R.en[k],0,EE.has(k))).join('')}</div></section>
-  <section class="card pcard dedu"><header><span class="pbdg">${ico('layers',18)}</span><div><h3>Deductions</h3><small class="mu">Late, undertime and overbreak come from your records</small></div><b class="ptot">− ${money(R.ded)}</b></header><div class="prls">${DEDU.map(([k,l])=>row(k,l,R.d[k],R.dn[k],1,DE.has(k))).join('')}</div><div class="pnet"><span>Net pay</span><b>${money(R.net)}</b></div></section></div>
-  <h3>Attendance used for this cut-off</h3><div class="sgrid">${sc('Scheduled days',T.sched)}${sc('Days paid as worked',T.worked)}${sc('On-time days',T.clean)}${sc('Absent days',T.absent+T.unrec,'#ef5b5b')}${sc('Leave / paid off',T.leave+T.paidoff,'#4c9bf5')}${sc('Late minutes',T.late,'#f29b38')}${sc('Undertime minutes',T.under,'#d98a5b')}${sc('Overbreak minutes',T.over,'#e8b84a')}${sc('Overtime hours',hr(T.ot+T.rd),'#c264e8')}${sc('Night hours',(T.nd/60).toFixed(2))}</div>
-  <p class="mu" style="margin-top:12px">${E(schedText(cf))}<br>This is an estimate. Your employer’s payroll sets the real amount. Tap the pencil on any line to change it.</p>`;
+  <div class="kv2"><div>${ico('calendar',16)}<span><small>Coverage period</small><b>${fd(f)}${f===R.to?'':' to '+fd(R.to)}</b>${P.frac<1?'<em>Part of a cut-off because the setup changed here</em>':''}</span></div><div>${ico('wallet',16)}<span><small>Expected payout date</small><b>${fd(R.pay)} <em>${dow(R.pay)}</em>${pdx?' <em>· set by you</em>':''}</b></span><button type="button" class="pen" data-pe="pd" aria-label="Edit payout date" title="Edit payout date">${ico('edit',15)}</button></div></div>
+  <div class="row"><button data-pn="-1">‹ Previous</button><button data-pn="0">Current</button><button data-pn="1">Next ›</button><button id="print">Print</button></div></div><div class="sgrid two"><div class="sc" style="--c:#2fd08c"><span>Gross pay</span><b>${money(R.gross)}</b></div><div class="sc" style="--c:#ef5b5b"><span>Total deductions</span><b>${money(R.ded)}</b></div></div></div>
+  <div class="rtiles"><div class="rtile"><small>Daily rate</small><b>${money(R.daily)}</b></div><div class="rtile"><small>Total days in this cut-off${auto?' (from attendance)':''}</small><b>${auto?T.worked:+man.days}</b></div></div>
+  <div class="pay2 pmod"><section class="card pcard earn">${head('wallet','Earnings','Tap the pencil to edit every line',money(R.gross),'earn')}<div class="prls">${EARN.map(([k,l])=>row(l,R.e[k],R.en[k])).join('')}</div></section>
+  <section class="card pcard dedu">${head('layers','Deductions','Tap the pencil to edit every line','− '+money(R.ded),'dedu')}<div class="prls">${DEDU.map(([k,l])=>row(l,R.d[k],R.dn[k],1)).join('')}</div><div class="pnet"><span>Net pay</span><b>${money(R.net)}</b></div></section></div>
+  <p class="mu" style="margin-top:12px">This is an estimate. Your employer’s payroll sets the real amount. Amounts you type for a cut-off stay with that cut-off only.</p>`;
  }
  if(tab==='ov')h+=ovView(all,RM);
   return h;
@@ -1151,7 +1165,7 @@ function payView(all){
 const opts2=(o,v)=>Object.entries(o).map(([a,b])=>`<option value="${a}" ${a==v?'selected':''}>${b}</option>`).join('');
 
 
-/* ---------- edit straight from the Estimated Payroll cards (no separate setup page) ---------- */
+/* ---------- edit straight from the Estimated Payroll cards: one pencil per card edits every line in one go ---------- */
 function payVals(){
  const c=pcfg(),v={sal:D.p.sal||0,dpm:D.p.dpm||22,freq:c.freq,c1:c.c1,c2:c.c2,mode:'daily',nd:c.nd,otr:c.otr,rdr:c.rdr,holx:c.holx,tax:c.tax,other:c.other,wlag:c.po.wlag,pa_d:c.po.a.d,pa_m:c.po.a.m,pb_d:c.po.b.d,pb_m:c.po.b.m,ps_d:c.po.s.d,ps_m:c.po.s.m};
  if(c.unrec)v.unrec='on';
@@ -1159,52 +1173,63 @@ function payVals(){
  for(const k in v)v[k]=String(v[k]);
  return v;
 }
-const PE_T={basic:'Basic pay',nd:'Night differential',hol:'Regular holiday pay',ot:'Overtime',tax:'Withholding tax',other:'Other deductions',sched:'Pay schedule'};
+const PEM=['days','lvd','lva','hol','sph','ot','late','under','over'];
 function payEdit(key){
- const c=pcfg(),P=pAt(filt.pp||iso(new Date())),dpm=D.p.dpm||22,cm=CMPS.find(x=>x[0]===key),title=PE_T[key]||(cm&&cm[1]);if(!title)return;
- const n=(k,l,v,hint,x='')=>`<label>${l}<input name="${k}" type="number" min="0" step="any" value="${v}" ${x}>${hint?`<span class="hint">${hint}</span>`:''}</label>`;
- const s=(k,l,o,v)=>`<label>${l}<select name="${k}">${opts2(o,v)}</select></label>`;
- let body='',eff=true;
- if(key==='basic'){const d=D.p.sal?+(D.p.sal/dpm).toFixed(4):'';
-  body=`<p class="mu">You are paid per day. Basic pay = days paid × daily rate.</p>${n('daily','Daily rate (₱)',d,'Pay for one working day.')}${n('dpm','Paid days per month',dpm,`Used for the hourly rate (daily rate ÷ ${D.s.req||8} hours) and for monthly amounts.`,'min="1" max="31" step="1"')}${chk('unrec','Count work days with no record as worked',c.unrec)}<p class="hint">Keep this on to see your full expected pay in advance. Turn it off to pay only the days you recorded.</p>`}
- else if(key==='nd')body=n('nd','Night differential (%)',c.nd,'Extra pay for hours from 10 PM to 6 AM. Usual rate is 10%.');
- else if(key==='hol'){eff=true;const hd=((D.pay&&D.pay.hd)||{})[P.from]||'';
-  body=`<p class="mu">Days with “holiday” written in the note are counted for you. Add more here if needed.</p>${n('hd','Extra regular holidays worked in this cut-off',hd,'Only for the cut-off you are viewing.','min="0" step="1" placeholder="0"')}${n('holx','Extra pay on a regular holiday (%)',c.holx,'On top of the daily rate. Usual extra is 100%.')}`}
- else if(key==='ot')body=`${n('otr','Overtime rate (%)',c.otr,'Usual rate is 125%.')}${n('rdr','Rest day work rate (%)',c.rdr,'Usual rate is 130%.')}`;
- else if(key==='tax')body=n('tax','Withholding tax per cut-off (₱)',c.tax||'','Leave 0 if none.');
- else if(key==='other')body=n('other','Other deductions per cut-off (₱)',c.other||'','Loans, uniform and similar.');
- else if(cm){const o=c.cmp[key];
-  body=`<p class="hint">Per day: for each qualifying day. Per cut-off: once in every cut-off. Per month: one amount for the whole month, so it is never doubled.</p>${n(key+'_amt','Amount (₱)',o.amt||'','','placeholder="0"')}${s(key+'_freq','Frequency',CF,o.freq)}<div data-cf="${key}:day period" ${o.freq==='month'?'hidden':''}>${s(key+'_rule','Condition',RULES,o.rule)}</div><div data-cf="${key}:month" ${o.freq==='month'?'':'hidden'}>${s(key+'_t','Taken',TMS,o.t)}</div>`}
- else if(key==='sched'){const F=Object.assign({},FREQ);if(c.freq==='daily')F.daily='Every Day (old setting)';const po=c.po,pr=(k,l,r)=>`<div class="prow"><b>${l}</b><label>Day of month<input name="${k}_d" type="number" min="0" max="31" step="1" value="${r.d}"></label><label>In the<select name="${k}_m"><option value="0" ${r.m?'':'selected'}>same month as the cut-off ends</option><option value="1" ${r.m?'selected':''}>following month</option></select></label></div>`;
-  body=`${s('freq','Payroll schedule',F,c.freq)}
-  <div data-fr="specific" ${c.freq==='specific'?'':'hidden'}><div class="grid" style="grid-template-columns:1fr 1fr">${n('c1','1st cut-off day',c.c1,'Example: 2, 1, 5 or 10.','min="1" max="31" step="1"')}${n('c2','2nd cut-off day',c.c2>=31&&c.freq!=='specific'?'':c.c2,'Must be after the 1st.','min="1" max="31" step="1"')}</div></div>
-  <div data-fr="half specific" ${c.freq==='half'||c.freq==='specific'?'':'hidden'}><p class="hint">0 means the last day of the month. Philippine default: 1st to 15th is paid on the last day of the month, 16th to month end is paid on the 15th of the next month.</p>${pr('pa','1st cut-off paid on',po.a)}${pr('pb','2nd cut-off paid on',po.b)}</div>
-  <div data-fr="month quarter" ${c.freq==='month'||c.freq==='quarter'?'':'hidden'}>${pr('ps','Paid on',po.s)}</div>
-  <div data-fr="weekly" ${c.freq==='weekly'?'':'hidden'}>${n('wlag','Days after the week ends until payout',po.wlag,'0 to 14.','min="0" max="14" step="1"')}</div>`}
- const effh=eff&&key!=='hol'?`<label class="peff">Apply changes from<input type="date" name="eff" value="${P.full[0]}"><span class="hint">Pay before this date keeps its old numbers. Clear the date to change every cut-off after your last saved version. Your attendance is never touched.</span></label>`:'';
- sub(`<form id="payedit" data-k="${key}" autocomplete="off"><h2>${ico(D.p.sal||key==='basic'?'edit':'plus',20)} ${E(title)}</h2><div class="pebody">${body}</div>${effh}<div class="row mf"><button class="pri">${ico('check',16)} Save</button><button type="button" data-x="1">Cancel</button></div></form>`);
- const f=$('#payedit');if(f.freq)payShow(f);
+ const c=pcfg(),P=pAt(filt.pp||iso(new Date())),man=manOf(P.from),dpm=D.p.dpm||22;
+ const n=(k,l,v,hint,x='')=>`<label>${l}<input name="${k}" type="number" min="0" step="any" value="${v===undefined||v===null?'':v}" ${x}>${hint?`<span class="hint">${hint}</span>`:''}</label>`;
+ const mv=k=>hasN(man[k])?man[k]:'';
+ const cmpRow=k=>{const o=c.cmp[k],l=(CMPS.find(x=>x[0]===k)||[])[1];return`<div class="pe3"><b>${l}</b><label>Amount (₱)<input name="${k}_amt" type="number" min="0" step="any" value="${o.amt||''}" placeholder="0"></label><label>How often<select name="${k}_freq">${opts2(CF,o.freq)}</select></label><label data-cf="${k}:month" ${o.freq==='month'?'':'hidden'}>Taken<select name="${k}_t">${opts2(TMS,o.t)}</select></label></div>`};
+ let title,body='',eff=true;
+ if(key==='earn'){title='Edit earnings';
+  body=`<section><h4>Basic pay</h4><div class="pe2">${n('daily','Daily rate (₱)',D.p.sal?+(D.p.sal/dpm).toFixed(4):'','Pay for one working day.')}${n('days','Total days in this cut-off',mv('days'),'The base for every “per day” amount below. Leave empty to count it from your attendance.','min="0" step="any"')}</div>${chk('unrec','Count work days with no record as worked (when total days is empty)',c.unrec)}</section>
+  <section><h4>Leave with pay</h4><div class="pe2">${n('lvd','Days of leave',mv('lvd'),'','min="0" step="any"')}${n('lva','Amount per day (₱)',mv('lva'),'Empty means your daily rate.')}</div></section>
+  <section><h4>Holiday pay and overtime</h4><div class="pe2">${n('hol','Regular holiday pay (₱)',mv('hol'),'')}${n('sph','Special holiday pay (₱)',mv('sph'),'')}${n('ot','Overtime (₱)',mv('ot'),'')}</div><p class="hint">These three are the amounts for this cut-off only.</p></section>
+  <section><h4>Night differential and allowances</h4><p class="hint">“Per day” is multiplied by the total days above. “Per cut-off” is paid once. “Per month” is one amount for the month.</p>${['nd','rice','abonus','inc','comm','tenure'].map(cmpRow).join('')}</section>`}
+ else if(key==='dedu'){title='Edit deductions';
+  body=`<section><h4>Late, undertime and overbreak</h4><div class="pe2">${n('late','Late (₱)',mv('late'),'')}${n('under','Undertime (₱)',mv('under'),'')}${n('over','Overbreak (₱)',mv('over'),'')}</div><p class="hint">Amounts for this cut-off only.</p></section>
+  <section><h4>Contributions</h4>${['sss','ph','pi'].map(cmpRow).join('')}</section>
+  <section><h4>Other</h4><div class="pe2">${n('tax','Withholding tax per cut-off (₱)',c.tax||'','Leave empty if none.')}${n('other','Other deductions per cut-off (₱)',c.other||'','Loans, uniform and similar.')}</div></section>`}
+ else if(key==='pd'){title='Expected payout date';eff=false;const auto=payout({...P,cf:P.cf,full:P.full}),cur=(((D.pay&&D.pay.pd)||{})[P.full[0]])||'';
+  body=`<p class="mu">Coverage period: <b>${fd(P.from)}${P.from===P.to?'':' to '+fd(P.to)}</b></p><label>Payout date for this coverage period<input type="date" name="pd" value="${cur||auto}"></label><p class="hint">${cur?'You set this date yourself.':'This is the automatic date.'} The date stays with this coverage period only.</p>${cur?`<button type="button" data-pdclear="1">Use the automatic date</button>`:''}`}
+ else return;
+ const effh=eff?`<label class="peff">Apply rate and allowance changes from<input type="date" name="eff" value="${P.full[0]}"><span class="hint">Pay before this date keeps its old rates. Clear the date to change every cut-off after your last saved version. Amounts typed for a cut-off are never affected, and your attendance is never touched.</span></label>`:'';
+ sub(`<form id="payedit" data-k="${key}" autocomplete="off"><h2>${ico('edit',20)} ${title}</h2>${key==='pd'?'':`<p class="mu">${fd(P.from)}${P.from===P.to?'':' to '+fd(P.to)}</p>`}<div class="pebody">${body}</div>${effh}<div class="row mf"><button class="pri">${ico('check',16)} Save</button><button type="button" data-x="1">Cancel</button></div></form>`);
+ payShow($('#payedit'));
 }
 async function paySaveEdit(f){
- const key=f.dataset.k,fv=Object.fromEntries(new FormData(f)),v=payVals(),P=pAt(filt.pp||iso(new Date())),keepPP=filt.pp,bk=JSON.stringify([D.p.sal,D.p.dpm,D.pay]);
- let hdv=null;
- if(key==='basic'){const dpm=Math.min(31,Math.max(1,Math.floor(+fv.dpm)||22)),d=Math.max(0,+fv.daily||0);if(!d)return toast('Enter your daily rate.');v.dpm=dpm;v.sal=Math.round(d*dpm*100)/100;if(fv.unrec)v.unrec='on';else delete v.unrec}
- else if(key==='nd')v.nd=fv.nd;
- else if(key==='hol'){v.holx=fv.holx;hdv=Math.max(0,Math.floor(+fv.hd||0))}
- else if(key==='ot'){v.otr=fv.otr;v.rdr=fv.rdr}
- else if(key==='tax'||key==='other')v[key]=fv[key];
- else if(CMPS.some(x=>x[0]===key)){for(const q of['amt','freq','rule','t'])if(fv[key+'_'+q]!==undefined)v[key+'_'+q]=fv[key+'_'+q]}
- else if(key==='sched'){for(const q of['freq','c1','c2','wlag','pa_d','pa_m','pb_d','pb_m','ps_d','ps_m'])if(fv[q]!==undefined)v[q]=fv[q]}
+ const key=f.dataset.k,fv=Object.fromEntries(new FormData(f)),P=pAt(filt.pp||iso(new Date())),keepPP=filt.pp,bk=JSON.stringify([D.p.sal,D.p.dpm,D.pay]),restore=()=>{const o=JSON.parse(bk);D.p.sal=o[0];D.p.dpm=o[1];D.pay=o[2]};
+ if(key==='pd'){
+  if(!fv.pd||pDate(fv.pd)!==fv.pd)return toast('Enter a valid date.');
+  const pd={...((D.pay&&D.pay.pd)||{})};pd[P.full[0]]=fv.pd;D.pay={...(D.pay||{}),pd};
+  if(await save()){$('#sub').close();go(page);toast('Payout date saved')}else restore();return}
+ const v=payVals(),num=k=>{const x=fv[k];return x===undefined||x===''?'':+x},bad=PEM.concat(['tax','other','daily']).find(k=>fv[k]!==undefined&&fv[k]!==''&&!(+fv[k]>=0));
+ if(bad)return toast('Amounts and days cannot be negative.');
+ const man={};
+ if(key==='earn'){
+  const dpm=D.p.dpm||22,d=Math.max(0,+fv.daily||0);if(!d)return toast('Enter your daily rate.');
+  v.dpm=String(dpm);v.sal=String(Math.round(d*dpm*100)/100);if(fv.unrec)v.unrec='on';else delete v.unrec;
+  for(const k of['nd','rice','abonus','inc','comm','tenure'])for(const q of['amt','freq','t'])if(fv[k+'_'+q]!==undefined)v[k+'_'+q]=fv[k+'_'+q];
+  for(const k of['days','lvd','lva','hol','sph','ot'])man[k]=num(k);
+ }else{
+  for(const k of['sss','ph','pi'])for(const q of['amt','freq','t'])if(fv[k+'_'+q]!==undefined)v[k+'_'+q]=fv[k+'_'+q];
+  v.tax=fv.tax||'0';v.other=fv.other||'0';
+  for(const k of['late','under','over'])man[k]=num(k);
+ }
  v.eff=fv.eff||'';
  const err=savePay(v);filt.pp=keepPP;
- if(err){D.p.sal=JSON.parse(bk)[0];D.p.dpm=JSON.parse(bk)[1];D.pay=JSON.parse(bk)[2];return toast(err)}
- if(hdv!==null){D.pay.hd={...(D.pay.hd||{})};if(hdv)D.pay.hd[P.from]=hdv;else delete D.pay.hd[P.from]}
- if(await save()){$('#sub').close();go(page);toast('Saved')}
- else{const o=JSON.parse(bk);D.p.sal=o[0];D.p.dpm=o[1];D.pay=o[2]}
+ if(err){restore();return toast(err)}
+ const all={...((D.pay&&D.pay.man)||{})},cur={...(all[P.from]||{})};
+ for(const k in man){if(man[k]===''||man[k]===undefined)delete cur[k];else cur[k]=man[k]}
+ if(Object.keys(cur).length)all[P.from]=cur;else delete all[P.from];
+ D.pay.man=all;
+ if(await save()){$('#sub').close();go(page);toast('Saved')}else restore();
 }
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pe]');if(b&&b.dataset.pe)payEdit(b.dataset.pe)});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest&&e.target.closest('[data-pe]');if(b&&b.dataset.pe)return payEdit(b.dataset.pe);
+ if(e.target.closest&&e.target.closest('[data-pdclear]')){const P=pAt(filt.pp||iso(new Date())),pd={...((D.pay&&D.pay.pd)||{})};delete pd[P.full[0]];D.pay={...(D.pay||{}),pd};if(await save()){$('#sub').close();go(page);toast('Using the automatic payout date')}}
+});
 document.addEventListener('submit',e=>{if(e.target.id==='payedit'){e.preventDefault();paySaveEdit(e.target)}});
-document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('#payedit');if(f&&(e.target.name==='freq'||/_freq$/.test(e.target.name)))payShow(f)});
+document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('#payedit');if(f&&/_freq$/.test(e.target.name))payShow(f)});
 /* ---------- Payroll Overview: manually entered payday records. 13th Month reads the same records. ---------- */
 /* D.prec = { 'YYYY-MM': { p1:{b,c,d}, p2:{b,c,d}, u:lastEdited } }  (b basic pay, c commission, d deductions). One entry per month, so no duplicates.
    Months with nothing entered have no entry at all and count as zero. Nothing is copied from Estimated Payroll. */
