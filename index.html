@@ -1058,13 +1058,13 @@ const DEDU=[['late','Late'],['under','Undertime'],['over','Overbreak'],['sss','S
 const manOf=from=>((D.pay&&D.pay.man)||{})[from]||{};
 const hasN=v=>v!==undefined&&v!==null&&v!==''&&isFinite(+v);
 function payCalc(P,RM){
- const c=P.cf,from=P.from,to=P.to,hd=(D.pay&&D.pay.hd)||{},sal=c.sal!==undefined?c.sal:(D.p.sal||0),dpm=c.dpm||D.p.dpm||22,daily=sal/dpm,hourly=daily/(D.s.req||8),mm=hourly/60,fx=false,man=manOf(from),p=c.freq,pm=ppm(p,dpm),F=P.frac,
+ const c=P.cf,from=P.from,to=P.to,hd=(D.pay&&D.pay.hd)||{},sal=c.sal!==undefined?c.sal:(D.p.sal||0),dpm=c.dpm||D.p.dpm||22,daily=hasN(manOf(from).daily)?+manOf(from).daily:sal/dpm,hourly=daily/(D.s.req||8),mm=hourly/60,fx=false,man=manOf(from),p=c.freq,pm=ppm(p,dpm),F=P.frac,
   t={worked:0,absent:0,unrec:0,leave:0,paidoff:0,sched:0,late:0,lateDays:0,clean:0,under:0,over:0,ot:0,rd:0,nd:0,hol:0,m1:0,mL:0};
  for(let d=from;d<=to;d=addDays(d,1)){
   const dt=day(d),sc=D.s.days.includes(dt.getDay()),v=RM[d];
   if(dt.getDate()===1)t.m1++;if(new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1).getDate()===1)t.mL++;
   if(sc)t.sched++;
-  if(!v){if(sc){if(c.unrec){t.worked++;t.clean++}else t.unrec++}continue}
+  if(!v){if(sc){if(manOf(from).unrec??c.unrec){t.worked++;t.clean++}else t.unrec++}continue}
   const st=v.st,x=v.x;
   if(UNPAID.includes(st)){if(sc)t.absent++}
   else if(st==='LEAVE W/PAY')t.leave++;
@@ -1085,7 +1085,7 @@ function payCalc(P,RM){
  e.ot=+man.ot||0;en.ot=e.ot?'Amount you entered':'Not set';
  /* every allowance, bonus and contribution has its own amount and its own frequency */
  const cmp=k=>{
-  const o=(c.cmp||{})[k]||{},a=+o.amt||0; // older saved setups may not have every itemif(!a)return[0,'Not set. Tap the pencil to add it.'];
+  const o=(man.cmp||{})[k]||(c.cmp||{})[k]||{},a=+o.amt||0; // older saved setups may not have every itemif(!a)return[0,'Not set. Tap the pencil to add it.'];
   if(o.freq==='day'){const n=!auto?days:o.rule==='any'?t.sched:o.rule==='clean'?t.clean:t.worked,lab=!auto?'total days':{any:'scheduled days',worked:'days worked',clean:'on-time days'}[o.rule]||'days';return[n*a,`${n} ${lab} × ${money(a)} per day`]}
   if(o.freq==='period'){const ok=o.rule==='clean'?(t.lateDays===0&&unpaid===0):o.rule==='worked'?t.worked>0:true;return[ok?a*F:0,ok?`${money(a)} once per cut-off${F<1?' (prorated)':''}`:'Not earned: '+(o.rule==='clean'?'late or absent in this cut-off':'no days worked')]}
   if(o.t==='last'||o.t==='first'){const n=o.t==='last'?t.mL:t.m1;return[n*a,n?`${money(a)} monthly, taken here (${o.t==='last'?'month end':'1st of the month'} falls in this cut-off)`:`Not taken in this cut-off. It is taken on the cut-off with the ${o.t==='last'?'month end':'1st of the month'}.`]}
@@ -1094,7 +1094,7 @@ function payCalc(P,RM){
  for(const[k,,w]of CMPS){const[v,n]=cmp(k);(w==='e'?e:d)[k]=v;(w==='e'?en:dn)[k]=n}
  d.absent=0;
  d.late=+man.late||0;dn.late=d.late?'Amount you entered':'Not set';d.under=+man.under||0;dn.under=d.under?'Amount you entered':'Not set';d.over=+man.over||0;dn.over=d.over?'Amount you entered':'Not set';
- d.tax=+c.tax||0;dn.tax=d.tax?'Fixed amount per cut-off':'Not set';d.other=+c.other||0;dn.other=d.other?'Fixed amount per cut-off':'Not set';
+ d.tax=hasN(man.tax)?+man.tax:+c.tax||0;dn.tax=d.tax?'Fixed amount per cut-off':'Not set';d.other=hasN(man.other)?+man.other:+c.other||0;dn.other=d.other?'Fixed amount per cut-off':'Not set';
  const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),gross=sum(e),ded=sum(d);
  return{from,to,P,e,en,d,dn,gross,ded,net:gross-ded,t,hol,hourly,daily,pay:payout(P),b13:Math.max(0,(fx?e.basic-d.absent:e.basic+e.leave+e.paidoff)-d.late-d.under-d.over),basic:e.basic,comm:e.comm,add:gross-e.basic-e.comm};
 }
@@ -2602,12 +2602,14 @@ const line=(label,hint,inputs)=>`<div class="prl"><div class="prm"><b>${label}</
 const box=(name,value,label)=>`<input name="${name}" type="number" min="0" step="any" inputmode="decimal" value="${value??''}" placeholder="0.00" aria-label="${label}">`;
 
 function editor(key){
- const c=pcfg(),P=pAt(filt.pp||iso(new Date())),man=manOf(P.from),m=k=>hasN(man[k])?man[k]:'',dpm=D.p.dpm||22;
+ const P=pAt(filt.pp||iso(new Date())),man=manOf(P.from),m=k=>hasN(man[k])?man[k]:'',dpm=P.cf.dpm||D.p.dpm||22,sal=P.cf.sal!==undefined?P.cf.sal:D.p.sal,locked=isLocked(P);
+ const c={unrec:man.unrec??P.cf.unrec,tax:man.tax??P.cf.tax,other:man.other??P.cf.other,cmp:{}};
+ for(const[k]of CMPS)c.cmp[k]={...CBASE()[k],amt:0,...(P.cf.cmp||{})[k],...(man.cmp||{})[k]};
  const typed=(k,l,hint='This cut-off only')=>line(l,hint,box(k,m(k),l));
  const comp=k=>{const o=c.cmp[k],l=CMPS.find(x=>x[0]===k)[1];
   return line(l,'Amount and how often',box(k+'_amt',o.amt||'',l)+`<select name="${k}_freq" aria-label="${l} frequency">${opts2(CF,o.freq)}</select><span data-cf="${k}:month" ${o.freq==='month'?'':'hidden'}><select name="${k}_t" aria-label="${l} taken on">${opts2(TMS,o.t)}</select></span>`)};
  const rows=key==='earn'
-  ?line('Daily rate','Pay for one working day',box('daily',D.p.sal?+(D.p.sal/dpm).toFixed(4):'','Daily rate'))
+  ?line('Daily rate','Pay for one working day',box('daily',hasN(man.daily)?man.daily:sal?+(sal/dpm).toFixed(4):'','Daily rate'))
    +line('Total days','Empty = counted from attendance',box('days',m('days'),'Total days'))
    +line('Leave with pay','Days, then amount per day',box('lvd',m('lvd'),'Leave days')+box('lva',m('lva'),'Leave amount per day'))
    +comp('nd')+typed('hol','Regular holiday pay')+typed('sph','Special holiday pay')+typed('ot','Overtime')
@@ -2618,7 +2620,21 @@ function editor(key){
    +line('Withholding tax','Every cut-off',box('tax',c.tax||'','Withholding tax'))
    +line('Other deductions','Every cut-off',box('other',c.other||'','Other deductions'));
  return`<form id="payedit" class="pxf" data-k="${key}" autocomplete="off"><div class="prls">${rows}</div>
- <div class="pxfoot"><label>Apply rate changes from<input type="date" name="eff" value="${P.full[0]}"></label><button class="pri">Save</button><button type="button" data-pxcancel>Cancel</button></div></form>`;
+ <div class="pxfoot">${locked?'<label>Saves to this cut-off only</label>':`<label>Apply rate changes from<input type="date" name="eff" value="${P.full[0]}"></label>`}<button class="pri">Save</button><button type="button" data-pxcancel>Cancel</button></div></form>`;
+}
+
+const isLocked=P=>((D.pay&&D.pay.hist)||[]).some(h=>P.to<=h.upto);
+
+/* older cut-off: keep everything with that cut-off, leave the current setup alone */
+async function saveOld(f,P){
+ const v=Object.fromEntries(new FormData(f)),all={...((D.pay&&D.pay.man)||{})},cur={...all[P.from]},old=D.pay;
+ const keys=f.dataset.k==='earn'?['daily','days','lvd','lva','hol','sph','ot']:['late','under','over','tax','other'];
+ for(const k of keys){if(v[k]==='')delete cur[k];else cur[k]=+v[k];if(v[k]===''&&(k==='tax'||k==='other'))cur[k]=0}
+ if(f.dataset.k==='earn')cur.unrec=!!v.unrec;
+ cur.cmp={...cur.cmp};
+ for(const[k]of CMPS)if(v[k+'_amt']!==undefined)cur.cmp[k]={...CBASE()[k],...(P.cf.cmp||{})[k],...cur.cmp[k],amt:+v[k+'_amt']||0,freq:v[k+'_freq'],t:v[k+'_t']};
+ all[P.from]=cur;D.pay={...D.pay,man:all};
+ if(await save()){go('Payroll');toast('Saved to this cut-off')}else D.pay=old;
 }
 
 payView=function(all){
@@ -2649,7 +2665,7 @@ document.addEventListener('submit',async e=>{
  if(e.target.id!=='payedit')return;
  e.preventDefault();e.stopImmediatePropagation();
  const f=e.target,key=filt.pe;filt.pe='';
- try{await paySaveEdit(f)}catch(x){toast('Not saved: '+x.message)}
+ try{const P=pAt(filt.pp||iso(new Date()));await(isLocked(P)?saveOld(f,P):paySaveEdit(f))}catch(x){toast('Not saved: '+x.message)}
  if(f.isConnected)filt.pe=key;
 },true);
 
