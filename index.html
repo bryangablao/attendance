@@ -1085,6 +1085,7 @@ function payCalc(P,RM){
  e.ot=+man.ot||0;en.ot=e.ot?'Amount you entered':'Not set';
  /* every allowance, bonus and contribution has its own amount and its own frequency */
  const cmp=k=>{
+  const x=(man.cmp||{})[k];if(['sss','ph','pi','rice'].includes(k)&&x&&x.freq==='period'&&x.rule==='any')return[+x.amt||0,+x.amt?'Amount you entered for this cut-off':'Not set'];
   const o=(man.cmp||{})[k]||(c.cmp||{})[k]||{},a=+o.amt||0; // older saved setups may not have every itemif(!a)return[0,'Not set. Tap the pencil to add it.'];
   if(o.freq==='day'){const n=!auto?days:o.rule==='any'?t.sched:o.rule==='clean'?t.clean:t.worked,lab=!auto?'total days':{any:'scheduled days',worked:'days worked',clean:'on-time days'}[o.rule]||'days';return[n*a,`${n} ${lab} × ${money(a)} per day`]}
   if(o.freq==='period'){const ok=o.rule==='clean'?(t.lateDays===0&&unpaid===0):o.rule==='worked'?t.worked>0:true;return[ok?a*F:0,ok?`${money(a)} once per cut-off${F<1?' (prorated)':''}`:'Not earned: '+(o.rule==='clean'?'late or absent in this cut-off':'no days worked')]}
@@ -2606,9 +2607,11 @@ function editor(key){
  const c={unrec:man.unrec??P.cf.unrec,tax:man.tax??P.cf.tax,other:man.other??P.cf.other,cmp:{}};
  for(const[k]of CMPS)c.cmp[k]={...CBASE()[k],amt:0,...(P.cf.cmp||{})[k],...(man.cmp||{})[k]};
  const typed=(k,l,hint='This cut-off only')=>line(l,hint,box(k,m(k),l));
+ const RM={};rows().forEach(v=>RM[v.d]=v);const R=payCalc(P,RM);
  const comp=k=>{const o=c.cmp[k],l=CMPS.find(x=>x[0]===k)[1];
+  if(['sss','ph','pi','rice'].includes(k)){const a=+((k==='rice'?R.e:R.d)[k]||0).toFixed(2);return line(l,'Exact amount for this cut-off',box('exact_'+k,a||'',l))}
   return line(l,'Amount and how often',box(k+'_amt',o.amt||'',l)+`<select name="${k}_freq" aria-label="${l} frequency">${opts2(CF,o.freq)}</select><span data-cf="${k}:month" ${o.freq==='month'?'':'hidden'}><select name="${k}_t" aria-label="${l} taken on">${opts2(TMS,o.t)}</select></span>`)};
- const rows=key==='earn'
+ const lines=key==='earn'
   ?line('Daily rate','Pay for one working day',box('daily',hasN(man.daily)?man.daily:sal?+(sal/dpm).toFixed(4):'','Daily rate'))
    +line('Total days','Empty = counted from attendance',box('days',m('days'),'Total days'))
    +line('Leave with pay','Days, then amount per day',box('lvd',m('lvd'),'Leave days')+box('lva',m('lva'),'Leave amount per day'))
@@ -2619,7 +2622,7 @@ function editor(key){
    +['sss','ph','pi'].map(comp).join('')
    +line('Withholding tax','Every cut-off',box('tax',c.tax||'','Withholding tax'))
    +line('Other deductions','Every cut-off',box('other',c.other||'','Other deductions'));
- return`<form id="payedit" class="pxf" data-k="${key}" autocomplete="off"><div class="prls">${rows}</div>
+ return`<form id="payedit" class="pxf" data-k="${key}" autocomplete="off"><div class="prls">${lines}</div>
  <div class="pxfoot">${locked?'<label>Saves to this cut-off only</label>':`<label>Apply rate changes from<input type="date" name="eff" value="${P.full[0]}"></label>`}<button class="pri">Save</button><button type="button" data-pxcancel>Cancel</button></div></form>`;
 }
 
@@ -2665,8 +2668,14 @@ document.addEventListener('submit',async e=>{
  if(e.target.id!=='payedit')return;
  e.preventDefault();e.stopImmediatePropagation();
  const f=e.target,key=filt.pe;filt.pe='';
- try{const P=pAt(filt.pp||iso(new Date()));await(isLocked(P)?saveOld(f,P):paySaveEdit(f))}catch(x){toast('Not saved: '+x.message)}
- if(f.isConnected)filt.pe=key;
+ const before=D.pay;
+ try{const P=pAt(filt.pp||iso(new Date()));
+  const changed=[...f.querySelectorAll('[name^=exact_]')].filter(i=>i.value!==i.defaultValue);
+  if(changed.length){const all={...((D.pay&&D.pay.man)||{})},cur={...all[P.from]};cur.cmp={...cur.cmp};
+   for(const i of changed)cur.cmp[i.name.slice(6)]={amt:Math.max(0,+i.value||0),freq:'period',rule:'any',t:'even'};
+   all[P.from]=cur;D.pay={...D.pay,man:all}}
+  await(isLocked(P)?saveOld(f,P):paySaveEdit(f))}catch(x){toast('Not saved: '+x.message)}
+ if(f.isConnected){filt.pe=key;D.pay=before}
 },true);
 
 document.addEventListener('change',async e=>{
