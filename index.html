@@ -1085,7 +1085,7 @@ function payCalc(P,RM){
  e.ot=+man.ot||0;en.ot=e.ot?'Amount you entered':'Not set';
  /* every allowance, bonus and contribution has its own amount and its own frequency */
  const cmp=k=>{
-  const o=c.cmp[k],a=+o.amt||0;if(!a)return[0,'Not set. Tap the pencil to add it.'];
+  const o=(c.cmp||{})[k]||{},a=+o.amt||0; // older saved setups may not have every itemif(!a)return[0,'Not set. Tap the pencil to add it.'];
   if(o.freq==='day'){const n=!auto?days:o.rule==='any'?t.sched:o.rule==='clean'?t.clean:t.worked,lab=!auto?'total days':{any:'scheduled days',worked:'days worked',clean:'on-time days'}[o.rule]||'days';return[n*a,`${n} ${lab} × ${money(a)} per day`]}
   if(o.freq==='period'){const ok=o.rule==='clean'?(t.lateDays===0&&unpaid===0):o.rule==='worked'?t.worked>0:true;return[ok?a*F:0,ok?`${money(a)} once per cut-off${F<1?' (prorated)':''}`:'Not earned: '+(o.rule==='clean'?'late or absent in this cut-off':'no days worked')]}
   if(o.t==='last'||o.t==='first'){const n=o.t==='last'?t.mL:t.m1;return[n*a,n?`${money(a)} monthly, taken here (${o.t==='last'?'month end':'1st of the month'} falls in this cut-off)`:`Not taken in this cut-off. It is taken on the cut-off with the ${o.t==='last'?'month end':'1st of the month'}.`]}
@@ -2587,7 +2587,6 @@ if(fb)fb.auth.onAuthStateChanged(u=>{if(busy)return;if(u)enter(u);else if(U){lea
 <style>
 #view .chips button,#view .banner button,#view .banner input,#view .banner select,#view .pcard button{position:relative;z-index:32;pointer-events:auto}
 .pxd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pxd input{font-weight:700}
-.pxsel{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;font-size:13px;color:var(--mu)}
 .pxf .prl{flex-wrap:wrap}.pxin{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .pxf .pxin input{width:120px;text-align:right}.pxf select{font-size:13px}
 .pxfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 16px;border-top:2px solid var(--em)}
@@ -2634,10 +2633,6 @@ payView=function(all){
   wrap.querySelector('span').innerHTML=`<small>Expected payout date</small><span class="pxd"><input type="date" data-pxdate value="${payout(P)}" aria-label="Expected payout date">${set?'<button type="button" data-pxauto>Use automatic date</button>':''}</span>`;
   pen.remove()}
 
- /* every cut-off of the year, with its payout date */
- const list=periodsIn(+P.to.slice(0,4));
- hero.querySelector('.row').insertAdjacentHTML('afterend',`<div class="pxsel"><label class="inl">All cut-offs<select data-pxpick>${list.map(q=>`<option value="${q.from}" ${q.from===P.from?'selected':''}>${fd(q.from)} to ${fd(q.to)} · paid ${fd(payout(q))}</option>`).join('')}</select></label></div>`);
-
  /* edit mode inside the card, no pop-up */
  const key=filt.pe,card=key&&root.querySelector(key==='earn'?'.pcard.earn':'.pcard.dedu');
  if(card){card.querySelector('.prls').remove();card.querySelector('.pnet')?.remove();card.querySelector('[data-pe]').remove();card.insertAdjacentHTML('beforeend',editor(key))}
@@ -2660,7 +2655,6 @@ document.addEventListener('submit',async e=>{
 
 document.addEventListener('change',async e=>{
  const t=e.target;
- if(t.matches('[data-pxpick]')){filt.pp=t.value;filt.pe='';go('Payroll')}
  if(t.matches('[data-pxdate]')){
   const P=pAt(filt.pp||iso(new Date())),pd={...((D.pay&&D.pay.pd)||{})};
   if(t.value)pd[P.full[0]]=t.value;else delete pd[P.full[0]];
@@ -2683,6 +2677,7 @@ window.addEventListener('click',async e=>{
   if(b.id==='print')return print();
   if(x.pe)return payEdit(x.pe);
   if('pxauto' in x){const pd={...((D.pay&&D.pay.pd)||{})};delete pd[P.full[0]];D.pay={...D.pay,pd};if(!await save())return}
+  if(x.pn==='0'&&P.from===pAt(iso(new Date())).from)toast('You are already on the current cut-off');
   if(x.pn!==undefined)filt.pp=x.pn==='0'?iso(new Date()):+x.pn>0?addDays(P.to,1):addDays(P.from,-1);
   if(x.fb)filt.pt=x.fb.slice(3);
   filt.pe='';go('Payroll');
