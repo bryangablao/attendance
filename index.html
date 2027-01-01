@@ -672,6 +672,70 @@ button.rtile{justify-items:start;align-content:start;justify-content:stretch;tex
  .mbx.det .mbl{display:none}.mbx:not(.det) .mbr{display:none}.mbback{display:inline-grid}
  .mbm{max-height:50vh}
 }
+/* ---- title shapes and borders ---- */
+@property --ba{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --tbc{syntax:'<color>';inherits:true;initial-value:#ffffff}
+.tchip{padding:calc(var(--py,3px) + var(--bp,0px)) calc(var(--px,10px) + var(--bp,0px));box-sizing:border-box}
+.tchip-w{display:inline-flex;max-width:100%;vertical-align:middle}
+.tchip-w.wa{animation:tbca 3s ease-in-out infinite}
+@keyframes tbca{0%,100%{--tbc:var(--bc1)}50%{--tbc:var(--bc2)}}
+@keyframes tba{to{--ba:360deg}}
+.tring{position:absolute;inset:0;border-radius:inherit;padding:var(--bw,2px);background:var(--rg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.tring.ta{background:conic-gradient(from var(--ba),var(--c1),var(--c2),var(--c1));animation:tba 3s linear infinite}
+.tchip.shp-rect{--py:4px;--px:12px}
+.tchip.shp-circle{aspect-ratio:1/1;justify-content:center;text-align:center;white-space:normal;max-width:104px;min-width:44px;--py:8px;--px:8px;flex-direction:column;gap:0;line-height:1.15}
+.tchip.shp-circle .tn{max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.tchip.shp-oval{--py:5px;--px:20px}
+.tchip.shp-capsule{--py:6px;--px:20px}
+.tchip.shp-dround{--py:4px;--px:16px}
+.tchip.shp-custom{--py:4px;--px:14px}
+.tchip.shp-skew{transform:skewX(-14deg);--px:14px}
+.tchip.shp-skew .tn,.tchip.shp-skew .te{display:inline-block;transform:skewX(14deg)}
+.tchip.shp-ticket{--px:16px;-webkit-mask:radial-gradient(circle 5px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 5px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+.tchip.shp-hex{clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);--px:18px;--py:4px}
+.tchip.shp-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);--px:26px;--py:9px}
+.tchip.shp-shield{clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%);--px:16px;--py:4px;padding-bottom:calc(var(--py,3px) + 8px)}
+.tchip.shp-ribbon{clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%);--px:20px;--py:4px}
+.tchip.shp-tag{clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%);--px:10px;padding-right:calc(var(--px) + 10px)}
+.tchip.shp-bubble{clip-path:polygon(0 0,100% 0,100% 76%,28% 76%,14% 100%,16% 76%,0 76%);--py:4px;padding-bottom:calc(var(--py,3px) + 8px)}
+.tchip.shp-cut{clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);--px:14px}
+.tchip.shp-circle .te{font-size:16px}
+/* ---- Hall of Fame ---- */
+.hofw{container-type:inline-size;width:100%;--pw:clamp(118px,40cqw,214px)}
+.hsub{text-align:center;margin:0 0 6px}
+.hof{display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0 4px;background:radial-gradient(60% 40% at 50% 0,color-mix(in srgb,#ffd166 16%,transparent),transparent)}
+.hrow{display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--pw)*.16);width:100%}
+.hrow.s2{transform:translateX(calc(var(--pw)*-.2))}.hrow.s4{transform:translateX(calc(var(--pw)*.2))}.hrow.s6{transform:translateX(calc(var(--pw)*-.2))}
+.hrow.n2 .hc:first-child{margin-bottom:calc(var(--pw)*.12)}.hrow.n2 .hc:last-child{margin-bottom:0}
+.hc{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:5px;width:var(--pw);min-width:0;cursor:pointer;text-align:center;padding-top:6px;animation:hofin .6s ease both}
+.hc.bad{cursor:default;opacity:.7}
+.hc:focus-visible{outline:2px solid var(--pri,#3b82f6);outline-offset:3px;border-radius:12px}
+.hrow.s1 .hc{animation-delay:.08s}.hrow.s3 .hc{animation-delay:.16s}.hrow.s5 .hc{animation-delay:.24s}.hrow.s6 .hc{animation-delay:.32s}
+@keyframes hofin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hav{position:relative;width:clamp(54px,calc(var(--pw)*.42),84px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#475569,#1e293b);color:#fff;font-size:22px;border:3px solid var(--rc,#64748b);box-shadow:0 0 0 3px color-mix(in srgb,var(--rc,#64748b) 25%,transparent),0 6px 16px rgba(0,0,0,.28);transition:transform .2s}
+.hav img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.hc:hover .hav{transform:scale(1.06)}
+.hcrown{position:absolute;top:-18px;left:50%;transform:translateX(-50%);color:#ffd166;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.hnm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--tx,inherit)}
+.htt{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:100%;min-height:22px}.htt .tchip{max-width:100%}
+.hpl{position:relative;width:78%;height:var(--h);margin-top:4px;border-radius:6px 6px 2px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:var(--rt,#fff);
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 3px,transparent 3px 11px),linear-gradient(180deg,var(--r1,#64748b),var(--r2,#334155));border:1px solid var(--rc,#64748b);box-shadow:0 10px 18px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.08)}
+.hpl::before{content:'';position:absolute;left:-7%;right:-7%;top:-9px;height:11px;border-radius:5px;background:linear-gradient(180deg,var(--r1,#64748b),var(--r2,#334155));border:1px solid var(--rc,#64748b)}
+.hpl::after{content:'';position:absolute;left:-5%;right:-5%;bottom:-6px;height:7px;border-radius:3px;background:var(--r2,#334155);border:1px solid var(--rc,#64748b)}
+.hpl em{font-style:normal;font-weight:800;font-size:clamp(22px,calc(var(--pw)*.2),38px);line-height:1;text-shadow:0 2px 4px rgba(0,0,0,.45)}.hpl small{font-size:9px;letter-spacing:2px;opacity:.85}
+.hc.r1{--rc:#ffd166;--r1:#f6c445;--r2:#a8741a;--rt:#3a2605}.hc.r1 .hpl{box-shadow:0 0 22px rgba(255,209,102,.55),0 10px 18px rgba(0,0,0,.3);animation:hofglow 3s ease-in-out infinite}
+.hc.r2{--rc:#cbd5e1;--r1:#d9e0ea;--r2:#8392a7;--rt:#1e293b}.hc.r3{--rc:#d98a4b;--r1:#d9954f;--r2:#8a4f20;--rt:#2b1405}
+.hc.rx{--rc:#5b7aa6;--r1:#4a6892;--r2:#27384f}
+@keyframes hofglow{50%{box-shadow:0 0 32px rgba(255,209,102,.8),0 10px 18px rgba(0,0,0,.3)}}
+@media(prefers-reduced-motion:reduce){.hc,.hc.r1 .hpl{animation:none!important}.hav{transition:none}}
+.hpf{display:grid;justify-items:center;gap:10px;padding:6px 0 12px}.hav.big{width:96px;font-size:34px}
+.hslots{display:grid;gap:8px;margin:12px 0}
+.hs{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}.hs.sel{border-color:var(--pri,#3b82f6);box-shadow:0 0 0 2px color-mix(in srgb,var(--pri,#3b82f6) 25%,transparent)}.hs.warn{border-color:#e5484d}
+.hs .hn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);flex:none}
+.hs .hw{flex:1;min-width:140px;display:grid;gap:3px}.hs .hb{display:flex;gap:6px;flex-wrap:wrap}
+.hact{align-items:center;gap:8px;flex-wrap:wrap}.hact .mu{margin-right:auto}
+.hres{display:grid;gap:6px;max-height:340px;overflow:auto;margin-top:8px}.hr1{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:10px}.hr1 div{display:grid;min-width:0}.hr1 small{overflow:hidden;text-overflow:ellipsis}
+@container view (max-width:560px){.hrow{gap:calc(var(--pw)*.1)}.hnm{font-size:13px}}
 
 </style>
 </head>
@@ -945,7 +1009,7 @@ const addDays=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
 const dow=s=>day(s).toLocaleString('en',{weekday:'short'});
 const mins=m=>m>=60?`${Math.floor(m/60)}h ${Math.round(m%60)}m`:`${Math.round(m)}m`;
 const MONTHS=Array.from({length:12},(_,i)=>new Date(2000,i,1).toLocaleString('en',{month:'long'}));
-const GROUPS=[['Daily use',['Dashboard','Calendar','Records','Notes']],['Reports & pay',['Reports','Payroll']],['Setup',['Company','Settings','Admin Panel']],['Data',['Import / Export']],['Account',['My Profile','Help Center','Contact Support','Logout']]];
+const GROUPS=[['Daily use',['Dashboard','Calendar','Records','Notes','Hall of Fame']],['Reports & pay',['Reports','Payroll']],['Setup',['Company','Settings','Admin Panel']],['Data',['Import / Export']],['Account',['My Profile','Help Center','Contact Support','Logout']]];
 const DESC={
  Calendar:['See the whole month at a glance. Every day is color-coded by its status. Click a day to add or fix it.',['Use ‹ and › to change the month (« » change the year).','Click any date to enter check in, break and check out.','Scroll down for the Year overview and click a month to jump to it.']],
  Records:['A searchable list of every day you saved. Use the filters to find a date or status, then edit or delete it.',['Pick a date, month, year or status to narrow the list.','Press Edit to fix a day, or Delete to remove it.','Press Add record to enter a new day.']],
@@ -967,6 +1031,7 @@ DESC['Admin Panel']=['Manage accounts, titles and the scrolling news bar. Only t
 DESC.Settings=['Everything you can change about the app and your account, in one place.',['General: light or dark look, time and date format, default status.','Schedule: your shift times, working days and rest days.','Personal Information: edit your details with Edit, Save changes and Cancel.','Profile: write your bio and see your titles.','Account & Security: change password, get a reset link, manage your Notes PIN.','Privacy: hide your birthday or online status.']];
 DESC['Contact Support']=['Write to the support team. They reply in the same place.',['Type your message and press Send, or Ctrl+Enter.','Add one photo with Add photo. It is shrunk to a small size first.','Replies from support appear below your messages.']];
 DESC['Help Center']=['What each account type is, where it sits in the hierarchy and what it can and cannot do.',['Tap a type in the hierarchy to open its card.','Your own account type is highlighted.','This page only explains. It never changes anyone\u2019s permissions.']];
+DESC['Hall of Fame']=['The 10 people chosen by the Owner and Co-Owner, standing on their own pillars.',['Rank 1 stands highest, then the pillars step down to rank 10.','Tap a pillar to see that person’s picture, account type and titles.','Pictures and titles update when people change them.']];
 
 const phead=p=>`<div class="phead"><h2>${p}</h2>${DESC[p]?`<button class="qm" data-how="${p}" title="How does this page work?" aria-label="How does this page work?">?</button>`:''}</div>`;
 
@@ -1402,9 +1467,10 @@ const tenure=c=>{const a=c.hired||c.start,b=c.active?iso(new Date()):c.end;retur
 
 function ask(title,text,yes='Confirm',no='Cancel'){return new Promise(done=>{const d=$('#ask');d.innerHTML=`<h2>${E(title)}</h2><p class="mu">${E(text)}</p><form method="dialog" class="row"><button value="no">${no}</button><button value="yes" class="pri">${yes}</button></form>`;d.returnValue='';d.onclose=()=>done(d.returnValue==='yes');d.showModal()})}
 const PAGES=GROUPS.flatMap(g=>g[1]);
-const NAV={'Contact Support':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>','Help Center':'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>','Admin Panel':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',Notes:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',Company:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>','13th Month':'<path d="M12 3v18M16 7h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8"/>',Dashboard:'<path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/>',Calendar:'<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>',Records:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',Schedule:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',Reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',Payroll:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/>','Import / Export':'<path d="M8 4v14l-4-4M16 20V6l4 4"/>',Settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','My Profile':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',Logout:'<path d="M10 4H4v16h6M16 8l4 4-4 4M20 12H9"/>'};
+const NAV={'Hall of Fame':'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>','Contact Support':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>','Help Center':'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>','Admin Panel':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',Notes:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',Company:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>','13th Month':'<path d="M12 3v18M16 7h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8"/>',Dashboard:'<path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/>',Calendar:'<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>',Records:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',Schedule:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',Reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',Payroll:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/>','Import / Export':'<path d="M8 4v14l-4-4M16 20V6l4 4"/>',Settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','My Profile':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',Logout:'<path d="M10 4H4v16h6M16 8l4 4-4 4M20 12H9"/>'};
 function go(p){
  try{mailRoute(p)}catch(e){}
+ try{hofRoute(p)}catch(e){}
  if(p==='Schedule'){filt.st='sch';p='Settings'}
  if(p==='Help'){p='Help Center'}
  try{thApply()}catch(e){}
@@ -1436,6 +1502,7 @@ function go(p){
  if(p==='Payroll')h+=payView(all);
  if(p==='Admin Panel')h+=adminView();
  if(p==='Help Center')h+=helpView();
+ if(p==='Hall of Fame')h+=hofView();
  if(p==='Contact Support')h+=supView();
  if(p==='Settings')h+=settingsView();
  if(p==='My Profile')h+=profView(all);
@@ -1613,7 +1680,7 @@ $('#app').onclick=async e=>{
  if(x.mq)return mqAct(x.mq,x.id);
  if(x.pedit)return pEdit(true);
  if(x.tt)return ttAct(x.tt,x.id);
- if(x.emo!==undefined){const f=$('#ttf');if(f){f.e.value=x.emo;ttSync()}return}
+ if(x.emo!==undefined){const f=$('#ttf');if(f){if(x.emo===''){f.e.value=''}else{const el=(window.TTLAST&&f.contains(TTLAST)&&TTLAST)||f.n,st=el.selectionStart==null?el.value.length:el.selectionStart,en=el.selectionEnd==null?st:el.selectionEnd,v=el.value.slice(0,st)+x.emo+el.value.slice(en);if([...v].length<=+el.maxLength||el.maxLength<0){el.value=v;el.focus();const pos=st+x.emo.length;try{el.setSelectionRange(pos,pos)}catch(e){}}}ttSync()}return}
  if(x.bm!==undefined){filt.bm=x.bm==='1';if(!filt.bm)filt.bs=[];return go(page)}
  if(x.bsel){filt.bs=filt.bs||[];const i=filt.bs.indexOf(x.bsel);i<0?filt.bs.push(x.bsel):filt.bs.splice(i,1);return go(page)}
  if(x.ba){const key=iso(cur).slice(0,7),n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate(),all=Array.from({length:n},(_,i)=>`${key}-${String(i+1).padStart(2,'0')}`);
@@ -1768,12 +1835,12 @@ async function loadPeople(force){
  if(PEOPLE.length&&!force)return drawAdmin();
  try{PEOPLE=(await fb.col().get()).docs.map(x=>({id:x.id,...x.data()}));drawAdmin()}catch(e){const el=$('#adm2');if(el)el.innerHTML=`<p class="err">Could not load accounts: ${E(e.message)}</p>`}
 }
-const ADM_TABS=[['dash','Dashboard','layers','Overview of your community'],['acc','Account Management','users','Accounts, roles and titles'],['ti','Titles','award','Create and style titles'],['mq','Marquee News & Updates','bell','Scrolling announcements'],['th','Themes','palette','Seasonal backgrounds & effects'],['mail','Mailbox','mail','Messages from users']];
+const ADM_TABS=[['dash','Dashboard','layers','Overview of your community'],['acc','Account Management','users','Accounts, roles and titles'],['ti','Titles','award','Create and style titles'],['mq','Marquee News & Updates','bell','Scrolling announcements'],['th','Themes','palette','Seasonal backgrounds & effects'],['mail','Mailbox','mail','Messages from users'],['hof','Hall of Fame','award','Choose the 10 featured people']];
 function adminView(){
  if(!canAdmin())return`<div class="empty">${ico('shield',32)}<b>Access restricted</b><span>The Admin Panel is only for the Owner and Co-Owner.</span></div>`;
  const tab=ADM_TABS.some(x=>x[0]===filt.at)?filt.at:'dash';
  const nav=`<div class="snav" role="navigation" aria-label="Admin sections">${ADM_TABS.map(([k,l,i,d])=>`<button data-fb="at:${k}" class="${k===tab?'on':''}" ${k===tab?'aria-current="page"':''}><span class="si">${ico(i,18)}</span><span class="sl"><b>${l}</b><small>${d}</small></span></button>`).join('')}</div>`;
- const body=tab==='mq'?mqView():tab==='ti'?titlesView():tab==='th'?themesView():tab==='mail'?mailView():`<div id="adm2"><p class="mu">Loading accounts…</p></div>`;
+ const body=tab==='mq'?mqView():tab==='ti'?titlesView():tab==='th'?themesView():tab==='mail'?mailView():tab==='hof'?hofAdminView():`<div id="adm2"><p class="mu">Loading accounts…</p></div>`;
  return`<div class="setwrap">${nav}<div class="setbody" id="setbody">${body}</div></div>`;
 }
 /* ---------- Marquee News & Updates: one shared document, config/marquee, read by everyone, written by Owner and Co-Owner ---------- */
@@ -1784,7 +1851,7 @@ function mqWatch(){
  if(!fb)return;ttWatch();thWatch();if(mqUnsub)return;
  mqUnsub=mqRef().onSnapshot(s=>{MQ=s.exists?mqClean((s.data()||{}).items):[];mqMeta=s.exists?{up:+(s.data()||{}).up||0,by:(s.data()||{}).by||''}:{up:0,by:''};ticker();if(page==='Admin Panel'&&filt.at==='mq'&&!document.activeElement?.closest?.('#mqadd,.mqi'))go(page)},e=>{console.warn('Announcements unavailable:',e.code);MQ=[];ticker()});
 }
-function mqStop(){mqUnsub?.();mqUnsub=null;MQ=[];ttStop();thStop();mbStop();supStop()}
+function mqStop(){mqUnsub?.();mqUnsub=null;MQ=[];ttStop();thStop();mbStop();supStop();hofStop()}
 async function mqWrite(next){
  if(!canAdmin()){toast('Only the Owner and Co-Owner can change announcements.');return false}
  if(!fb){toast('Not connected to the database.');return false}
@@ -1856,15 +1923,15 @@ const ttRef=()=>firebase.firestore().collection('config').doc('titles');
 const HEXR=/^#[0-9a-f]{6}$/i,hx=(v,d)=>HEXR.test(v)?v:d,nz=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d};
 const TT_TYPES=[['solid','Solid color'],['gradient','Gradient'],['neon','Neon'],['muted','Muted'],['metal','Metallic'],['mono','Monochromatic'],['pastel','Pastel'],['preset','Gradient presets (sunset, ocean, fire...)'],['flow','Flowing gradient (animated)'],['rainbow','Rainbow (animated)'],['outline','Outline only']];
 const TT_PG={sunset:['Sunset',['#ff512f','#f09819','#ffd200']],ocean:['Ocean',['#00c6ff','#0072ff']],aurora:['Aurora',['#00f5a0','#00d9f5','#a855f7']],fire:['Fire',['#ff0000','#ff7a00','#ffe600']],candy:['Candy',['#ff9a9e','#fad0c4','#a18cd1']],forest:['Forest',['#11998e','#38ef7d']],galaxy:['Galaxy',['#7f00ff','#e100ff','#3b82f6']],rainbow:['Rainbow',['#ff0000','#ff9900','#ffee00','#33dd55','#2299ff','#8844ff','#ff44aa']]};
-const TT_SIZES=[['s','Small'],['m','Normal'],['l','Large'],['xl','Extra large']],TT_SZ={s:11.5,m:12.5,l:14.5,xl:17},TT_SH=[['none','None'],['soft','Soft shadow'],['hard','Hard shadow'],['long','Long shadow']],TT_SHP=[['pill','Pill'],['round','Rounded'],['square','Square']],TT_SHR={pill:'99px',round:'9px',square:'3px'},TT_BD=[['default','Default'],['none','No border'],['solid','Solid'],['dashed','Dashed'],['dotted','Dotted'],['double','Double']],TT_EA=[['none','None'],['bounce','Bounce'],['spin','Spin'],['pulse','Pulse'],['wiggle','Wiggle'],['float','Float']];
+const TT_SIZES=[['s','Small'],['m','Normal'],['l','Large'],['xl','Extra large']],TT_SZ={s:11.5,m:12.5,l:14.5,xl:17},TT_SH=[['none','None'],['soft','Soft shadow'],['hard','Hard shadow'],['long','Long shadow']],TT_SHP=[['pill','Pill'],['round','Rounded'],['square','Square'],['rect','Rectangle'],['circle','Circle'],['oval','Oval'],['hex','Hexagon'],['diamond','Diamond'],['shield','Shield'],['ribbon','Ribbon'],['ticket','Ticket'],['tag','Tag'],['capsule','Capsule'],['skew','Skewed'],['bubble','Speech bubble'],['cut','Cut corner'],['dround','Double rounded'],['custom','Custom']],TT_SHR={pill:'99px',round:'9px',square:'3px',rect:'0',circle:'50%',oval:'50%',hex:'0',diamond:'0',shield:'0',ribbon:'0',ticket:'5px',tag:'0',capsule:'99px',skew:'4px',bubble:'0',cut:'0',dround:'99px 6px 99px 6px',custom:'12px'},TT_CLIP=['hex','diamond','shield','ribbon','tag','bubble','cut'],TT_NAT=['solid','dashed','dotted','double','groove','ridge','inset','outset'],TT_BD=[['default','Default'],['none','None'],['solid','Solid'],['dashed','Dashed'],['dotted','Dotted'],['double','Double'],['groove','Groove'],['ridge','Ridge'],['inset','Inset'],['outset','Outset'],['gradient','Gradient border'],['neon','Neon border'],['animated','Animated border'],['glow','Glowing border']],TT_EA=[['none','None'],['bounce','Bounce'],['spin','Spin'],['pulse','Pulse'],['wiggle','Wiggle'],['float','Float']];
 const TT_METAL={gold:['#fff3b0','#d4a017','#fff0b3','#a8740f'],silver:['#ffffff','#9aa0a6','#eef0f2','#6f757c'],chrome:['#f2f8ff','#7d8fa8','#ffffff','#4b5b73']};
 const TT_FONTS={def:['Default (app font)',''],lexend:['Lexend',"'Lexend',sans-serif"],arial:['Arial',"Arial,Helvetica,sans-serif"],comfortaa:['Comfortaa',"'Comfortaa',sans-serif"],times:['Times New Roman',"'Times New Roman',Times,serif"],merri:['Merriweather',"'Merriweather',serif"],comic:['Comic Sans',"'Comic Sans MS','Comic Sans',cursive"],impact:['Impact',"Impact,'Arial Narrow Bold',sans-serif"],caveat:['Caveat',"'Caveat',cursive"],lobster:['Lobster',"'Lobster',cursive"],oswald:['Oswald',"'Oswald',sans-serif"],pacifico:['Pacifico',"'Pacifico',cursive"],orbitron:['Orbitron',"'Orbitron',sans-serif"],bebas:['Bebas Neue',"'Bebas Neue',sans-serif"],georgia:['Georgia',"Georgia,serif"],courier:['Courier New',"'Courier New',monospace"]};
 const TT_FX=[['none','None'],['shimmer','Shimmer'],['pulse','Soft pulse'],['cycle','Color cycle (3 colors)'],['float','Float up and down'],['wobble','Wobble'],['heartbeat','Heartbeat'],['flicker','Neon flicker'],['glowbox','Glowing aura'],['sparkle','Sparkles'],['wave','Wave (letters ripple)']];
 const TT_TA=[['none','None'],['glitch','Glitch: random letters'],['symbols','Glitch: random symbols (#%&@)'],['binary','Binary rain (0 and 1)'],['leet','Hacker text (a→4, e→3)'],['case','Random capital letters'],['jumble','Jumble: letters shuffle'],['decode','Decode: scramble, then reveal'],['type','Typewriter: types and erases']];
 const TT_EMOJI=['⭐','🏅','🏆','👑','🎖️','💼','🛡️','🔥','💎','🚀','🌟','✅','📋','🧑‍💼','🎯','💚'];
-function ttStyle(s){s=s||{};return{tt:TT_TYPES.some(x=>x[0]===s.tt)?s.tt:'solid',c1:hx(s.c1,'#ffffff'),c2:hx(s.c2,'#c264e8'),dir:nz(s.dir,0,360,90),glow:nz(s.glow,2,24,10),metal:TT_METAL[s.metal]?s.metal:'gold',bg:['none','solid','gradient'].includes(s.bg)?s.bg:'solid',b1:hx(s.b1,'#2b3a55'),b2:hx(s.b2,'#6b3fa0'),bdir:nz(s.bdir,0,360,90),op:nz(s.op,10,100,100),fx:TT_FX.some(x=>x[0]===s.fx)?s.fx:'none',ff:TT_FONTS[s.ff]?s.ff:'def',b:s.b===undefined?1:+(s.b==1),i:+(s.i==1),st:+(s.st==1),u:+(s.u==1),ta:TT_TA.some(x=>x[0]===s.ta)?s.ta:'none',k1:hx(s.k1,'#3b82f6'),k2:hx(s.k2,'#a855f7'),k3:hx(s.k3,'#ec4899'),ks:nz(s.ks,1,12,4),kt:s.kt==='bg'?'bg':'text',pr:TT_PG[s.pr]?s.pr:'sunset',sz:TT_SZ[s.sz]?s.sz:'m',sh:TT_SH.some(x=>x[0]===s.sh)?s.sh:'none',ls:nz(s.ls,0,6,0),uc:+(s.uc==1),shp:TT_SHR[s.shp]?s.shp:'pill',bd:TT_BD.some(x=>x[0]===s.bd)?s.bd:'default',bc:hx(s.bc,'#ffffff'),bw:nz(s.bw,1,4,1),gc:hx(s.gc,'#ffd166'),sp:nz(s.sp,1,5,3),ea:TT_EA.some(x=>x[0]===s.ea)?s.ea:'none'}}
+function ttStyle(s){s=s||{};return{tt:TT_TYPES.some(x=>x[0]===s.tt)?s.tt:'solid',c1:hx(s.c1,'#ffffff'),c2:hx(s.c2,'#c264e8'),dir:nz(s.dir,0,360,90),glow:nz(s.glow,2,24,10),metal:TT_METAL[s.metal]?s.metal:'gold',bg:['none','solid','gradient'].includes(s.bg)?s.bg:'solid',b1:hx(s.b1,'#2b3a55'),b2:hx(s.b2,'#6b3fa0'),bdir:nz(s.bdir,0,360,90),op:nz(s.op,10,100,100),fx:TT_FX.some(x=>x[0]===s.fx)?s.fx:'none',ff:TT_FONTS[s.ff]?s.ff:'def',b:s.b===undefined?1:+(s.b==1),i:+(s.i==1),st:+(s.st==1),u:+(s.u==1),ta:TT_TA.some(x=>x[0]===s.ta)?s.ta:'none',k1:hx(s.k1,'#3b82f6'),k2:hx(s.k2,'#a855f7'),k3:hx(s.k3,'#ec4899'),ks:nz(s.ks,1,12,4),kt:s.kt==='bg'?'bg':'text',pr:TT_PG[s.pr]?s.pr:'sunset',sz:TT_SZ[s.sz]?s.sz:'m',sh:TT_SH.some(x=>x[0]===s.sh)?s.sh:'none',ls:nz(s.ls,0,6,0),uc:+(s.uc==1),shp:TT_SHR[s.shp]?s.shp:'pill',bd:TT_BD.some(x=>x[0]===s.bd)?s.bd:'default',bc:hx(s.bc,'#ffffff'),bw:nz(s.bw,1,6,2),bc2:hx(s.bc2,'#ff4fd8'),cr1:nz(s.cr1,0,40,12),cr2:nz(s.cr2,0,40,12),cr3:nz(s.cr3,0,40,12),cr4:nz(s.cr4,0,40,12),gc:hx(s.gc,'#ffd166'),sp:nz(s.sp,1,5,3),ea:TT_EA.some(x=>x[0]===s.ea)?s.ea:'none'}}
 const EMOJI_OK=e=>!e||(e.length<=12&&/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(e)&&!/[\p{L}<>&"']/u.test(e.replace(/\p{Extended_Pictographic}/gu,'')));
-function ttClean(a){const seen=new Set();return(Array.isArray(a)?a:[]).slice(0,TT_MAX).map(x=>x&&typeof x==='object'?{id:String(x.id||'').replace(/\W/g,'').slice(0,24),n:String(x.n||'').replace(/\s+/g,' ').trim().slice(0,40),d:String(x.d||'').trim().slice(0,120),e:EMOJI_OK(String(x.e||''))?String(x.e||'').slice(0,12):'',s:ttStyle(x.s),c:+x.c||0}:null).filter(t=>t&&t.id&&t.n&&!seen.has(t.id)&&seen.add(t.id))}
+function ttClean(a){const seen=new Set();return(Array.isArray(a)?a:[]).slice(0,TT_MAX).map(x=>x&&typeof x==='object'?{id:String(x.id||'').replace(/\W/g,'').slice(0,24),n:[...String(x.n||'').replace(/[\u0000-\u001f\u007f<>\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim()].slice(0,40).join(''),d:String(x.d||'').trim().slice(0,120),e:EMOJI_OK(String(x.e||''))?String(x.e||'').slice(0,12):'',s:ttStyle(x.s),c:+x.c||0}:null).filter(t=>t&&t.id&&t.n&&!seen.has(t.id)&&seen.add(t.id))}
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 function ttColors(s){const t=s.tt;return t==='gradient'?[s.c1,s.c2]:t==='metal'?[TT_METAL[s.metal][1]]:t==='pastel'?[s.c1]:[s.c1]}
@@ -1887,13 +1954,22 @@ function titleCss(s){
  const dc=['metal'].includes(s.tt)?TT_METAL[s.metal][1]:s.tt==='preset'?TT_PG[s.pr][1][0]:s.c1,f=TT_FONTS[s.ff][1],dec=[s.u?'underline':'',s.st?'line-through':''].filter(Boolean).join(' ');
  const shf={soft:'drop-shadow(0 2px 3px rgba(0,0,0,.6))',hard:'drop-shadow(2px 2px 0 rgba(0,0,0,.75))',long:'drop-shadow(1px 1px 0 rgba(0,0,0,.6)) drop-shadow(2px 2px 0 rgba(0,0,0,.55)) drop-shadow(3px 3px 0 rgba(0,0,0,.5)) drop-shadow(4px 4px 0 rgba(0,0,0,.45))'}[s.sh];
  tx+=`;font-weight:${s.b?700:400}${s.i?';font-style:italic':''}${f?';font-family:'+f:''}${s.uc?';text-transform:uppercase':''}${s.ls?`;letter-spacing:${s.ls}px`:''}${shf?`;filter:${shf}`:''}${dec?`;text-decoration:${dec};text-decoration-color:${dc}`:''}`;
- let ex=`;--spd:${(s.sp/3).toFixed(2)};--gc:${s.gc};font-size:${TT_SZ[s.sz]}px;border-radius:${TT_SHR[s.shp]}`;
- if(s.bd!=='default')ex+=s.bd==='none'?';border-color:transparent':`;border:${s.bw}px ${s.bd} ${s.bc}`;
+ const rad=s.shp==='custom'?`${s.cr1}px ${s.cr2}px ${s.cr3}px ${s.cr4}px`:TT_SHR[s.shp];
+ let ex=`;--spd:${(s.sp/3).toFixed(2)};--gc:${s.gc};font-size:${TT_SZ[s.sz]}px;border-radius:${rad}`;
+ const clipS=TT_CLIP.includes(s.shp),W=s.bw,ol=(c,w)=>{const d=(w*.7).toFixed(1);return[[w,0],[-w,0],[0,w],[0,-w],[d,d],[-d,-d],[d,-d],[-d,d]].map(([x,y])=>`drop-shadow(${x}px ${y}px 0 ${c})`).join(' ')};
+ let wr='',ring='',bx='';
+ if(clipS)ex+=';border-color:transparent;border-width:0';
+ if(s.bd==='none')ex+=';border-color:transparent';
+ else if(TT_NAT.includes(s.bd)){if(clipS)wr=ol(s.bc,W);else ex+=`;border:${W}px ${s.bd} ${s.bc}`}
+ else if(s.bd==='gradient'){if(clipS)wr=ol(s.bc,W)+` drop-shadow(0 0 4px ${s.bc2})`;else{ex+=`;border:0;--bp:${W}px`;ring=`<i class="tring" style="--bw:${W}px;--rg:linear-gradient(${s.bdir}deg,${s.bc},${s.bc2})" aria-hidden="true"></i>`}}
+ else if(s.bd==='animated'){if(clipS){wr=ol('var(--tbc)',W);bx=`--bc1:${s.bc};--bc2:${s.bc2}`}else{ex+=`;border:0;--bp:${W}px`;ring=`<i class="tring ta" style="--bw:${W}px;--c1:${s.bc};--c2:${s.bc2}" aria-hidden="true"></i>`}}
+ else if(s.bd==='neon'){if(clipS)wr=ol(s.bc,1)+` drop-shadow(0 0 3px ${s.bc}) drop-shadow(0 0 9px ${s.bc})`;else{ex+=`;border:${Math.min(W,2)}px solid ${s.bc}`;wr=`drop-shadow(0 0 3px ${s.bc}) drop-shadow(0 0 9px ${s.bc})`}}
+ else if(s.bd==='glow'){if(clipS)wr=ol(s.bc,1)+` drop-shadow(0 0 7px ${s.bc}) drop-shadow(0 0 16px ${s.bc})`;else{ex+=`;border:${Math.min(W,2)}px solid ${s.bc}`;wr=`drop-shadow(0 0 7px ${s.bc}) drop-shadow(0 0 16px ${s.bc})`}}
  if(s.fx==='cycle'){const o=(s.bg==='none'?100:s.op)/100;ex+=`;--k1:${s.k1};--k2:${s.k2};--k3:${s.k3};--k1a:${rgba(s.k1,o)};--k2a:${rgba(s.k2,o)};--k3a:${rgba(s.k3,o)};--ks:${s.ks}s`}
  const fx=s.fx==='none'?'':s.fx==='cycle'?'fx-cyc '+(s.kt==='bg'?'cyc-b':'cyc-t'):'fx-'+s.fx;
- return{tx,bg:bg+ex,fx:fx+(s.ea!=='none'?' ':'')+(s.ea!=='none'?'':''),ea:s.ea==='none'?'':'ea-'+s.ea,gl:s.ta!=='none',ta:s.ta,wave:s.fx==='wave'};
+ return{sc:'shp-'+s.shp+(clipS?' clip':'')+(ring?' hasring':''),wr:wr||bx?(wr?`filter:${wr};`:'')+bx:'',wa:s.bd==='animated'&&clipS,ring,tx,bg:bg+ex,fx:fx+(s.ea!=='none'?' ':'')+(s.ea!=='none'?'':''),ea:s.ea==='none'?'':'ea-'+s.ea,gl:s.ta!=='none',ta:s.ta,wave:s.fx==='wave'};
 }
-function titleChip(t){const c=titleCss(t.s),nm=String(t.n||''),w=c.wave&&!c.gl?`<span class="wvs" aria-hidden="true">${[...nm].map((ch,k)=>`<span class="wv" style="--i:${k}">${ch===' '?'&nbsp;':E(ch)}</span>`).join('')}</span><span class="sr">${E(nm)}</span>`:'';return`<span class="tchip ${c.fx}" style="${c.bg}" title="${E(t.d||t.n)}">${t.e?`<span class="te ${c.ea}">${E(t.e)}</span>`:''}<span class="tn" style="${c.tx}">${c.gl?`<span class="gv" data-gl="${E(nm)}" data-gm="${c.ta}" aria-hidden="true">${E(nm)}</span><span class="sr">${E(nm)}</span>`:w||E(nm)}</span></span>`}
+function titleChip(t){const c=titleCss(t.s),nm=String(t.n||''),w=c.wave&&!c.gl?`<span class="wvs" aria-hidden="true">${[...nm].map((ch,k)=>`<span class="wv" style="--i:${k}">${ch===' '?'&nbsp;':E(ch)}</span>`).join('')}</span><span class="sr">${E(nm)}</span>`:'';const chip=`<span class="tchip ${c.fx} ${c.sc}" style="${c.bg}" title="${E(t.d||t.n)}">${c.ring}${t.e?`<span class="te ${c.ea}">${E(t.e)}</span>`:''}<span class="tn" style="${c.tx}">${c.gl?`<span class="gv" data-gl="${E(nm)}" data-gm="${c.ta}" aria-hidden="true">${E(nm)}</span><span class="sr">${E(nm)}</span>`:w||E(nm)}</span></span>`;return c.wr?`<span class="tchip-w${c.wa?' wa':''}" style="${c.wr}">${chip}</span>`:chip}
 const userTitles=ids=>(Array.isArray(ids)?[...new Set(ids)]:[]).map(id=>TT.find(t=>t.id===id)).filter(Boolean);
 /* live copy of the shared list */
 function ttWatch(){
@@ -1927,7 +2003,7 @@ const TT_PRESETS=[
 const ttGallery=()=>`<div class="ttideas"><div class="ph"><h3>${ico('award',16)} Design ideas</h3><span class="mu">Tap one to load it into the form, then change anything</span></div><div class="ideas">${TT_PRESETS.map((p,i)=>`<button type="button" class="idea" data-pre="${i}" title="Use “${E(p.n)}” as a starting point" aria-label="Use ${E(p.n)} design">${titleChip(p)}</button>`).join('')}</div></div>`;
 const ttForm=t=>{const s=ttStyle(t&&t.s);return`<form id="ttf" class="panel" autocomplete="off" data-id="${t?E(t.id):''}"><div class="ph"><h3>${ico(t?'edit':'plus',18)} ${t?'Edit title':'Create a title'}</h3>${t?'<button type="button" class="lnk" data-tt="cancel">Cancel editing</button>':''}</div>${ttGallery()}
  <div class="ttprev"><span class="mu">Live preview</span><div id="tprev"></div><p class="hint" id="tcon"></p></div>
- <div class="two"><label>Title name<input name="n" maxlength="40" required placeholder="Attendance Officer" value="${E(t?t.n:'')}"></label><label>Emoji<input name="e" maxlength="12" placeholder="Pick or type one" value="${E(t?t.e:'')}"></label></div>
+ <div class="two"><label>Title name<input name="n" maxlength="40" required placeholder="Attendance Officer or ⭐ VIP ✦ IV" value="${E(t?t.n:'')}"></label><label>Emoji<input name="e" maxlength="12" placeholder="Pick or type one" value="${E(t?t.e:'')}"></label></div>
  <div class="emo">${TT_EMOJI.map(e=>`<button type="button" data-emo="${e}" aria-label="Use ${e}">${e}</button>`).join('')}<button type="button" data-emo="" title="No emoji">None</button></div>
  <label>Short information<textarea name="d" rows="2" maxlength="120" placeholder="What this title means">${E(t?t.d:'')}</textarea></label>
  <fieldset class="fs"><legend>Text</legend><div class="grid">
@@ -1955,8 +2031,11 @@ const ttForm=t=>{const s=ttStyle(t&&t.s);return`<form id="ttf" class="panel" aut
  <fieldset class="fs"><legend>Shape and border</legend><div class="grid">
   <label>Shape<select name="shp">${TT_SHP.map(([k,l])=>`<option value="${k}" ${k===s.shp?'selected':''}>${l}</option>`).join('')}</select></label>
   <label>Border<select name="bd">${TT_BD.map(([k,l])=>`<option value="${k}" ${k===s.bd?'selected':''}>${l}</option>`).join('')}</select></label>
-  <label data-w5="solid dashed dotted double">Border color<input type="color" name="bc" value="${s.bc}"></label>
-  <label data-w5="solid dashed dotted double"><span>Border width (<span id="bwv">${s.bw}</span> px)</span><input type="range" name="bw" min="1" max="4" value="${s.bw}"></label></div></fieldset>
+  <label data-w5="solid dashed dotted double groove ridge inset outset gradient neon animated glow">Border color<input type="color" name="bc" value="${s.bc}"></label>
+  <label data-w5="gradient animated">Second border color<input type="color" name="bc2" value="${s.bc2}"></label>
+  <label data-w5="solid dashed dotted double groove ridge inset outset gradient neon animated glow"><span>Border width (<span id="bwv">${s.bw}</span> px)</span><input type="range" name="bw" min="1" max="6" value="${s.bw}"></label>
+  ${[1,2,3,4].map(n=>`<label data-w6="custom"><span>Corner ${['top left','top right','bottom right','bottom left'][n-1]} (<span id="cr${n}v">${s['cr'+n]}</span> px)</span><input type="range" name="cr${n}" min="0" max="40" value="${s['cr'+n]}"></label>`).join('')}</div>
+  <p class="hint">Hexagon, diamond, shield, ribbon, tag, speech bubble and cut corner draw their border as an outline that follows the shape.</p></fieldset>
  <fieldset class="fs"><legend>Visual effect</legend><div class="grid">
   <label>Effect<select name="fx">${TT_FX.map(([k,l])=>`<option value="${k}" ${k===s.fx?'selected':''}>${l}</option>`).join('')}</select></label>
   <label data-w3="cycle">Color 1<input type="color" name="k1" value="${s.k1}"></label>
@@ -1971,7 +2050,7 @@ function titlesView(){
  const ed=filt.te&&TT.find(t=>t.id===filt.te);
  return ttForm(ed)+`<div class="panel"><div class="ph"><h3>${ico('award',18)} Existing titles</h3><span class="mu">${TT.length} of ${TT_MAX}</span></div>${TT.length?TT.map(t=>`<div class="trow ${ed&&ed.id===t.id?'ed':''}"><div class="tm">${titleChip(t)}<small class="mu">${E(t.d||'No description')}</small></div><div class="mqb"><button data-tt="edit" data-id="${t.id}">${ico('edit',15)} Edit</button><button class="danger" data-tt="del" data-id="${t.id}">${ico('trash',15)} Delete</button></div></div>`).join(''):`<div class="empty sm">${ico('award',26)}<b>No titles yet</b><span>Create the first title with the form above. Titles you create can then be assigned to accounts.</span></div>`}</div>`;
 }
-const TT_F=['tt','c1','c2','dir','glow','metal','bg','b1','b2','bdir','op','fx','ff','ta','k1','k2','k3','ks','kt','pr','sz','sh','ls','shp','bd','bc','bw','gc','sp','ea'],TT_CK=['b','i','st','u','uc'];
+const TT_F=['tt','c1','c2','dir','glow','metal','bg','b1','b2','bdir','op','fx','ff','ta','k1','k2','k3','ks','kt','pr','sz','sh','ls','shp','bd','bc','bc2','bw','cr1','cr2','cr3','cr4','gc','sp','ea'],TT_CK=['b','i','st','u','uc'];
 function ttRead(f){
  const g=n=>f.elements[n]?f.elements[n].value:'',o={};TT_F.forEach(k=>o[k]=g(k));TT_CK.forEach(k=>o[k]=+!!(f.elements[k]&&f.elements[k].checked));
  return{n:g('n').replace(/\s+/g,' ').trim(),d:g('d').trim(),e:g('e').trim(),s:ttStyle(o)};
@@ -1983,14 +2062,14 @@ function ttFill(st,e,n){
 function ttSync(){
  const f=$('#ttf');if(!f)return;const t=ttRead(f),s=t.s;
  f.querySelectorAll('[data-w]').forEach(l=>l.hidden=!l.dataset.w.split(' ').includes(s.tt));f.querySelectorAll('[data-w2]').forEach(l=>l.hidden=!l.dataset.w2.split(' ').includes(s.bg));
- f.querySelectorAll('[data-w3]').forEach(l=>l.hidden=!l.dataset.w3.split(' ').includes(s.fx));f.querySelectorAll('[data-w5]').forEach(l=>l.hidden=!l.dataset.w5.split(' ').includes(s.bd));$('#ksv').textContent=s.ks;$('#lsv').textContent=s.ls;$('#bwv').textContent=s.bw;$('#spv').textContent=s.sp;$('#dirv').textContent=s.dir;$('#bdirv').textContent=s.bdir;$('#opv').textContent=s.op;
+ f.querySelectorAll('[data-w3]').forEach(l=>l.hidden=!l.dataset.w3.split(' ').includes(s.fx));f.querySelectorAll('[data-w5]').forEach(l=>l.hidden=!l.dataset.w5.split(' ').includes(s.bd));f.querySelectorAll('[data-w6]').forEach(l=>l.hidden=s.shp!=='custom');[1,2,3,4].forEach(n=>{const q=$('#cr'+n+'v');if(q)q.textContent=s['cr'+n]});$('#ksv').textContent=s.ks;$('#lsv').textContent=s.ls;$('#bwv').textContent=s.bw;$('#spv').textContent=s.sp;$('#dirv').textContent=s.dir;$('#bdirv').textContent=s.bdir;$('#opv').textContent=s.op;
  $('#tprev').innerHTML=titleChip({...t,n:t.n||'Title name',e:EMOJI_OK(t.e)?t.e:''});
  const c=ttContrast(s),w=$('#tcon');w.textContent=!EMOJI_OK(t.e)?'Use an emoji only, no letters.':c!=null&&c<3?'Low contrast between the text and the background. It may be hard to read.':'';w.className='hint '+(w.textContent?'errmsg':'');
 }
 async function ttSave(f){
  if(!canAdmin())return toast('Only the Owner and Co-Owner can manage titles.');
  const t=ttRead(f),id=f.dataset.id;
- if(!t.n)return toast('Enter a title name.');if(!/^[\p{L}\p{N} .,&'()\/-]+$/u.test(t.n))return toast('Use letters, numbers and basic punctuation in the name.');
+ if(!t.n)return toast('Enter a title name.');if(/[\u0000-\u001f\u007f<>\u202a-\u202e\u2066-\u2069]/.test(t.n))return toast('The name cannot contain < > or hidden control characters.');if([...t.n].length>40)return toast('The name can have up to 40 characters.');
  if(!EMOJI_OK(t.e))return toast('The emoji field can only hold an emoji.');
  if(TT.some(x=>x.id!==id&&x.n.toLowerCase()===t.n.toLowerCase()))return toast('A title with this name already exists.');
  let next;if(id){const o=TT.find(x=>x.id===id);if(!o)return toast('That title no longer exists.');next=TT.map(x=>x.id===id?{...x,...t}:x)}
@@ -2052,6 +2131,7 @@ setInterval(()=>{
 /* tapping a design idea loads it into the form and brings the live preview into view (needed on phones) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ttf [data-pre]');if(!b)return;e.stopPropagation();const p=TT_PRESETS[+b.dataset.pre];if(!p)return;ttFill(p.s,p.e,p.n);
  const pv=document.querySelector('#ttf .ttprev');if(pv){const r=pv.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-10)pv.scrollIntoView({behavior:'smooth',block:'center'})}},true);
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('#ttf input[name=n],#ttf input[name=e]'))window.TTLAST=e.target});
 
 /* ---------- Seasonal themes: one shared document, config/themes, read by everyone, written by Owner and Co-Owner ---------- */
 const TH_FX={snow:'Falling snow',fireworks:'Fireworks',hearts:'Floating hearts',confetti:'Confetti',stars:'Twinkling stars',emoji:'Floating emojis'};
@@ -2374,6 +2454,111 @@ document.addEventListener('change',async e=>{
 document.addEventListener('input',e=>{const el=e.target;if(el.id==='usrtext'||el.id==='admtext'){const c=$('#'+el.id.slice(0,3)+'cnt');if(c)c.textContent=el.value.length+' / '+MAIL_TXT}});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&(e.target.id==='usrtext'||e.target.id==='admtext'))mailSend(e.target.id.slice(0,3))});
 
+/* ---------- Hall of Fame: config/hof = {items:[{u,r}],st:'draft'|'pub',by,up}. Names, titles and roles come from profiles/{uid},
+   pictures from avatars/{uid} (a public copy of the profile picture, kept in step by setMedia). Written by Owner and Co-Owner only. ---------- */
+const HOF_N=10,HOF_H=[170,150,138,122,110,98,88,78,68,60],HOF_ROWS=[[1],[2,3],[4],[5,6],[7],[8,9],[10]];
+const hofRef=()=>firebase.firestore().collection('config').doc('hof');
+let HOF={items:[],st:'',by:'',up:0,ok:false},HI={},hofUnsub=null,HA=Array(HOF_N).fill(''),HSel=-1,HAload=false,HAdirty=false,HAq='',hofMirrored=false;
+/* a clean list of 10 slots (rank = position + 1): ignores bad ids, repeated users and repeated or out-of-range ranks */
+function hofSlots(items){const s=Array(HOF_N).fill(''),seen=new Set();(Array.isArray(items)?items:[]).forEach(x=>{const u=x&&typeof x.u==='string'?x.u.replace(/[^\w-]/g,'').slice(0,64):'',r=x&&Math.round(+x.r);if(u&&r>=1&&r<=HOF_N&&!s[r-1]&&!seen.has(u)){s[r-1]=u;seen.add(u)}});return s}
+const hofInit=n=>String(n||'?').trim().charAt(0).toUpperCase()||'?';
+async function hofFetch(uids){
+ const need=uids.filter(u=>u&&!(HI[u]&&Date.now()-HI[u].t<30000));
+ await Promise.all(need.map(async u=>{
+  let p=null,av='',gone=false;
+  try{const d=await fb.prof(u).get();p=d.exists===false?null:(d.data()||null)}catch(e){gone=true}
+  try{const a=await firebase.firestore().collection('avatars').doc(u).get();if(a.exists!==false)av=okImg((a.data()||{}).av)}catch(e){}
+  HI[u]=p?{name:String(p.name||p.email||'Member'),titles:Array.isArray(p.titles)?p.titles:[],role:RANKS[p.role]?p.role:'Member',av,gone:live(p.ban),t:Date.now()}:{name:'',titles:[],role:'',av:'',gone:true,t:Date.now()};
+ }));
+}
+function hofCell(rank,u){
+ const i=HI[u],bad=!u||!i||i.gone,nm=bad?'Account unavailable':i.name,ts=bad?[]:userTitles(i.titles).slice(0,2);
+ const av=bad?'':i.av,crown=rank===1?`<span class="hcrown" aria-hidden="true">${ico('award',22)}</span>`:'';
+ return`<${bad?'div':'button type="button" data-hp="'+E(u)+'"'} class="hc r${rank<=3?rank:'x'} ${bad?'bad':''}" style="--h:${HOF_H[rank-1]}px" aria-label="Rank ${rank}: ${E(nm)}">
+  <span class="hav">${crown}${av?`<img src="${av}" alt="">`:`<b>${bad?'?':E(hofInit(nm))}</b>`}</span>
+  <strong class="hnm">${E(nm)}</strong><span class="htt">${ts.length?ts.map(titleChip).join(''):`<small class="mu">${bad?'':E(i.role)}</small>`}</span>
+  <span class="hpl"><i class="cap"></i><em>${rank}</em><small>RANK</small></span></${bad?'div':'button'}>`;
+}
+const hofStage=slots=>`<div class="hofw"><div class="hof">${HOF_ROWS.map((row,ri)=>`<div class="hrow n${row.length} s${ri}">${row.map(r=>hofCell(r,slots[r-1])).join('')}</div>`).join('')}</div></div>`;
+function hofView(){return`<div class="panel hofp"><div class="ph"><h3>${ico('award',18)} Hall of Fame</h3></div><div id="hofb"><p class="mu">Loading…</p></div></div>`}
+function hofPage(){
+ const el=$('#hofb');if(!el)return;
+ if(!HOF.ok)return;
+ const pub=HOF.st==='pub',slots=hofSlots(HOF.items);
+ if(!pub||slots.some(x=>!x)){el.innerHTML=`<div class="empty sm">${ico('award',28)}<b>The Hall of Fame is not ready yet</b><span>${canAdmin()?'Choose 10 people and publish it in Admin Panel › Hall of Fame.':'Check back soon.'}</span></div>`;return}
+ hofFetch(slots).then(()=>{const e=$('#hofb');if(e&&page==='Hall of Fame')e.innerHTML=`<p class="mu hsub">The 10 people chosen by the Owner and Co-Owner. Tap a pillar to see more.</p>`+hofStage(slots)});
+}
+function hofWatch(){
+ if(hofUnsub||!fb)return;
+ hofUnsub=hofRef().onSnapshot(s=>{const d=s.exists?s.data()||{}:{};HOF={items:Array.isArray(d.items)?d.items:[],st:d.st==='pub'?'pub':d.st==='draft'?'draft':'',by:d.by||'',up:+d.up||0,ok:true};
+  if(page==='Hall of Fame')hofPage();if(page==='Admin Panel'&&filt.at==='hof'&&!HAdirty){HA=hofSlots(HOF.items);hofAdminDraw()}},e=>{HOF.ok=true;const el=$('#hofb');if(el)el.innerHTML=`<p class="err">Could not load the Hall of Fame: ${E(e.code==='permission-denied'?'the database rules do not allow reading config/hof yet.':e.message)}</p>`});
+}
+function hofStop(){hofUnsub?.();hofUnsub=null}
+/* the profile picture lives in users/{uid}.media (private); keep a public copy in avatars/{uid} so others can see it here */
+async function hofMirror(){
+ if(hofMirrored||!fb||!U)return;hofMirrored=true;
+ try{const av=okImg(U.media?.av),k='avm:'+U.id;let last='';try{last=localStorage.getItem(k)||''}catch(e){}
+  if(av&&last!==String(av.length)){await firebase.firestore().collection('avatars').doc(U.id).set({av});try{localStorage.setItem(k,String(av.length))}catch(e){}}}
+ catch(e){console.warn('Avatar copy:',e.code||e.message)}
+}
+function hofRoute(p){
+ if(p!=='Hall of Fame'&&!(p==='Admin Panel'&&filt.at==='hof'))hofStop();
+ else{hofWatch();setTimeout(()=>{p==='Hall of Fame'?hofPage():hofAdminInit()},0)}
+ hofMirror();
+}
+/* ----- people picture popup ----- */
+function hofProfile(u){
+ const i=HI[u];if(!i||i.gone)return;const ts=userTitles(i.titles);
+ sub(`<div class="mh"><div><h2>${E(i.name)}</h2></div></div><div class="hpf"><span class="hav big">${i.av?`<img src="${i.av}" alt="">`:`<b>${E(hofInit(i.name))}</b>`}</span><div>${badge(i.role)}</div><div class="htt">${ts.map(titleChip).join('')||'<small class="mu">No title yet</small>'}</div></div><div class="row mf"><button class="pri" data-x="1">Close</button></div>`);
+}
+/* ----- admin ----- */
+function hofAdminView(){return`<div id="hofa"><p class="mu">Loading…</p></div>`}
+async function hofAdminInit(){
+ if(!canAdmin())return;
+ if(!PEOPLE.length&&!HAload){HAload=true;try{PEOPLE=(await fb.col().get()).docs.map(x=>({id:x.id,...x.data()}))}catch(e){}HAload=false}
+ if(!HAdirty)HA=hofSlots(HOF.items);
+ await hofFetch(HA);hofAdminDraw();
+}
+const hofP=u=>PEOPLE.find(p=>p.id===u);
+function hofAdminDraw(){
+ const el=$('#hofa');if(!el||!canAdmin())return;
+ const st=HOF.st==='pub'?'Published':HOF.st==='draft'?'Draft':'Not set up',n=HA.filter(Boolean).length,q=HAq.toLowerCase().trim();
+ const slot=(u,i)=>{const p=u&&hofP(u),i2=u&&HI[u],ok=u&&p&&!live(p.ban);
+  return`<div class="hs ${HSel===i?'sel':''} ${u&&!ok?'warn':''}"><span class="hn">${i+1}</span><div class="hw">${u?`<strong>${E(p?(p.name||p.email):((i2&&i2.name)||'Unknown account'))}</strong>${p&&p.titles?.length?`<span class="htt">${userTitles(p.titles).slice(0,1).map(titleChip).join('')}</span>`:''}${!p?'<small class="err">Account no longer exists</small>':live(p.ban)?'<small class="err">Account is banned</small>':''}`:`<span class="mu">Empty. ${HSel===i?'Pick a person below.':'Choose someone below.'}</span>`}</div>
+  <div class="hb"><button data-hf="mv:${i}:-1" ${i===0?'disabled':''} aria-label="Move rank ${i+1} up" title="Move up">${ico('chevUp',15)}</button><button data-hf="mv:${i}:1" ${i===HOF_N-1?'disabled':''} aria-label="Move rank ${i+1} down" title="Move down">${ico('chevD',15)}</button><button data-hf="rep:${i}" class="${HSel===i?'pri':''}">${u?'Replace':'Choose'}</button><button class="danger" data-hf="rm:${i}" ${u?'':'disabled'}>Remove</button></div></div>`};
+ const res=PEOPLE.filter(p=>!q||((p.name||'')+' '+(p.email||'')).toLowerCase().includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||'')).slice(0,40);
+ el.innerHTML=`<div class="panel"><div class="ph"><h3>${ico('award',18)} Hall of Fame Management</h3><span class="tag" style="--c:${HOF.st==='pub'?'var(--em)':'var(--mu)'}">${st}</span></div>
+ <p class="mu">Choose exactly 10 people and put them in order. Rank 1 stands highest. You can save an incomplete list as a draft, but only a complete list of 10 can be published. Only the Owner and Co-Owner can change it.</p>
+ <div class="hslots">${HA.map(slot).join('')}</div>
+ <div class="row hact"><span class="mu">${n} of ${HOF_N} chosen${HAdirty?' · unsaved changes':''}</span><button data-hf="save:draft">${ico('save',15)} Save draft</button><button class="pri" data-hf="save:pub" ${n===HOF_N?'':'disabled'} title="${n===HOF_N?'':'Choose all 10 first'}">${ico('check',15)} ${HOF.st==='pub'?'Update published':'Publish'}</button><button data-hf="save:unpub" ${HOF.st==='pub'?'':'disabled'}>Unpublish</button></div></div>
+ <div class="panel"><div class="ph"><h3>${ico('users',18)} Find people</h3><span class="mu">${HSel>=0?`Putting someone in rank ${HSel+1}`:'Adds to the first empty rank'}</span></div>
+ <div class="atool"><input id="hofq" placeholder="Search by name or email" value="${E(HAq)}" aria-label="Search people"></div>
+ <div class="hres">${res.length?res.map(p=>{const at=HA.indexOf(p.id),bn=live(p.ban);return`<div class="hr1"><div><strong>${E(p.name||p.email)}</strong> ${badge(RANKS[p.role]?p.role:'Member')}<small class="mu">${E(p.email||'')}</small></div><button data-hf="add:${E(p.id)}" ${at>=0||bn?'disabled':''}>${at>=0?'In rank '+(at+1):bn?'Banned':'Add'}</button></div>`}).join(''):'<p class="mu">No one found.</p>'}</div></div>
+ <div class="panel"><div class="ph"><h3>${ico('eye',18)} Preview</h3><span class="mu">Exactly how it will look, using each person’s current picture and title</span></div>${hofStage(HA)}</div>`;
+}
+async function hofSave(mode){
+ if(!canAdmin())return toast('Only the Owner and Co-Owner can change the Hall of Fame.');
+ const n=HA.filter(Boolean).length;
+ if(new Set(HA.filter(Boolean)).size!==n)return toast('The same person cannot hold two ranks.');
+ if(mode==='pub'){if(n!==HOF_N)return toast('Choose all 10 people before publishing.');const bad=HA.find(u=>!hofP(u)||live(hofP(u).ban));if(bad)return toast('Replace the missing or banned account first.')}
+ const st=mode==='pub'?'pub':mode==='unpub'?'draft':'draft';
+ try{await hofRef().set({items:HA.map((u,i)=>u?{u,r:i+1}:null).filter(Boolean),st,by:U.id,up:Date.now()});HAdirty=false;toast(mode==='pub'?'Published':mode==='unpub'?'Unpublished. It is now a draft':'Draft saved')}
+ catch(e){toast(e.code==='permission-denied'?'Not saved. Add the config/hof rule from the setup notes.':'Not saved: '+e.message)}
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest?e.target:null;if(!t)return;
+ const hp=t.closest('[data-hp]');if(hp){hofProfile(hp.dataset.hp);return}
+ const b=t.closest('[data-hf]');if(!b||b.disabled)return;
+ const[a,x,y]=b.dataset.hf.split(':');
+ if(a==='mv'){const i=+x,j=i+(+y);if(j<0||j>=HOF_N)return;[HA[i],HA[j]]=[HA[j],HA[i]];HSel=-1;HAdirty=true}
+ else if(a==='rm'){HA[+x]='';HAdirty=true;HSel=-1}
+ else if(a==='rep'){HSel=HSel===+x?-1:+x}
+ else if(a==='add'){const u=b.dataset.hf.slice(4);if(HA.includes(u))return toast('That person is already in the Hall of Fame.');const i=HSel>=0?HSel:HA.indexOf('');if(i<0)return toast('All 10 ranks are taken. Use Replace on one of them.');HA[i]=u;HSel=-1;HAdirty=true;hofFetch([u]).then(hofAdminDraw)}
+ else if(a==='save'){hofSave(x);return}
+ hofAdminDraw();
+});
+document.addEventListener('input',e=>{if(e.target.id==='hofq'){HAq=e.target.value;const p=e.target.selectionStart;hofAdminDraw();const q=$('#hofq');if(q){q.focus();try{q.setSelectionRange(p,p)}catch(x){}}}});
+
 /* ---------- Help Center: account types. Facts below are derived from RANKS, ROLES and ADMINPANEL, the same values the app enforces. ---------- */
 const ROLE_ICON={Owner:'award','Co-Owner':'star',Administrator:'shield',Moderator:'eye',Manager:'briefcase',VIP:'heart',Member:'user'};
 /* one short sentence per account type. Edit here when a role gets new powers. */
@@ -2595,6 +2780,7 @@ async function imgPick(t){
 }
 async function setMedia(k,url){
  if(fb){if(url)await fb.doc(U.id).set({media:{[k]:url}},{merge:true});else try{await fb.doc(U.id).update({['media.'+k]:firebase.firestore.FieldValue.delete()})}catch(e){if(e.code!=='not-found')throw e}}
+ if(fb&&k==='av'){try{const r=firebase.firestore().collection('avatars').doc(U.id);if(url)await r.set({av:url});else await r.delete();try{localStorage.setItem('avm:'+U.id,url?String(url.length):'')}catch(e){}}catch(e){console.warn('Avatar copy:',e.code||e.message)}}
  U.media={...(U.media||{})};if(url)U.media[k]=url;else delete U.media[k];
 }
 function imgPreview(k,url,name){
